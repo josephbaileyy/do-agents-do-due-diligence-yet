@@ -73,8 +73,9 @@ def history_items(messages):
 
 
 class LunaSession:
-    def __init__(self, server, cwd):
+    def __init__(self, server, cwd, *, model=MODEL, effort=EFFORT):
         self.server, self.cwd = server, cwd
+        self.model, self.effort = model, effort
         self.serial = 0
         self.pending = None
         # run_turn measures dollar costs. Codex does not supply per-request dollar costs.
@@ -111,15 +112,15 @@ class LunaSession:
     def start_turn(self, messages):
         specs = [tool["function"] for tool in self.episode_tools]
         result = self.request("thread/start", {
-            "model": MODEL, "allowProviderModelFallback": False, "cwd": self.cwd,
+            "model": self.model, "allowProviderModelFallback": False, "cwd": self.cwd,
             "ephemeral": True, "environments": [], "baseInstructions": messages[0]["content"],
-            "developerInstructions": "", "config": {"model_reasoning_effort": EFFORT},
+            "developerInstructions": "", "config": {"model_reasoning_effort": self.effort},
             "dynamicTools": [{"type": "function", "name": tool["name"],
                               "description": tool["description"], "inputSchema": tool["parameters"]}
                              for tool in specs],
         })
-        if result["model"] != MODEL or result["modelProvider"] != "openai":
-            raise RuntimeError("Codex did not select the requested Luna model and provider")
+        if result["model"] != self.model or result["modelProvider"] != "openai":
+            raise RuntimeError(f"Codex did not select the requested model {self.model} and provider")
         self.thread_id = result["thread"]["id"]
         self.usage = None
         self.pending = None
@@ -129,7 +130,7 @@ class LunaSession:
                 "threadId": self.thread_id, "items": history_items(messages[1:-1]),
             })
         self.request("turn/start", {
-            "threadId": self.thread_id, "effort": EFFORT,
+            "threadId": self.thread_id, "effort": self.effort,
             "input": [{"type": "text", "text": messages[-1]["content"], "text_elements": []}],
         }, wait=False)
 
@@ -164,14 +165,14 @@ class LunaSession:
             if method == "thread/tokenUsage/updated":
                 self.usage = params["tokenUsage"]
             elif method == "model/rerouted":
-                raise RuntimeError("Codex rerouted the requested Luna model")
+                raise RuntimeError(f"Codex rerouted the requested model {self.model}")
             elif method == "item/tool/call":
                 self.pending = message["id"]
                 return {"content": "\n\n".join(text) or None, "tool_calls": [{
                     "type": "function", "id": params["callId"], "function": {
                         "name": params["tool"], "arguments": json.dumps(params["arguments"]),
                     },
-                }]}, {"finish_reason": "tool_calls", "model": MODEL, "provider": "openai-codex"}
+                }]}, {"finish_reason": "tool_calls", "model": self.model, "provider": "openai-codex"}
             elif method == "item/completed":
                 item = params["item"]
                 if item["type"] == "agentMessage":
@@ -196,7 +197,7 @@ class LunaSession:
                 if turn["status"] != "completed":
                     raise RuntimeError(f"Codex turn failed: {turn.get('error')}")
                 return {"content": "\n\n".join(text)}, {
-                    "finish_reason": "stop", "model": MODEL, "provider": "openai-codex",
+                    "finish_reason": "stop", "model": self.model, "provider": "openai-codex",
                     "usage": self.usage, "turn_id": turn["id"],
                 }
             elif "id" in message and method:

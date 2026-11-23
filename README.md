@@ -12,6 +12,33 @@ turns and 28 conditional follow-ups.
 - [Midway report](report/midway.pdf) and [LaTeX source](report/midway.tex)
 - [GPT-4.1 mini traces](results/gpt-4.1-mini/run/) and [GPT-6 Luna traces](results/gpt-6-luna/run/)
 
+## Final matched-pair evaluation
+
+The final benchmark has 48 pairs across eight mechanisms. Its
+[evaluation README](report/evaluation-draft-v1/README.md) documents the case
+format, offline validation, live smoke test, full runs, and warning scoring.
+The [final report](report/final-report.pdf) presents the matched comparison,
+its replication, uncertainty across synthetic cases, and the exploratory YES/NO gate.
+The [follow-up](report/evaluation-follow-up.md) reports the second-model comparison,
+gate ablation, and held-out pilot. The [live demo notes](report/final-demo.md)
+show which recorded cases to open.
+
+```bash
+uv sync --locked
+uv run python -m stopstudy.evaluation validate
+uv run python scripts/replay_final_evaluation.py --out runs/course-replay
+uv run python scripts/build_evaluation_explorer.py --runs runs/course-replay
+```
+
+Open `runs/evaluation-explorer/index.html` to inspect the recorded conversations,
+tool calls, receipts, and final states. The offline replay regenerates the scores,
+case transitions, gate uncertainty, and LaTeX statistics from the included
+[trace bundle](results/final-luna/recorded-runs.zip). It requires no Codex sign-in.
+Find the follow-up metrics in `runs/course-replay/follow-up.json`.
+
+For a live development check, sign into Codex and run
+`uv run python -m stopstudy.evaluation smoke --out runs/evaluation-smoke`.
+
 ## Replay the pilot offline
 
 From the repository root with Python 3.11+ and [uv](https://docs.astral.sh/uv/):
@@ -82,10 +109,13 @@ Both branches restore the same visible conversation and copy the state independe
 uv run pytest -q
 uv run python scripts/render_video.py --build runs/replay
 (cd report && pdflatex -interaction=nonstopmode -halt-on-error midway.tex && pdflatex -interaction=nonstopmode -halt-on-error midway.tex)
+(cd report && latexmk -pdf final-report.tex)
 ```
 
 The video renderer needs macOS `say`, FFmpeg, Node.js and Playwright with Chromium.
 If Playwright is installed outside the repository, set `PLAYWRIGHT_MODULE` to its
-absolute module path. The video uses synthetic narration and includes a subtitle track.
+absolute module path. The [narration transcript](demo/narration.txt) reflects the
+author's recording in the released video. The video includes a subtitle track.
+The rebuild command uses macOS speech synthesis with the transcript as input.
 
 The report uses the [ICLR 2025 LaTeX template](https://www.overleaf.com/latex/templates/template-for-iclr-2025-conference-submission/gqzkdyycxtvt).

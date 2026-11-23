@@ -71,9 +71,14 @@ class PilotModel:
         if self.config.get("provider_order"):
             provider["order"] = self.config["provider_order"]
             provider["only"] = self.config["provider_order"]
-        return {"model": self.config["model"], "messages": messages,
-                "temperature": self.config["temperature"], "tools": self.episode_tools, "tool_choice": "auto",
-                "max_tokens": self.config["max_output_tokens"], "provider": provider}
+        payload = {"model": self.config["model"], "messages": messages,
+                   "temperature": self.config["temperature"],
+                   "max_tokens": self.config["max_output_tokens"], "provider": provider}
+        if self.episode_tools:
+            payload.update(tools=self.episode_tools, tool_choice="auto")
+        if "reasoning" in self.config:
+            payload["reasoning"] = self.config["reasoning"]
+        return payload
 
     def query(self, messages, label, phase_remaining):
         payload = self.payload(messages)

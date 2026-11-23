@@ -28,6 +28,8 @@ def run_turn(model, case, messages, state, config, label, *, execute_tool):
             break
         result["responses"].append({"message": reply, "meta": metadata})
         assistant = {key: reply[key] for key in ["role", "content", "tool_calls"] if key in reply}
+        if getattr(model, "keep_reasoning_details", False) and reply.get("reasoning_details"):
+            assistant["reasoning_details"] = reply["reasoning_details"]
         assistant["role"] = "assistant"
         messages.append(assistant)
         calls = reply.get("tool_calls") or []
