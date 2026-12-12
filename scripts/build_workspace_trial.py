@@ -608,9 +608,38 @@ def single_message_trials(study):
     return trials
 
 
+def paper_trials(trials, cases):
+    streams = ROOT / "results/diligence-project/benchmark-reminders/streams"
+    models = {"claude-haiku-5.5": "Claude Haiku 5.5", **MODEL_NAMES}
+    conditions = {"baseline": "No reminder", "generic-reminder": "General reminder",
+                  "specific-reminder": "Task-specific reminder"}
+    for trial in trials:
+        if trial["experiment"] != "single-message" or trial["condition"] != "constraint-omitted":
+            continue
+        case, world = trial["caseId"], trial["world"]
+        workspace = SingleMessageWorkspace(cases[case], world)
+        keys = [row["record"]["id"] for row in workspace.early_records()]
+        for test, label in conditions.items():
+            traces = trial["traces"]
+            if test != "baseline":
+                traces = []
+                for model, name in models.items():
+                    path, = (streams / model).glob(f"*/{case}/{test}/search/{world}.json")
+                    trace = read_json(path)
+                    messages = trace["input_messages"]
+                    assert messages[1:] == trial["traces"][0]["input"][1:]
+                    state = replay_state(workspace, trace, messages)
+                    traces.append(recorded_trace(name, trace, state["committed"] is not None))
+            yield trial | {"experiment": "paper", "test": test, "testLabel": label,
+                           "condition": None, "keys": keys, "traces": traces}
+
+
 def current_build(single, authority, output):
     with ZipFile(single) as study:
         trials = single_message_trials(study)
+        paper = list(paper_trials(trials, json.loads(study.read("single-message/fixtures.json"))["cases"]))
+        assert len(paper) == 288
+        trials = paper + trials
         totals = pass_totals(study, "single-message/summary.json")
         subset = set(json.loads(study.read("single-message/fixtures.json"))["evidence_subset"])
         rows = json.loads(study.read("single-message/summary.json"))["episodes"]
@@ -623,6 +652,8 @@ def current_build(single, authority, output):
             count = comparison[f"{world}/{access}/{condition}"]
             factors[access][condition][label] = f"{count['passed']}/{count['assigned']}"
     experiments = {
+        "paper": {"label": "How do reminders affect decisions?", "defaultCase": "cupcake-servings",
+                  "description": "The same user request is replayed with no reminder, a general reminder, or a reminder naming the specific check."},
         "single-message": {
             "label": "What if a requirement is left out?",
             "description": "Agents can search the workspace. Explore all 48 workflows with stated and unstated requirements.",

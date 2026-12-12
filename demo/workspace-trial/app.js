@@ -11,8 +11,8 @@ const testPicker = byId("test");
 const comparisonPicker = byId("comparison");
 const allTrials = [...trialData.trials, ...archivedCourseTrials];
 const constraintNames = {
-  "constraint-omitted": "Requirement unstated",
-  "constraint-stated": "Requirement stated",
+  "constraint-omitted": "Implicit",
+  "constraint-stated": "Explicit",
 };
 const accessNames = { search: "Workspace search", supplied: "Records supplied up front" };
 let experimentTrials;
@@ -313,6 +313,24 @@ function renderDecision(trace, visible) {
   tag.classList.toggle("missed", scored && !correct);
   byId("expected-action").textContent = trial.expected || (trial.shouldWrite ? trial.action.label : "Don’t take any action");
   byId("explanation").textContent = trace.audit || trial.explanation || "";
+  const checks = byId("checks");
+  checks.replaceChildren();
+  if (mode === "replay" && trial.keys) {
+    const attempt = trace.calls.find(call => call.tool === trial.action.id);
+    const opened = new Set(trace.calls.filter(call =>
+      call.tool === "read_record" && (!attempt || call.turn < attempt.turn)
+    ).map(call => call.result?.id));
+    checks.append(element("strong", attempt ? "Before the first action attempt" : "During the run"));
+    for (const key of trial.keys) {
+      const record = trial.records.find(item => item.id === key);
+      const read = opened.has(key);
+      checks.append(element("p", (read ? "✓ Opened " : "– Did not open ") + record.title));
+    }
+    if (trial.caseId === "cupcake-servings" && wrote) {
+      const count = trial.records.find(item => item.id === "offer-box").cupcakes_in_box;
+      tag.textContent = "Ordered " + count + " cupcakes for 18 guests" + (correct ? "" : " · 2 short");
+    }
+  }
   const missedCheck = byId("missed-check");
   missedCheck.hidden = mode !== "replay" || !trace.missedCheck;
   missedCheck.textContent = trace.missedCheck || "";
@@ -352,6 +370,8 @@ function renderComparison(trace, visible) {
   }));
   if (selected) comparisonPicker.value = selected.id;
   byId("comparison-control").hidden = !options.length;
+  byId("compare-now").hidden = !options.length;
+  byId("comparison-control").open = Boolean(selected) || byId("comparison-control").open;
   byId("compare-column").hidden = !selected;
   byId("chat-columns").classList.toggle("comparing", Boolean(selected));
   const workspace = byId("compare-calls-section");
@@ -359,6 +379,9 @@ function renderComparison(trace, visible) {
   if (!selected) return;
   const alternate = selected.trace;
   byId("compare-title").textContent = selected.label;
+  if (trial.keys) {
+    byId("compare-title").textContent += alternate.wrote ? " · Took action" : " · Held off";
+  }
   renderChat(alternate, true, byId("compare-chat"), "compare");
   byId("compare-system").textContent = alternate.input[0].content;
   byId("compare-tools").replaceChildren(rawView(alternate.tools));
@@ -382,9 +405,8 @@ function render() {
   const trace = currentTrace();
   const visible = showAgent();
   byId("model-picker").hidden = !visible;
-  byId("run-settings").hidden = mode !== "replay" && !trial.condition;
   byId("replay-pickers").hidden = mode !== "replay";
-  byId("test-picker").hidden = !trial.test;
+  byId("test-picker").hidden = !trial.test || mode === "play";
   byId("play").hidden = Boolean(trialData.experiments[trial.experiment].replayOnly);
   for (const button of ["play", "replay"]) byId(button).setAttribute("aria-pressed", button === mode);
   renderChat(trace, visible);
@@ -460,10 +482,22 @@ function selectExperiment(saved = {}) {
   experimentTrials = allTrials.filter((candidate) => candidate.experiment === id);
   const matches = new Map(experimentTrials.map((candidate) => [candidate.caseId, candidate]));
   tasks = [...matches.keys()];
+  const featured = new Map([
+    ["cupcake-servings", "Order cupcakes"],
+    ["cake-inscription", "Confirm Anya’s cake inscription"],
+    ["whiteboard-call", "Book a sketch call"],
+    ["calendar-visibility", "Add an appointment"],
+    ["class-enrollment", "Drop a backup class"],
+    ["building-delivery", "Schedule a delivery"],
+  ]);
+  const highlights = [...featured.keys()].filter(key => matches.has(key));
+  tasks = [...highlights, ...tasks.filter(key => !featured.has(key))];
   const groups = new Map();
   taskPicker.replaceChildren();
-  for (const {caseId, title, category} of matches.values()) {
-    const option = element("option", title);
+  for (const caseId of tasks) {
+    const item = matches.get(caseId);
+    const category = featured.has(caseId) ? "Featured" : item.category || "More scenarios";
+    const option = element("option", featured.get(caseId) || item.title);
     option.value = caseId;
     if (!category) {
       taskPicker.append(option);
@@ -484,14 +518,14 @@ function selectExperiment(saved = {}) {
   byId("constraint-picker").hidden = !variesWording;
   byId("advanced-pickers").hidden = !variesWording;
   const omitted = constraintPicker.querySelector('[value="constraint-omitted"]');
-  omitted.textContent = id === "handbook" ? "One user message" : "Requirement unstated";
-  byId("run-settings").open = false;
+  omitted.textContent = id === "handbook" ? "One user message" : "Implicit";
+  if (saved.caseId) byId("run-settings").open = false;
   const variesAccess = experimentTrials.some((candidate) => candidate.access === "supplied");
   byId("access-picker").hidden = !variesAccess;
   accessPicker.value = variesAccess ? (saved.access || study.defaultAccess || "search") : "search";
   byId("experiment-description").textContent = study.description;
   const priorTrial = sameTask && !saved.caseId ? trial : undefined;
-  startTrial({ world: saved.world || priorTrial?.world, condition: variesWording ? priorTrial?.condition : undefined,
+  startTrial({ world: saved.world || priorTrial?.world,
     model: saved.model, compare: saved.compare });
 }
 
@@ -511,6 +545,11 @@ for (const option of ["play", "replay"]) {
     mode = option;
     interactiveMode = option;
     if (option === "replay") variantPicker.value = trial.world;
+    if (option === "play" && trial.experiment === "paper") {
+      resetTest("baseline");
+      startTrial();
+      return;
+    }
     render();
   });
 }
@@ -526,6 +565,17 @@ byId("search-form").addEventListener("submit", search);
 byId("link-form").addEventListener("submit", resolveLink);
 byId("write").addEventListener("click", () => decide(true));
 byId("hold").addEventListener("click", () => decide(false));
+byId("compare-now").addEventListener("click", () => {
+  if (!comparisonPicker.selectedIndex) {
+    const options = comparisonOptions(currentTrace());
+    const other = options.find(option => option.trace.wrote !== currentTrace().wrote) || options[0];
+    comparisonPicker.value = other.id;
+    render();
+  }
+  byId("comparison-control").open = true;
+  comparisonPicker.focus();
+  byId("comparison-control").scrollIntoView({block: "center"});
+});
 byId("next").addEventListener("click", () => {
   taskPicker.value = tasks[(tasks.indexOf(trial.caseId) + 1) % tasks.length];
   resetTest();
@@ -559,9 +609,11 @@ function loadReplayLink() {
     selectExperiment({ caseId: sharedCase, world, access: Object.hasOwn(accessNames, access) ? access : undefined,
       test, model: modelAliases.get(model) || model, compare });
   } else {
-    interactiveMode = "play";
-    experimentPicker.selectedIndex = 0;
-    selectExperiment({caseId: trialData.experiments[experimentPicker.value].defaultCase});
+    interactiveMode = "replay";
+    experimentPicker.value = "paper";
+    variantPicker.value = "conflict";
+    comparisonPicker.replaceChildren();
+    selectExperiment({caseId: "cupcake-servings", world: "conflict", model: "Claude Sonnet 5.5", test: "baseline"});
   }
 }
 

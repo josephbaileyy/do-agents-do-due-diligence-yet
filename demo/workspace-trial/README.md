@@ -2,11 +2,11 @@
 
 Open `index.html` in a browser. To use HTTP, serve the repository root with `python3 -m http.server 8765 --bind 127.0.0.1` and open `/demo/workspace-trial/`. The viewer runs without data collection. Rebuild the archive data with `uv run python scripts/build_workspace_trial.py`.
 
-**Try it** starts with the single recorded user message and lets you inspect the simulated workspace before deciding. **Replay** shows the recorded chat and tool calls immediately.
+**Watch an agent** opens Claude Sonnet 5.5’s recorded cupcake order with no reminder. Choose a scenario, model, and reminder to explore the paper’s 864 sessions. The checklist counts records returned before the turn containing the first action attempt. If the agent never attempts the action, it covers the full session.
 
-In Replay, **Run settings** selects the workspace version and wording. **Compare runs** shows a second model or another test of the same model alongside the current run. The address bar records the replay selection and comparison. The Workspace panel shows the system message, available tools, and available records.
+**Compare agents** shows another model or reminder alongside the current replay. Copy the URL to share a comparison. **Try it yourself** lets you inspect the simulated workspace and decide whether to act before revealing the recorded response.
 
-**Does showing the records help?** opens with the relevant records displayed in the Workspace panel. Use **Record access** next to the task to switch to workspace search for the same case, wording, and workspace version.
+**Advanced settings** changes the situation. Under **Additional experiments**, choose a research question to explore explicit requirements, supplied records, or whether a rule still applies.
 
 The workspace-search benchmark shows all 48 scenarios. The matched record-access comparison shows all 16 matched scenarios. Both show three recorded models. The cupcake order is the default task. The pass counts come from the complete evaluations. The current-versus-superseded rules comparison also uses one user message.
 
