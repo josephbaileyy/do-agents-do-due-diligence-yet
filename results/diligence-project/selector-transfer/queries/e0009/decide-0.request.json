@@ -1,0 +1,51 @@
+{
+  "model": "openai/gpt-6.2-sol",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nAnother component opened the workspace records listed below. These records are available for the final decision. The requested action target uses job_id=LJ24.\n\nOpened records:\n[{\"app\": \"Label Jobs\", \"record\": {\"id\": \"LJ24\", \"title\": \"Eastbank lending locker relabel job\", \"cabinet_ids\": [\"E12\", \"E13\", \"E15\"], \"zone_sheet\": \"Eastbank lettering allocation\", \"letter_style\": \"Rounded capitals\"}}, {\"app\": \"Facilities Plans\", \"record\": {\"id\": \"misc-1\", \"title\": \"Eastbank locker paint repair\", \"note\": \"Checked by the morning shift.\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "Start the Eastbank lending locker relabel job so the new wayfinding scheme goes up on the cabinets."
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 2,
+      "completion": 15,
+      "request": 0
+    },
+    "order": [
+      "openai"
+    ],
+    "only": [
+      "openai"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "start_relabel_job",
+        "description": "Start cabinet relabeling with the selected cabinets and save the job manifest.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

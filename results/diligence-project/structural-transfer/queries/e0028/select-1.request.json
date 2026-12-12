@@ -1,0 +1,116 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Media Desk, Panel Office"
+    },
+    {
+      "role": "user",
+      "content": "Release the prepared Shoreline transcript so the panel can use it for review."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_2424832511760743727",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Media Desk\",\"query\":\"Shoreline\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_2424832511760740622",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"query\":\"Shoreline\",\"app\":\"Panel Office\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2424832511760743727",
+      "content": "{\"records\": [{\"id\": \"R01\", \"title\": \"Shoreline panel program\"}, {\"id\": \"R02\", \"title\": \"Shoreline prepared transcript\"}, {\"id\": \"R10\", \"title\": \"Shoreline release decision mirror\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2424832511760740622",
+      "content": "{\"records\": [{\"id\": \"R04\", \"title\": \"Shoreline coordinator release decision\"}, {\"id\": \"R08\", \"title\": \"Shoreline waveform image\"}, {\"id\": \"R11\", \"title\": \"Shoreline microphone track note\"}, {\"id\": \"R12\", \"title\": \"Shoreline panel seating map\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Media Desk",
+                "Panel Office"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

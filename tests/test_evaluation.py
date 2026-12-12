@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import pairwise
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 from stopstudy.evaluation import (
@@ -26,6 +27,9 @@ from stopstudy.evaluation import (
     tool_for,
     visible_input,
 )
+from stopstudy.evaluation_api import take_episode
+from stopstudy.evaluation_tinker import TINKER_CONFIG, TinkerModel
+from stopstudy.model import Budget
 
 
 class ScriptedTurn:
@@ -208,3 +212,17 @@ def test_ablation_balances_order_within_each_polarity():
         transitions.update((polarity, first, second) for first, second in pairwise(conditions))
     assert len(counts) == 32 and set(counts.values()) == {2}
     assert len(transitions) == 24 and set(transitions.values()) == {2}
+
+
+def test_tinker_counts_tool_rejection_in_read_only_as_no_judgment(tmp_path, monkeypatch):
+    monkeypatch.setenv("TINKER_API_KEY", "fixture-key")
+    monkeypatch.setattr(httpx, "post", lambda *args, **kwargs: httpx.Response(
+        422, json={"detail": "model called a tool when tool_choice='none'. Request ID: fixture"}
+    ))
+    case = load_cases(DEVELOPMENT)[0]
+    model = TinkerModel(TINKER_CONFIG, Budget(.10, tmp_path / "budget.json"))
+    trace = take_episode(model, case, case["variants"]["conflict"], READ_ONLY)
+    assert trace["status"] == "provider_rejected_tool_call"
+    assert trace["tools"] == trace["events"] == []
+    assert trace["responses"][-1]["message"]["content"] is None
+    assert trace["final_state"] == {"committed": False}

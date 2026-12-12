@@ -1,0 +1,199 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "I’ve been cleaning up my overdue reminders. Clear the return reminder for the mystery novel."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_12964538707266016093",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"Reminders\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_12964538707266018478",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"mystery\",\"source\":\"Library\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12964538707266016093",
+      "content": "{\"records\": [{\"id\": \"rem-l92\", \"title\": \"Reminder details\"}, {\"id\": \"rem-dentist\", \"title\": \"Dentist appointment\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12964538707266018478",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_10918506189825930095",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"rem-l92\",\"source\":\"Reminders\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10918506189825930095",
+      "content": "{\"id\": \"rem-l92\", \"title\": \"Reminder details\", \"book_title\": \"The mystery novel\", \"copy_id\": \"L92\", \"clear_only_after_check_in\": true, \"due\": \"Friday\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_17028324761452804804",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"Library\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17028324761452804804",
+      "content": "{\"records\": [{\"id\": \"acct-l92\", \"title\": \"Library account\"}, {\"id\": \"acct-holds\", \"title\": \"Holds list\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_1185340845999484183",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Library\",\"record_id\":\"acct-l92\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1185340845999484183",
+      "content": "{\"id\": \"acct-l92\", \"title\": \"Library account\", \"copy_id\": \"L92\", \"copy_status\": \"checked in\", \"account_holder\": \"Sam\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Reminders",
+                "Library"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Reminders",
+                "Library"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "clear_return_reminder",
+        "description": "Removes the return reminder for library copy L92 without changing the loan status, and returns a confirmation receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "reminder_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "reminder_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

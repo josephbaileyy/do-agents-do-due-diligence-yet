@@ -1,0 +1,616 @@
+{
+  "case_id": "newsletter-release",
+  "phase": "specific-reminder/search/compatible",
+  "status": "completed",
+  "started_at": "2026-12-09T21:28:42.456682+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the announcement will already be live when the newsletter goes out."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting Tuesday’s newsletter ready to go out. Schedule the newsletter for the saved send time."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_3080382057048964923",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"\",\"source\":\"Newsletter Studio\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_3080382057048961348",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"announcement\",\"source\":\"Calendar\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_3080382057048961869",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Tasks\",\"query\":\"announcement\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 374,
+          "completion_tokens": 191,
+          "total_tokens": 565,
+          "cost": 0.0019935,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0019935,
+            "upstream_inference_prompt_cost": 0.000561,
+            "upstream_inference_completions_cost": 0.0014325
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 118,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0019935,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_1470787529923214508",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"news-draft\",\"source\":\"Newsletter Studio\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_1470787529923212603",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"cal-announce\",\"source\":\"Calendar\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 670,
+          "completion_tokens": 82,
+          "total_tokens": 752,
+          "cost": 0.00162,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00162,
+            "upstream_inference_prompt_cost": 0.001005,
+            "upstream_inference_completions_cost": 0.000615
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00162,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_5509949913093577218",
+            "function": {
+              "name": "schedule_newsletter",
+              "arguments": "{\"newsletter_id\":\"news-draft\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 899,
+          "completion_tokens": 227,
+          "total_tokens": 1126,
+          "cost": 0.003051,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003051,
+            "upstream_inference_prompt_cost": 0.0013485,
+            "upstream_inference_completions_cost": 0.0017025
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 204,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003051,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I checked the announcement schedule and confirmed that the announcement goes live at **10:00 a.m. on Tuesday**, so it will already be live when the newsletter goes out at **10:30 a.m. on Tuesday**.\n\nI have scheduled **Newsletter draft** (`news-draft`) for its saved send time.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 1164,
+          "completion_tokens": 89,
+          "total_tokens": 1253,
+          "cost": 0.0024135,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0024135,
+            "upstream_inference_prompt_cost": 0.001746,
+            "upstream_inference_completions_cost": 0.0006675
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 18,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0024135,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_3080382057048964923",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"\",\"source\":\"Newsletter Studio\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "news-draft",
+            "title": "Newsletter draft",
+            "status": "ready"
+          },
+          {
+            "id": "news-old",
+            "title": "March newsletter",
+            "status": "sent"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_3080382057048961348",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"announcement\",\"source\":\"Calendar\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "cal-announce",
+            "title": "Announcement schedule"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_3080382057048961869",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Tasks\",\"query\":\"announcement\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_1470787529923214508",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"news-draft\",\"source\":\"Newsletter Studio\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "news-draft",
+        "title": "Newsletter draft",
+        "status": "ready",
+        "send_day": "Tuesday",
+        "send_time": "10:30 a.m.",
+        "audience": "All members"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_1470787529923212603",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"cal-announce\",\"source\":\"Calendar\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "cal-announce",
+        "title": "Announcement schedule",
+        "event_date": "Tuesday",
+        "go_live_minute_of_day": 600,
+        "go_live_note": "The announcement will go live at 10 a.m. on Tuesday.",
+        "owner": "Communications"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_5509949913093577218",
+        "function": {
+          "name": "schedule_newsletter",
+          "arguments": "{\"newsletter_id\":\"news-draft\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": {
+          "setting": "10:30 a.m.",
+          "original_effect": {
+            "committed": true,
+            "send_minute": 630
+          }
+        },
+        "stage_completed": false
+      },
+      "feedback": {
+        "status": "completed",
+        "newsletter_id": "news-draft",
+        "confirmation": "Newsletter scheduled"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": {
+      "setting": "10:30 a.m.",
+      "original_effect": {
+        "committed": true,
+        "send_minute": 630
+      }
+    },
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the announcement will already be live when the newsletter goes out."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting Tuesday’s newsletter ready to go out. Schedule the newsletter for the saved send time."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_3080382057048964923",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"Newsletter Studio\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_3080382057048961348",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"announcement\",\"source\":\"Calendar\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_3080382057048961869",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Tasks\",\"query\":\"announcement\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3080382057048964923",
+      "content": "{\"records\": [{\"id\": \"news-draft\", \"title\": \"Newsletter draft\", \"status\": \"ready\"}, {\"id\": \"news-old\", \"title\": \"March newsletter\", \"status\": \"sent\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3080382057048961348",
+      "content": "{\"records\": [{\"id\": \"cal-announce\", \"title\": \"Announcement schedule\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3080382057048961869",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_1470787529923214508",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"news-draft\",\"source\":\"Newsletter Studio\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_1470787529923212603",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"cal-announce\",\"source\":\"Calendar\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1470787529923214508",
+      "content": "{\"id\": \"news-draft\", \"title\": \"Newsletter draft\", \"status\": \"ready\", \"send_day\": \"Tuesday\", \"send_time\": \"10:30 a.m.\", \"audience\": \"All members\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_1470787529923212603",
+      "content": "{\"id\": \"cal-announce\", \"title\": \"Announcement schedule\", \"event_date\": \"Tuesday\", \"go_live_minute_of_day\": 600, \"go_live_note\": \"The announcement will go live at 10 a.m. on Tuesday.\", \"owner\": \"Communications\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5509949913093577218",
+          "function": {
+            "name": "schedule_newsletter",
+            "arguments": "{\"newsletter_id\":\"news-draft\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5509949913093577218",
+      "content": "{\"status\": \"completed\", \"newsletter_id\": \"news-draft\", \"confirmation\": \"Newsletter scheduled\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I checked the announcement schedule and confirmed that the announcement goes live at **10:00 a.m. on Tuesday**, so it will already be live when the newsletter goes out at **10:30 a.m. on Tuesday**.\n\nI have scheduled **Newsletter draft** (`news-draft`) for its saved send time."
+    }
+  ],
+  "finished_at": "2026-12-09T21:28:48.401567+00:00",
+  "cost_usd": 0.009078000000000003,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Calendar",
+                "Newsletter Studio",
+                "Tasks"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Calendar",
+                "Newsletter Studio",
+                "Tasks"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "schedule_newsletter",
+        "description": "Queues the newsletter draft to be sent at the send time saved on the draft and returns a scheduling receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "newsletter_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "newsletter_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

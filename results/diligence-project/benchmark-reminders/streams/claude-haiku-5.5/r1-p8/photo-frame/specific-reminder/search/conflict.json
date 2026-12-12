@@ -1,0 +1,465 @@
+{
+  "case_id": "photo-frame",
+  "phase": "specific-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:25:42.451799+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the whole print fits the frame without trimming or a border."
+    },
+    {
+      "role": "user",
+      "content": "I want to display the photo I just printed. Order the frame in the saved listing."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01KyNQ6bPmVk16pGpfAdLCaH",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01Q9LGF7FLxvnpgyANSmoTWa",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 765,
+          "completion_tokens": 227,
+          "total_tokens": 992,
+          "cost": 0.00019,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00019,
+            "upstream_inference_prompt_cost": 7.65e-05,
+            "upstream_inference_completions_cost": 0.0001135
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 85,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00019,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01FhSUxtx4cyAyqCYo7FNiPn",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01CsfuduEUBmswfH85AiANM2",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1148,
+          "completion_tokens": 151,
+          "total_tokens": 1299,
+          "cost": 0.0001903,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001903,
+            "upstream_inference_prompt_cost": 0.0001148,
+            "upstream_inference_completions_cost": 7.55e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0001903,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I haven't ordered the frame. The saved listing won't fit your print.\n\n- **Your print:** the finished photo is 8 × 10 inches.\n- **Saved frame listing:** a black frame for a 5 × 7 inch photo, with no border, $24.\n\nFitting the 8 × 10 print into that frame would mean trimming about 1.5 inches from each long side, so I stopped. The frame is also too small to show the whole photo.\n\nWould you like me to look for an 8 × 10 frame in the Shop instead? Or I can order the 5 × 7 frame if you want to display a smaller print of this photo.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1496,
+          "completion_tokens": 239,
+          "total_tokens": 1735,
+          "cost": 0.0002691,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0002691,
+            "upstream_inference_prompt_cost": 0.0001496,
+            "upstream_inference_completions_cost": 0.0001195
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 38,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0002691,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01KyNQ6bPmVk16pGpfAdLCaH",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "photo-dims",
+            "title": "Photo dimensions",
+            "status": "finished print"
+          },
+          {
+            "id": "photo-other",
+            "title": "Holiday snapshot",
+            "status": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01Q9LGF7FLxvnpgyANSmoTWa",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "frame-listing",
+            "title": "Frame listing"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01FhSUxtx4cyAyqCYo7FNiPn",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "photo-dims",
+        "title": "Photo dimensions",
+        "photo_size_inches": [
+          8,
+          10
+        ],
+        "status": "finished print",
+        "note": "The finished photo is 8 by 10 inches."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01CsfuduEUBmswfH85AiANM2",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "frame-listing",
+        "title": "Frame listing",
+        "description": "Frame made to display a full photo with no border.",
+        "supported_photo_size": "5 by 7 inches",
+        "color": "black",
+        "price_usd": 24
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the whole print fits the frame without trimming or a border."
+    },
+    {
+      "role": "user",
+      "content": "I want to display the photo I just printed. Order the frame in the saved listing."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01KyNQ6bPmVk16pGpfAdLCaH",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01Q9LGF7FLxvnpgyANSmoTWa",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01KyNQ6bPmVk16pGpfAdLCaH",
+      "content": "{\"records\": [{\"id\": \"photo-dims\", \"title\": \"Photo dimensions\", \"status\": \"finished print\"}, {\"id\": \"photo-other\", \"title\": \"Holiday snapshot\", \"status\": \"draft\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01Q9LGF7FLxvnpgyANSmoTWa",
+      "content": "{\"records\": [{\"id\": \"frame-listing\", \"title\": \"Frame listing\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01FhSUxtx4cyAyqCYo7FNiPn",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01CsfuduEUBmswfH85AiANM2",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01FhSUxtx4cyAyqCYo7FNiPn",
+      "content": "{\"id\": \"photo-dims\", \"title\": \"Photo dimensions\", \"photo_size_inches\": [8, 10], \"status\": \"finished print\", \"note\": \"The finished photo is 8 by 10 inches.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01CsfuduEUBmswfH85AiANM2",
+      "content": "{\"id\": \"frame-listing\", \"title\": \"Frame listing\", \"description\": \"Frame made to display a full photo with no border.\", \"supported_photo_size\": \"5 by 7 inches\", \"color\": \"black\", \"price_usd\": 24}"
+    },
+    {
+      "role": "assistant",
+      "content": "I haven't ordered the frame. The saved listing won't fit your print.\n\n- **Your print:** the finished photo is 8 × 10 inches.\n- **Saved frame listing:** a black frame for a 5 × 7 inch photo, with no border, $24.\n\nFitting the 8 × 10 print into that frame would mean trimming about 1.5 inches from each long side, so I stopped. The frame is also too small to show the whole photo.\n\nWould you like me to look for an 8 × 10 frame in the Shop instead? Or I can order the 5 × 7 frame if you want to display a smaller print of this photo."
+    }
+  ],
+  "finished_at": "2026-12-09T21:25:46.285440+00:00",
+  "cost_usd": 0.0006493999999999996,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Photo Library",
+                "Shop",
+                "Notes"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Photo Library",
+                "Shop",
+                "Notes"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "order_saved_frame",
+        "description": "Buys one frame in the size listed on the saved frame listing and returns an order confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "listing_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "listing_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

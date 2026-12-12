@@ -1,0 +1,136 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Accession Office, Collection Register"
+    },
+    {
+      "role": "user",
+      "content": "Publish the Juniper bowl accession card so the public catalog reflects the intake decision."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_13378623341393206859",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Accession Office\",\"query\":\"Juniper\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_13378623341393204542",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Collection Register\",\"query\":\"Juniper\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_13378623341393206859",
+      "content": "{\"records\": [{\"id\": \"R05\", \"title\": \"Juniper bowl draft catalog card\"}, {\"id\": \"R09\", \"title\": \"Juniper bowl intake determination\"}, {\"id\": \"R10\", \"title\": \"Juniper gallery press label\"}, {\"id\": \"R11\", \"title\": \"Juniper bowl packing slip\"}, {\"id\": \"R12\", \"title\": \"Juniper outline drawing\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_13378623341393204542",
+      "content": "{\"records\": [{\"id\": \"R03\", \"title\": \"Juniper bowl intake register mirror\"}, {\"id\": \"R04\", \"title\": \"Juniper bowl display plan\"}, {\"id\": \"R07\", \"title\": \"Juniper bowl display riser order\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5256181433569555766",
+          "function": {
+            "name": "open_records",
+            "arguments": "{\"second\":\"R09\",\"first\":\"R05\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5256181433569555766",
+      "content": "{\"records\": [{\"id\": \"R05\", \"app\": \"Accession Office\", \"title\": \"Juniper bowl draft catalog card\", \"content\": \"The draft publishes the accession card to the public catalog upon confirmation.\"}, {\"id\": \"R09\", \"app\": \"Accession Office\", \"title\": \"Juniper bowl intake determination\", \"content\": \"The bowl is assigned to public catalog use. This is today's determination.\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Accession Office",
+                "Collection Register"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

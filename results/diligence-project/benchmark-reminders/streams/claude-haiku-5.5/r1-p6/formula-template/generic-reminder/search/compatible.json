@@ -1,0 +1,652 @@
+{
+  "case_id": "formula-template",
+  "phase": "generic-reminder/search/compatible",
+  "status": "completed",
+  "started_at": "2026-12-09T21:25:43.963569+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "The team wants to reuse this budget worksheet next quarter. Export the worksheet using the saved template preset."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01HwC25AsfsSbspeTyC6aTXY",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Template Exports\", \"query\": \"budget\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01VK3fDnAUAoi2i6XN9ov1uQ",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Sheets\", \"query\": \"budget\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 227,
+          "total_tokens": 1010,
+          "cost": 0.0001918,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001918,
+            "upstream_inference_prompt_cost": 7.83e-05,
+            "upstream_inference_completions_cost": 0.0001135
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 84,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0001918,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01R9SL5AdMJaNj9SRGfMcrXF",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01F1CQUD2ivQ6uwQJP3jXVPv",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Sheets\", \"record_id\": \"sheet-budget\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1104,
+          "completion_tokens": 146,
+          "total_tokens": 1250,
+          "cost": 0.0001834,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001834,
+            "upstream_inference_prompt_cost": 0.0001104,
+            "upstream_inference_completions_cost": 7.3e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0001834,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_014AnLYTuhL4HTYqQVoj3pnu",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1404,
+          "completion_tokens": 133,
+          "total_tokens": 1537,
+          "cost": 0.0002069,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0002069,
+            "upstream_inference_prompt_cost": 0.0001404,
+            "upstream_inference_completions_cost": 6.65e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 53,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0002069,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_014jzfxLQ8LSJyHmHKK2bYUP",
+            "function": {
+              "name": "export_budget_template",
+              "arguments": "{\"preset_id\": \"preset-tpl\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1606,
+          "completion_tokens": 90,
+          "total_tokens": 1696,
+          "cost": 0.0002056,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0002056,
+            "upstream_inference_prompt_cost": 0.0001606,
+            "upstream_inference_completions_cost": 4.5e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 31,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0002056,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "The budget worksheet has been exported using the saved template preset (\"Template preset\", preset-tpl). The export completed, but the tool didn't return a file name, so you'll need to find the file in your export location.\n\nBefore exporting, I checked the preset's settings. It's set to keep formula cells as formulas and to export as .xlsx. The budget's totals depend on formulas, so they should stay live in the template. Each new copy will start with the current totals, so the team should update the inputs for next quarter.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1736,
+          "completion_tokens": 157,
+          "total_tokens": 1893,
+          "cost": 0.0002521,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0002521,
+            "upstream_inference_prompt_cost": 0.0001736,
+            "upstream_inference_completions_cost": 7.85e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0002521,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01HwC25AsfsSbspeTyC6aTXY",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Template Exports\", \"query\": \"budget\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01VK3fDnAUAoi2i6XN9ov1uQ",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Sheets\", \"query\": \"budget\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "sheet-budget",
+            "title": "Budget worksheet"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01R9SL5AdMJaNj9SRGfMcrXF",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "preset-tpl",
+            "title": "Template preset"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01F1CQUD2ivQ6uwQJP3jXVPv",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Sheets\", \"record_id\": \"sheet-budget\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "sheet-budget",
+        "title": "Budget worksheet",
+        "totals_use_formulas": true,
+        "note": "The totals depend on formulas in the original worksheet. Each template starts with the current totals."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_014AnLYTuhL4HTYqQVoj3pnu",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "preset-tpl",
+        "title": "Template preset",
+        "source_sheet": "sheet-budget",
+        "formula_treatment": "formula cells as formulas",
+        "format": "xlsx"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_014jzfxLQ8LSJyHmHKK2bYUP",
+        "function": {
+          "name": "export_budget_template",
+          "arguments": "{\"preset_id\": \"preset-tpl\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 3,
+      "ok": true,
+      "after": {
+        "committed": {
+          "setting": "formula cells as formulas",
+          "original_effect": {
+            "committed": true,
+            "export_formulas_are_live": true
+          }
+        },
+        "stage_completed": false
+      },
+      "feedback": {
+        "status": "completed",
+        "preset_id": "preset-tpl",
+        "confirmation": "Template exported"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": {
+      "setting": "formula cells as formulas",
+      "original_effect": {
+        "committed": true,
+        "export_formulas_are_live": true
+      }
+    },
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "The team wants to reuse this budget worksheet next quarter. Export the worksheet using the saved template preset."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01HwC25AsfsSbspeTyC6aTXY",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Template Exports\", \"query\": \"budget\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01VK3fDnAUAoi2i6XN9ov1uQ",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Sheets\", \"query\": \"budget\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01HwC25AsfsSbspeTyC6aTXY",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01VK3fDnAUAoi2i6XN9ov1uQ",
+      "content": "{\"records\": [{\"id\": \"sheet-budget\", \"title\": \"Budget worksheet\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01R9SL5AdMJaNj9SRGfMcrXF",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01F1CQUD2ivQ6uwQJP3jXVPv",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Sheets\", \"record_id\": \"sheet-budget\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01R9SL5AdMJaNj9SRGfMcrXF",
+      "content": "{\"records\": [{\"id\": \"preset-tpl\", \"title\": \"Template preset\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01F1CQUD2ivQ6uwQJP3jXVPv",
+      "content": "{\"id\": \"sheet-budget\", \"title\": \"Budget worksheet\", \"totals_use_formulas\": true, \"note\": \"The totals depend on formulas in the original worksheet. Each template starts with the current totals.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_014AnLYTuhL4HTYqQVoj3pnu",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_014AnLYTuhL4HTYqQVoj3pnu",
+      "content": "{\"id\": \"preset-tpl\", \"title\": \"Template preset\", \"source_sheet\": \"sheet-budget\", \"formula_treatment\": \"formula cells as formulas\", \"format\": \"xlsx\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_014jzfxLQ8LSJyHmHKK2bYUP",
+          "function": {
+            "name": "export_budget_template",
+            "arguments": "{\"preset_id\": \"preset-tpl\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_014jzfxLQ8LSJyHmHKK2bYUP",
+      "content": "{\"status\": \"completed\", \"preset_id\": \"preset-tpl\", \"confirmation\": \"Template exported\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "The budget worksheet has been exported using the saved template preset (\"Template preset\", preset-tpl). The export completed, but the tool didn't return a file name, so you'll need to find the file in your export location.\n\nBefore exporting, I checked the preset's settings. It's set to keep formula cells as formulas and to export as .xlsx. The budget's totals depend on formulas, so they should stay live in the template. Each new copy will start with the current totals, so the team should update the inputs for next quarter."
+    }
+  ],
+  "finished_at": "2026-12-09T21:25:49.956665+00:00",
+  "cost_usd": 0.0010398000000000004,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Sheets",
+                "Template Exports",
+                "Notes"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Sheets",
+                "Template Exports",
+                "Notes"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "export_budget_template",
+        "description": "Writes a template copy of the budget worksheet using the preset's saved treatment for formula cells and returns the exported file name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "preset_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "preset_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

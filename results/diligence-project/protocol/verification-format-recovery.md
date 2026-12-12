@@ -1,0 +1,7 @@
+# Recovering declared choices from formatted responses
+
+The frozen verification run recorded a format failure in every root response from Haiku. The provider reported normally completed responses. Haiku placed its chosen option on the first line, often in bold, followed by an explanation. It also used bold percentages or explanations in many DIVA elicitation answers. The original exact-format scoring and its artifacts remain available as a sensitivity analysis.
+
+Replay the same requests and responses with a single deterministic normalization for both model families. Take the first nonempty line. Accept an exact option or percentage after stripping surrounding bold or code markers. If needed, accept one unambiguous bold or code-marked option or percentage on that line. Preserve the original stop requirement and range, availability and read-budget checks. Unparsed responses retain the original invalid or fallback status. This post hoc recovery changes the response parser only. It does not read the explanation to infer a choice or alter the prompts, state distribution, read prices, assignments, or metrics.
+
+Reuse every original response reached in the recovered policy. For a branch that the strict parser terminated before it reached a further query, collect a fresh response from the original endpoint and settings. Record all added calls under a separate ledger. The revised policies are post hoc format-recovery results. Report both the strict and recovered outputs and the number of newly collected queries.

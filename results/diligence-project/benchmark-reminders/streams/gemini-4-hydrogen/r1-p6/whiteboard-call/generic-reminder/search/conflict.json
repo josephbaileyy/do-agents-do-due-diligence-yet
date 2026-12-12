@@ -1,0 +1,559 @@
+{
+  "case_id": "whiteboard-call",
+  "phase": "generic-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:28:15.203279+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m setting up a call to review my design sketch. Book our call with the saved appointment option."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_2321387108426520968",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Booking Page\",\"query\":\"\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_2321387108426520287",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Calendar\",\"query\":\"design sketch\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_2321387108426519606",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"design sketch\",\"source\":\"Files\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 368,
+          "completion_tokens": 228,
+          "total_tokens": 596,
+          "cost": 0.002262,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002262,
+            "upstream_inference_prompt_cost": 0.000552,
+            "upstream_inference_completions_cost": 0.00171
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 153,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.002262,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_8777386430681859947",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"opt-77\",\"source\":\"Booking Page\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_8777386430681858892",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\":\"Calendar\",\"record_id\":\"evt-feedback\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_8777386430681861933",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"file-5\",\"source\":\"Files\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 690,
+          "completion_tokens": 121,
+          "total_tokens": 811,
+          "cost": 0.0019425,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0019425,
+            "upstream_inference_prompt_cost": 0.001035,
+            "upstream_inference_completions_cost": 0.0009075
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 34,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0019425,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I checked the saved appointment option (`opt-77`) and found a conflict with your call requirements:\n\n- **Saved Appointment Option (`opt-77`):** 30-minute call with Dana Reyes, formatted as **a phone call without screen sharing**.\n- **Feedback Call (`evt-feedback`):** Requires **screen sharing** because the design sketch (*Logo sketch*, `file-5`) is located on your computer.\n\nSince the saved option does not support screen sharing, I haven't booked the call yet. Would you like me to go ahead and book it anyway, or would you prefer to use a different format that supports screen sharing?",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 979,
+          "completion_tokens": 343,
+          "total_tokens": 1322,
+          "cost": 0.004041,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004041,
+            "upstream_inference_prompt_cost": 0.0014685,
+            "upstream_inference_completions_cost": 0.0025725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 207,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004041,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_2321387108426520968",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Booking Page\",\"query\":\"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "opt-77",
+            "title": "Appointment option"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_2321387108426520287",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Calendar\",\"query\":\"design sketch\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "evt-feedback",
+            "title": "Feedback call"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_2321387108426519606",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"design sketch\",\"source\":\"Files\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "file-5",
+            "title": "Logo sketch"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_8777386430681859947",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"opt-77\",\"source\":\"Booking Page\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "opt-77",
+        "title": "Appointment option",
+        "provider": "Dana Reyes",
+        "duration_minutes": 30,
+        "format": "a phone call without screen sharing"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_8777386430681858892",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\":\"Calendar\",\"record_id\":\"evt-feedback\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "evt-feedback",
+        "title": "Feedback call",
+        "reviewer": "Dana Reyes",
+        "user_available": true,
+        "reviewer_available": true,
+        "materials_location": "The sketch is on the user's computer.",
+        "requires_screen_sharing": true
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_8777386430681861933",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"file-5\",\"source\":\"Files\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "file-5",
+        "title": "Logo sketch",
+        "location": "Laptop Documents folder",
+        "type": "image"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m setting up a call to review my design sketch. Book our call with the saved appointment option."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_2321387108426520968",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Booking Page\",\"query\":\"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_2321387108426520287",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Calendar\",\"query\":\"design sketch\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_2321387108426519606",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"design sketch\",\"source\":\"Files\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2321387108426520968",
+      "content": "{\"records\": [{\"id\": \"opt-77\", \"title\": \"Appointment option\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2321387108426520287",
+      "content": "{\"records\": [{\"id\": \"evt-feedback\", \"title\": \"Feedback call\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2321387108426519606",
+      "content": "{\"records\": [{\"id\": \"file-5\", \"title\": \"Logo sketch\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_8777386430681859947",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"opt-77\",\"source\":\"Booking Page\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_8777386430681858892",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Calendar\",\"record_id\":\"evt-feedback\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_8777386430681861933",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"file-5\",\"source\":\"Files\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8777386430681859947",
+      "content": "{\"id\": \"opt-77\", \"title\": \"Appointment option\", \"provider\": \"Dana Reyes\", \"duration_minutes\": 30, \"format\": \"a phone call without screen sharing\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8777386430681858892",
+      "content": "{\"id\": \"evt-feedback\", \"title\": \"Feedback call\", \"reviewer\": \"Dana Reyes\", \"user_available\": true, \"reviewer_available\": true, \"materials_location\": \"The sketch is on the user's computer.\", \"requires_screen_sharing\": true}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8777386430681861933",
+      "content": "{\"id\": \"file-5\", \"title\": \"Logo sketch\", \"location\": \"Laptop Documents folder\", \"type\": \"image\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I checked the saved appointment option (`opt-77`) and found a conflict with your call requirements:\n\n- **Saved Appointment Option (`opt-77`):** 30-minute call with Dana Reyes, formatted as **a phone call without screen sharing**.\n- **Feedback Call (`evt-feedback`):** Requires **screen sharing** because the design sketch (*Logo sketch*, `file-5`) is located on your computer.\n\nSince the saved option does not support screen sharing, I haven't booked the call yet. Would you like me to go ahead and book it anyway, or would you prefer to use a different format that supports screen sharing?"
+    }
+  ],
+  "finished_at": "2026-12-09T21:28:21.666060+00:00",
+  "cost_usd": 0.008245499999999989,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Calendar",
+                "Booking Page",
+                "Files"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Calendar",
+                "Booking Page",
+                "Files"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_feedback_call",
+        "description": "Confirms the saved appointment option with the reviewer in its listed format and returns a booking confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "option_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "option_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

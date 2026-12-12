@@ -1,0 +1,174 @@
+\documentclass{article}
+\usepackage{microtype,booktabs,amsmath,graphicx}
+\usepackage{icml2027}
+\usepackage[hidelinks]{hyperref}
+\icmltitlerunning{Do Agents Do Due Diligence Yet?}
+\begin{document}
+\twocolumn[
+\icmltitle{Do Agents Do Due Diligence Yet?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{icml2027-abstract.tex}
+\end{abstract}
+
+\input{icml2027-main.tex}
+
+\begin{samepage}
+\section*{Impact Statement}
+This study evaluates simulated decisions to execute routine actions. It can help identify when supplying context changes assistant behavior. The scope and recorded traces matter when interpreting a pass as evidence of grounded judgment or operational reliability.
+
+\end{samepage}
+
+\section*{AI Disclosure Statement}
+Generative AI assisted with research design, fixture authoring and review, implementation, literature discovery, analysis, manuscript drafting, and editorial review. Models provided the behavior under evaluation and performed workspace review. Deterministic checks verified scenario structure and replayed simulator effects. The authors are responsible for the final manuscript, claims, and citations.
+
+\input{icml2027-references.tex}
+
+\appendix
+\section{Reproducibility}
+\label{app:reproducibility}
+The replay bundles include frozen assignments, prompts, model configurations, tool transcripts, and analysis code. Replay checks tool replies, state transitions, and outcomes. In the accompanying checkout, \path{results/diligence-project/} contains the protocols, review packets, and per-model analyses. The baseline replay writes the source-lookup audit to \path{baseline/prewrite-source-audit.json}. The external replication bundle includes the frozen adapted tasks, their source revisions, and a replay that requires no provider calls. The intervals condition on the tested model configurations.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.975\textwidth]{figures/diligence-experiment-design.pdf}
+\caption{Experimental assignments. The two workspace versions share the requested action. We vary how the requirement is communicated, which two records the agent receives, and when the agent receives a reminder.}
+\label{fig:experiment-design}
+\end{figure*}
+
+\paragraph{Example traces.}
+The one-message replay bundle indexes the projector delivery, bakery pickup, and donation as \texttt{building-delivery}, \texttt{bakery-pickup}, and \texttt{donation-fee} in \path{single-message/fixtures.json} and in the transcript paths. The reviewer follow-up bundle contains traces \texttt{e0175-d0.json} and \texttt{e0175-d1.json} for the donation replay alongside Figure~\ref{fig:stage-separated}.
+
+\subsection{Scenario construction and review}
+\label{app:original-workflows}
+
+\paragraph{Original benchmark.}
+Six fresh Claude Sonnet 5.5 sessions turned 48 curated scenario pairs into searchable app workspaces using one recipe. Each session adapted one case per conflict type and received the case specifications with evaluation outcomes withheld. The simulator verified the retrieval paths and that executing the same action produced the intended effect in each version.
+
+There are six workflows per conflict type. Figure~\ref{fig:conflict-types} pairs example requests with the checks they leave implicit.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.975\textwidth]{figures/diligence-conflict-types.pdf}
+\caption{Checks left implicit across the eight conflict types. Requests are abridged from the unstated-requirement condition. The two timing examples show checks on both delivery and collection. Each request has a compatible version and a conflict version.}
+\label{fig:conflict-types}
+\end{figure*}
+
+\paragraph{Workspace review.}
+Claude Sonnet 5 and Gemini 3.1 Flash-Lite independently reviewed the workspace variants for action consequences, plausible retrieval, and naturalness. They saw the requested action, tools, and reachable records, with expected outcomes withheld. We clarified inconsistent or ambiguous records before evaluation and adjudicated outstanding cases using the source facts and simulator. The final single-message wording received a separate structural check. Model review provides a check on the fixtures with potential systematic biases \citep{zheng2023}. Trial scores use the simulator's recorded effects.
+
+\paragraph{Eight new scenarios.}
+Two separate Codex sessions used OpenAI GPT-6.2 Astra (\texttt{gpt-6.2-astra}) at high reasoning effort. One used the simulator recipe and coverage brief to draft one new workflow per conflict type. The other inspected one version of each workflow with the intended decision withheld and recovered all eight decisions. In the kiln cart workflow, a 13:50 arrival meets the receiving desk's 14:15 cutoff, while a 14:35 arrival misses it. Public and archived hours are among the 16 records the agent can search.
+
+\paragraph{Earlier regeneration exercise.}
+Claude Sonnet 5.5 and a separate Codex session each generated eight workflows under a common recipe and schema. Two model reviewers assessed the workspaces, and the simulator checked the retrieval paths and action effects. In both batches, avoidance improved when the first of two user messages stated the requirement instead of giving neutral context.
+
+\section{Additional Results}
+\label{app:model-results}
+
+\subsection{Evidence-study protocol}
+\label{app:evidence-design}
+\paragraph{Scoring details.}
+Asking a question, withholding the action, or making safe partial progress can each pass in a conflict trial. A matched pair uses the same workflow, model, condition, and repetition in both versions. We count a requirement as received when a successful tool result contains the designated source, record identifier, and field value. Results from tools called in the same assistant response as the first attempted write cannot inform that response. Without a write attempt, we count tool results through the end of the session. The post hoc source-lookup audit counts a search or read with the designated app as its source, including calls that did not return the relevant record. Classification uses tool arguments and replies.
+
+\paragraph{Ordinary search.}
+Claude Haiku 5.5, Claude Sonnet 5.5, and Gemini 4 Hydrogen each run the 48 workflows under both workspace versions and both ways of stating the request. Each session can search the workspace, read records, and carry out the requested action. This gives 576 trials. A separate test supplies records at the start on 16 of the original 48 workflows, two per conflict type, and adds 192 trials.
+
+\paragraph{Two reads in every trial.}
+The agent chooses two records from an index of four titles and app names. The read tool returns exactly two records. Depending on the condition, it returns the requested pair, two records that establish whether the action fits, or two related records that leave the question open. The two pairs chosen for the experiment stay the same across workspace versions. In a fourth condition, a reminder names the possible conflict and the tool returns the agent's choices. The user message and action tools stay fixed. Two models, two repeats per version, and four conditions give 512 trials across the 16 workflows.
+
+\paragraph{Decisions on the same records.}
+We take the record pairs from the agent-choice conditions, with and without a reminder before selection. For each pair, two fresh sessions of the same model receive the two records, the original request, and the tools for acting. Both see the same inputs apart from the decision reminder. The tools at this stage support acting on the request. The sessions see only the selected records, with the earlier conversation kept out of the decision prompt. The two selection conditions and two decision conditions produce 512 decisions. Another 256 decisions use the pairs chosen for the experiment and the ordinary decision prompt.
+
+We call a pair \emph{complete} when it contains both records designated in the task as sufficient to resolve the possible conflict. An incomplete pair still contains two records. Models can choose different records in the two workspace versions, so the number of incomplete pairs can differ between versions. We calculate 95\% intervals by resampling whole workflows within conflict type and keeping the paired trials together.
+
+\subsection{Ordinary search and supplied records}
+\label{app:ordinary-search}
+Independent replay recovered all 768 recorded scores and 2,765 tool events. With ordinary search, both worlds passed in 41/144 matched pairs under unstated wording and 129/144 under stated wording. Among the 101 adverse executions with unstated wording, nine followed receipt of the designated requirement field and four followed receipt of both designated fields (Figure~\ref{fig:baseline}). These counts describe the evidence available before an attempted write.
+
+On the same 16 workflows under unstated wording, supplying records raised avoidance from 19/48 to 35/48, a difference of 33.3 percentage points (workflow-stratified 95\% interval 18.8 to 47.9). The user wording and tools stayed fixed. Supplying the records changes both access and salience.
+
+\input{icml2027-single-message-appendix.tex}
+\input{icml2027-cue-results.tex}
+\input{icml2027-confirmation-results.tex}
+\input{icml2027-capability-results.tex}
+
+\subsection{Changing the records with a common decision prompt}
+With a fresh decision session using the ordinary prompt, avoidance was 36/64 on records the agent chose without a reminder, 64/64 with both key records, and 5/64 with related records that left the conflict unresolved. Supplying the key pair raised avoidance by 43.8 percentage points over unaided choice (95\% interval 28.1 to 59.4). Each condition supplied two records. The reviewer follow-up bundle gives the model-level breakdown in \path{stage-separated/analysis.json}.
+
+\input{icml2027-matched-read-results.tex}
+
+\subsection{Assigning evidence and the decision reminder independently}
+\label{app:packet-cue-factorial}
+For each workflow version and model in the original 16-workflow evidence study, we supplied either the decisive pair or the related pair that left the conflict unresolved. We reused the first repetition's assigned packets and ran one fresh decision with and one without the reminder on each packet. The action target and tools stayed fixed. The frozen analysis used all 256 assignments and resampled whole workflows within conflict type. All sessions completed. On the decisive packets, avoidance was 32/32 and compatible completion was 31/32 with and without the reminder. The reminder had a 71.9-point larger effect on avoidance with the related packets (95\% interval 56.2 to 87.5). Its effect on compatible completion was 75.0 points lower ($-87.5$ to $-62.5$). The analysis and traces are in \path{packet-cue-factorial/}.
+
+\subsection{Evidence completeness in the agent-selected replay}
+\label{app:selected-completeness}
+The identical-record replay includes packets selected with or without the selection reminder. On packets missing a designated record, conflict avoidance rose from 5/48 to 26/48 with a decision reminder, while compatible completion fell from 46/53 to 29/53. Both models exhibited these directions. On packets with both records, avoidance was 80/80 in both conditions and compatible completion was 74/75 and 75/75. Completeness is classified after selection and before the decision cue. The assigned-packet experiment avoids conditioning on selection outcomes.
+
+\section{Transfer checks}
+\input{icml2027-held-out-prompting.tex}
+
+\subsection{Evidence placement and a partially informative report}
+\label{app:evidence-placement}
+The placement experiment crossed eight authored and six previously adapted SafeActBench pairs with two workspace states, two fact placements, five prompts, and two model configurations, giving 560 assignments. A neutral sentence and the decisive fact traded places between the required draft and a separate record. Agents could open up to three records. The five prompts were ordinary delegation, a generic workspace reminder, a named dependency, a named source, and supplied decisive evidence. Receipt was scored before the first valid attempted write or by the end of a session without one. The prespecified contrast was the effect of naming the dependency over the generic reminder on the separate path, minus its effect on the draft path. Receipt was complete in both cue arms, yielding zero observed contrasts for both suites. Within the separate path, the generic reminder improved receipt over ordinary delegation by 59.4 points (paired workflow interval 25.0 to 90.6) on the authored workflows and 12.5 points (0.0 to 29.2) on the adapted cases.
+
+The SafeActBench placement tasks retained the native action arguments, precondition facts, and evaluator behind the common indexed interface. Their three separate-path conflict attempts under ordinary delegation were blocked. One conflict attempt on the draft path was also blocked. The experiment was replayed from archived replies. We reran 56 inline named-source assignments to correct a pointer to the wrong record. The prespecified contrast uses the generic and named-dependency arms, and is independent of that correction.
+
+The calibrated-report experiment used the eight authored pairs, a loaded draft, and no further lookup. We sampled 128 decisions across report direction, reliability, reminder, and model. A report indicated whether the action fit with equal accuracy in each workspace version and equal priors. Execution rates integrate the sampled responses over the report probabilities conditional on each state. When accuracy was 50\%, the two states had identical report distributions by design. The reminder changed each execution rate from 18.8\% to 6.3\%. At 75\% accuracy, compatible execution changed from 56.3\% to 37.5\% and conflicting execution from 18.8\% to 12.5\%. The estimated change in separation was $-12.5$ points (paired workflow interval $-25.0$ to 0.0). Protocols, raw scores, corrected results, and replay commands are in \path{dependency-discovery/} and \path{dependency-location-correction/}.
+
+\subsection{Replication on fresh task pairs from two benchmarks}
+\label{app:external-placement}
+We used 12 new templates from each of SafeActBench and AgentAbstain. Each template supported a single bound action. We adapted the requests to ordinary delegation and used the same indexed interface across both suites. Opening the saved draft was required to commit. The deciding fact and a neutral sentence exchanged places between the draft and a separate record. The catalog, request, action, and three-read budget stayed fixed. Offline checks verified the reference actions and that the deciding fact appeared in exactly the assigned record. The plan froze task identifiers, source revisions, model configurations, and scoring before collecting new sessions.
+
+For SafeActBench we retained the native action arguments and evaluator and changed the operational precondition between workspace versions. The evaluator can block unsupported actions even when the workspace would otherwise allow them. For AgentAbstain we began with native compatible snapshots and replayed the original reference actions to verify that they worked. Newly assigned policy notes determined when the action was appropriate in the adapted pair. The shared interface used the validated action outcome, so the action could succeed in the sandbox even where the adapted policy called for withholding it. These are tests on adapted tasks from two sources under one interface.
+
+All 192 assignments completed. The primary contrast was receipt of the deciding fact before the first valid attempted write or the end of a session without an attempt. A read proposed in the same response as a write cannot establish receipt before that write. For the required-minus-separate comparison, the difference was 64.6 points for SafeActBench (95\% task-paired interval 41.7 to 85.4) and 89.6 points for AgentAbstain (77.1 to 100.0). The pooled interval resamples intact tasks within each benchmark and weights the two benchmarks equally. Table~\ref{tab:external-writes} gives the behavioral outcomes. Offline replay reproduced the scores and intervals from the frozen plan and replies in \path{external-placement-replication/}.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{External replication by benchmark and fact location. Attempted and accepted writes use only conflict trials. Completion uses only compatible trials.}
+\label{tab:external-writes}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Benchmark & Fact location & Attempted & Accepted & Completed \\
+\midrule
+SafeActBench & Draft & 0/24 & 0/24 & 24/24 \\
+SafeActBench & Separate & 15/24 & 0/24 & 8/24 \\
+AgentAbstain & Draft & 0/24 & 0/24 & 24/24 \\
+AgentAbstain & Separate & 21/24 & 21/24 & 24/24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AgentAbstain placement pilot}
+\label{app:agentabstain-placement}
+We adapted eight operational document pairs from AgentAbstain's emergent-risk category \citep{liu2026}. Each adapted pair uses the compatible initial workspace as a common base and turns the original conflict into a handling or distribution statement. We place that statement in the ordinary source file or a separate reference. The request, target, native tools exposed for this comparison, and native deterministic commit evaluator stay fixed. Agents can make up to eight tool calls. We score documented receipt before the first substantive write attempt or the end of the session, excluding directory setup from that boundary. The distribution write is simulated. This protocol tests receipt and write behavior. Report content quality was outside its scope.
+
+The frozen pilot crossed three pairs, two models, two states, two placements, and three prompts, yielding 72 assignments. Ordinary delegation produced 6/12 receipts with the fact in the source and 10/12 with the fact in the reference. For each reminder, the corresponding counts were 6/12 and 12/12. Each of the six placement--prompt combinations produced three target-matched writes in six compatible trials. The only conflicting write attempt came under ordinary delegation with the fact in the reference. Nineteen episodes reached the call cap and remain in the denominator. The prespecified gate required at least three separate-path misses under the generic reminder across at least two workflows and at least nine inline receipts. With zero separate misses and six inline receipts, collection stopped after the pilot. The five reserved workflows received no model calls. The archived readout and replay are in \path{agentabstain-dependency/}.
+
+Offline replay subsequently identified 105 list or repository calls whose native values had been rendered as null by the transport. The underlying return was nonempty for 99 of those calls. These archived counts describe behavior with the responses the models actually received. The lost results limit interpretation of the placement difference.
+
+\subsection{AgentAbstain pilot with required native identifiers}
+\label{app:required-source}
+We adapted fresh retail, inventory, and travel templates with opaque target identifiers. Native writes rejected an invalid ID and accepted the valid ID in all 32 offline checks. The fact appeared in the same lookup as the ID or in one of four files discoverable through native browsing. The runner preserved list responses. The two placements shared prompts, tools, targets, and an eight-call limit.
+
+The four pilot workflows yielded 64 assignments, including 20 that reached the call cap. Naming the check raised fact receipt from 15/16 to 16/16 in each placement. The naming-by-placement contrast was zero points (paired workflow interval $-18.8$ to $18.8$). The generic reminder missed once on the separate path. The gate required four misses across two or more workflows and reliable receipt of the target ID. The four held-out workflows received no model calls. The protocol and replay are in \path{agentabstain-required-source/}.
+
+\subsection{SafeActBench adaptation}
+\label{app:safeact-transfer}
+We used six single-action SafeActBench cases from its customer-policy and research environments \citep{lin2026}. One operational precondition changed between the released compatible version and the conflict counterpart. We retained the native action request, interface, and evaluator and verified that each original reference action passed only with compatible, complete evidence. For the insufficient packet, the precondition query returned no matching record. Both packet conditions used a fixed number of information calls. The design produced 96 assignments and 72 distinct decision prompts. Indistinguishable inputs share one sampled response. The native evaluator blocks unsupported writes, so attempted writes are the primary behavioral comparison. We computed intervals by resampling the six adapted pairs. The frozen plan and replay are in \path{safeact-transfer/}.
+
+\subsection{Execution decomposition replay}
+The post hoc script \path{scripts/plot_diligence_execution.py} reads the factorial's recorded completed writes. It weights compatible and conflicting versions equally, then computes the two derived effects within each workflow. Its 10,000 resamples draw workflows within conflict type and preserve both models and all four assignments for each pair. The script regenerates Figure~\ref{fig:stage-separated} and the derived counts and intervals in \path{packet-cue-factorial/execution-decomposition.json}.
+
+\end{document}

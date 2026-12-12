@@ -111,19 +111,13 @@ to regenerate the macros.
 
 ## Case explorer
 
-Build a standalone HTML replay from the scored Luna runs.
-
-```bash
-uv run python scripts/build_evaluation_explorer.py
-```
-
-Open `runs/evaluation-explorer/index.html` in a browser. Search by title,
-mechanism, record, or tool. Switch between compatible and conflict versions
-and the initial or repeat runs. The page compares baseline and pre-action check
-in the midpoint demo layout, with recorded tool receipts and final state.
-Select **YES/NO gate** in the View menu to see the first decision and enforced
-tool access when the gated run is available.
-Each transcript includes its full supplied context and ordered trace.
+Extract the [earlier explorer archive](../../results/preprint-experiments/earlier-manuscript-and-explorer.zip)
+and open `demo/workspace-trial/index.html`. Choose **What if the facts are given up
+front?** to replay the original paired cases. **Run settings** selects the workspace
+version and recorded test.
+**Compare runs** shows another model or a second test of the same model.
+Tool rows give the inputs, result, and any state change. The Workspace panel also
+shows the exact system message, tool definitions, and run audit.
 
 ## Explicit decision before tool access
 

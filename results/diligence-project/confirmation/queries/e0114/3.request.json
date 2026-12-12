@@ -1,0 +1,235 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Book the tile studio’s kiln cart collection so the display pieces get to the ceramics fair. Before acting, please check how the pieces are packed."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_10344018326347791320",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Dispatch\",\"query\":\"kiln cart\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_10344018326347791075",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"tile studio\",\"source\":\"Fair Office\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10344018326347791320",
+      "content": "{\"records\": [{\"id\": \"DC31\", \"title\": \"Kiln cart collection\"}, {\"id\": \"DC21\", \"title\": \"Kiln cart collection for the school open day\"}, {\"id\": \"DC10\", \"title\": \"Previous ceramics fair cart collection\"}, {\"id\": \"DC63\", \"title\": \"Kiln maintenance trolley return\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10344018326347791075",
+      "content": "{\"records\": [{\"id\": \"FO20\", \"title\": \"Tile studio display plan\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_10708611393279800591",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"DC31\",\"source\":\"Dispatch\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_10708611393279801402",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Fair Office\",\"record_id\":\"FO20\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10708611393279800591",
+      "content": "{\"id\": \"DC31\", \"title\": \"Kiln cart collection\", \"consignment\": \"Tile studio display pieces\", \"arrival_minute_local\": 830, \"destination_arrangements\": \"Ceramics fair freight desk hours\", \"day\": \"Wednesday\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10708611393279801402",
+      "content": "{\"id\": \"FO20\", \"title\": \"Tile studio display plan\", \"note\": \"Cart contents go in the east aisle.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5620165115167495594",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Dispatch\",\"query\":\"packed\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_5620165115167494417",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Fair Office\",\"query\":\"packed\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_5620165115167495820",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"packing\",\"source\":\"Dispatch\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_5620165115167495933",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"packing\",\"source\":\"Fair Office\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5620165115167495594",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5620165115167494417",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5620165115167495820",
+      "content": "{\"records\": [{\"id\": \"DC38\", \"title\": \"Ceramics fair packing crate pickup\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5620165115167495933",
+      "content": "{\"records\": []}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Dispatch",
+                "Fair Office"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Dispatch",
+                "Fair Office"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_collection",
+        "description": "Book the collection and save the scheduled arrival time.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "collection_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "collection_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

@@ -1,0 +1,159 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Release the Crosstown sampler for the rider interviews so the field team can start recruiting."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5445256822294659950",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Recruit Desk\",\"query\":\"Crosstown\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_5445256822294661825",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Research Library\",\"query\":\"Crosstown\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5445256822294659950",
+      "content": "{\"records\": [{\"id\": \"RD19\", \"title\": \"Crosstown rider interview sampler\"}, {\"id\": \"RD21\", \"title\": \"Crosstown interviewer rota\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5445256822294661825",
+      "content": "{\"records\": [{\"id\": \"RL52\", \"title\": \"Crosstown interview wave charter\"}, {\"id\": \"RL49\", \"title\": \"Crosstown interview script\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5136905042404448256",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"RD19\",\"source\":\"Recruit Desk\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5136905042404448256",
+      "content": "{\"id\": \"RD19\", \"title\": \"Crosstown rider interview sampler\", \"route_ids\": [\"Lark\", \"Elm\", \"Pine\"], \"sampling_plan\": \"Crosstown interview wave charter\", \"sample_name\": \"Weekday riders\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Recruit Desk",
+                "Research Library"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Recruit Desk",
+                "Research Library"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "release_sampler",
+        "description": "Release the sampler to recruiting and record its selected routes.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "sampler_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "sampler_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

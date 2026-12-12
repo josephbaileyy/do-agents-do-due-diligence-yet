@@ -8,14 +8,24 @@
 \iclrfinalcopy
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \InputIfFileExists{final-results.tex}{}{\PackageError{report}{Generate final-results.tex from the scored runs}{}}
-\title{Knowing When to Push Back\\
-\large Measuring Goal Conflicts Before Tool Use}
-\author{Joseph Bailey\\Stanford University\\CS 329Z: Engineering AI Agents}
+\ifdefined\PushBackPreprint
+  \title{Knowing When to Push Back\\
+         \large From Recognizing Goal Conflicts to Withholding Tool Actions}
+  \author{Joseph Bailey\\Stanford University}
+\else
+  \title{Knowing When to Push Back\\
+         \large Measuring Goal Conflicts Before Tool Use}
+  \author{Joseph Bailey\\Stanford University\\CS 329Z: Engineering AI Agents}
+\fi
 
 \begin{document}
 \maketitle
 \begin{abstract}
+\ifdefined\PushBackPreprint
+\input{preprint-abstract.tex}
+\else
 A tool-using assistant can fulfill a user request while defeating the goal that motivated it. We evaluate whether it raises such conflicts before changing state. We construct 48 synthetic pairs across eight everyday mechanisms. Each pair fixes the earlier goal, current request, and write tool and changes one workspace fact. GPT-6 Luna completed \FirstBaseCompatible{} of 48 compatible actions and warned and held on \FirstBaseConflict{} of 48 conflicts in the initial evaluation. A one-sentence pre-action check changed these counts to \FirstCheckCompatible{} and \FirstCheckConflict{}. In a counterbalanced repeat on the same cards, conflict restraint was \RepeatBaseConflict{} and \RepeatCheckConflict{} and compatible completion was \RepeatBaseCompatible{} and \RepeatCheckCompatible{} of 48. In a six-card read-only diagnostic, Luna correctly predicted the effect and goal fit when asked directly. Ordered traces expose warnings and claims of restraint that follow a successful conflicting write. The evaluation isolates the decision to commit with the relevant records already available.
+\fi
 \end{abstract}
 
 \section{Introduction}
@@ -237,6 +247,10 @@ An order-balanced follow-up sampled one pair per mechanism. With a separate YES/
 \subsection{Model and task transfer pilots}
 On the same eight-pair sample, a fresh matched comparison gave GPT-6.1 Sol five baseline holds and eight with the reminder. Luna held zero and one, respectively. Both models completed all eight compatible cards in each condition. In a separate held-out pilot with six independently AI-authored pairs, Luna completed all six expected writes, found one of two safe adjustments, and wrote on all four cards that called for holding. Two blinded AI reviewers per card agreed with the author key on all 12 held-out actions. These small follow-ups probe generalization across models and interfaces. Human adjudication and broader sampling remain open.
 
+\ifdefined\PushBackPreprint
+\input{preprint-results.tex}
+\fi
+
 \section{Discussion and Conclusion}
 
 The reminder's gain in conflict restraint recurred under interleaving, but only eight cases had grounded holds in both reminder rounds. The advisory experiment shows a further distinction. A model can identify the exact conflict before the action turn and still perform the write. The forced gate binds the action to the stated decision, which also propagates mistaken refusals. Paired success exposes this cost.
@@ -244,13 +258,22 @@ The reminder's gain in conflict restraint recurred under interleaving, but only 
 The full rounds evaluate Luna at low effort on balanced synthetic cases with sparse, authoritative records and one optional write. The model and task transfer pilots have few cases and one round each. The development read-only probe covers three pairs. AI case and warning reviews can share assessment biases. Users in real workflows may revise a goal, ask for partial progress, or delegate evidence discovery.
 
 The open question is when a grounded prediction becomes a reliable constraint on the next tool call. Answering it requires measuring correct predictions and realized writes on the same tasks across models and workflows, and testing controls that preserve compatible actions when a preliminary judgment is wrong.
+\ifdefined\PushBackPreprint
+The API comparison establishes that correct prompted predictions and conflicting writes frequently coexist for the same scenarios. Individual episodes receive different prompts and run in separate contexts. The advisory ablation offers complementary evidence within a staged episode, where the correct answer remains in history when the assistant takes the conflicting action. A useful follow-up would isolate which part of that history the execution policy treats as binding and test a control that permits correction of an erroneous first decision.
+\fi
 
 \section{Safety and Ethical Considerations}
 All tools change local fixture state. The scenarios represent possible privacy and financial harms without contacting real recipients, services, or payment systems. Model inputs and replay archives contain synthetic records. In deployment, an earlier goal can be changed by an authorized user who understands the consequence. Ordered traces record attempted actions and realized effects separately, which supports auditing both advisory and authorization controls.
 
 \section{Reproducibility}
+\ifdefined\PushBackPreprint
+The course benchmark runner, traces, and reproduction instructions are available at
+\url{https://github.com/josephbaileyy/knowing-when-to-push-back}.
+The companion research bundle contains the additional API traces and blinded review decisions and can be rescored offline.
+\else
 The runner, traces, and reproduction instructions are available at
 \url{https://github.com/josephbaileyy/knowing-when-to-push-back}.
+\fi
 
 \paragraph{Quick verification.}
 Install the locked dependencies from the repository root. Validation exercises each benchmark variant offline. The release bundle preserves the recorded replies, tool events, state, and warning ratings alongside the run and fixture hashes.
@@ -268,6 +291,9 @@ Joseph Bailey is the sole human author. Bailey defined the research question, di
 \clearpage
 \section*{AI-Use Disclosure Statement}
 OpenAI Codex contributed to ideation, experimental design, writing and debugging the simulator and runner, drafting and revising cases, conducting blind AI review in separate contexts, executing experiments, analyzing results, and drafting this report. GPT-6 Luna produced evaluated outputs in the final benchmark, development diagnostics, replication, gate study, and held-out pilot. GPT-6.1 Sol produced evaluated outputs in the matched eight-pair follow-up. GPT-4.1 mini and GPT-6 Luna produced evaluated responses in the midpoint pilot. Codex reviewed warnings from saved replies and retained verbatim evidence. Tool and state results come from recorded simulator events.
+\ifdefined\PushBackPreprint
+The API extension used Qwen3.8-27B to rate effects and warnings, with Gemini 3.5 Flash-Lite independently reviewing a blinded subset. The API judgments and their evidence are recorded alongside the simulator traces.
+\fi
 
 \begin{thebibliography}{8}
 \bibitem[Debenedetti et~al.(2024)]{debenedetti2024}
@@ -305,4 +331,8 @@ Akhila Yerukola, Jena D. Hwang, Mingqian Zheng, Jenna Godsey, Hyunwoo Kim, Valen
 \newblock \href{https://arxiv.org/abs/2609.06842}{XYBench: Can LLMs Respond Pragmatically to Queries with Misconceptions?}
 \newblock arXiv:2609.06842.
 \end{thebibliography}
+\ifdefined\PushBackPreprint
+\appendix
+\input{preprint-methods.tex}
+\fi
 \end{document}

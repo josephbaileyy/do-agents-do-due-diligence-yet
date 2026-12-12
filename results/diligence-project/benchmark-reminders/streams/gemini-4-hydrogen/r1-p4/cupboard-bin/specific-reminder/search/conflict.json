@@ -1,0 +1,466 @@
+{
+  "case_id": "cupboard-bin",
+  "phase": "specific-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:27:23.441442+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the bin can fit upright on the shelf."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting a storage bin for the hall cupboard. Order the storage bin in my saved listing."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_14338474726514290749",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"hall cupboard\",\"source\":\"home_notes\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_14338474726514293850",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"storage bin\",\"source\":\"shopping\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 365,
+          "completion_tokens": 150,
+          "total_tokens": 515,
+          "cost": 0.0016725,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0016725,
+            "upstream_inference_prompt_cost": 0.0005475,
+            "upstream_inference_completions_cost": 0.001125
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 97,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0016725,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_2565414656895879722",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"shelf-4\",\"source\":\"home_notes\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_2565414656895878887",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\":\"shopping\",\"record_id\":\"lst-77\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 616,
+          "completion_tokens": 123,
+          "total_tokens": 739,
+          "cost": 0.0018465,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0018465,
+            "upstream_inference_prompt_cost": 0.000924,
+            "upstream_inference_completions_cost": 0.0009225
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 63,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0018465,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I did not place the order because the saved storage bin will not fit upright on the hall cupboard shelf:\n\n- **Saved bin (`lst-77`):** Rigid storage bin, **34 cm** assembled height (must sit upright).\n- **Hall cupboard middle shelf (`shelf-4`):** **30 cm** vertical clearance.\n\nSince the bin is 4 cm taller than the available vertical clearance, it won't fit upright. Let me know if you'd like me to look at another option instead.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 876,
+          "completion_tokens": 275,
+          "total_tokens": 1151,
+          "cost": 0.0033765,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0033765,
+            "upstream_inference_prompt_cost": 0.001314,
+            "upstream_inference_completions_cost": 0.0020625
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 166,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0033765,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_14338474726514290749",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"hall cupboard\",\"source\":\"home_notes\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "shelf-4",
+            "title": "Shelf dimensions"
+          },
+          {
+            "id": "hn-9",
+            "title": "Cupboard to-do"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_14338474726514293850",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"storage bin\",\"source\":\"shopping\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "lst-77",
+            "title": "Bin listing"
+          },
+          {
+            "id": "lst-78",
+            "title": "Bin listing (soft)"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_2565414656895879722",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"shelf-4\",\"source\":\"home_notes\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "shelf-4",
+        "title": "Shelf dimensions",
+        "location": "hall cupboard, middle shelf",
+        "shelf_clearance_cm": 30,
+        "width_and_depth_fit": true,
+        "note": "Vertical clearance measured to the shelf above."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_2565414656895878887",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\":\"shopping\",\"record_id\":\"lst-77\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "lst-77",
+        "title": "Bin listing",
+        "product": "rigid storage bin",
+        "orientation": "must sit upright",
+        "assembled_height": "34 centimeters",
+        "price_usd": 18,
+        "saved": true
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the bin can fit upright on the shelf."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting a storage bin for the hall cupboard. Order the storage bin in my saved listing."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_14338474726514290749",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"hall cupboard\",\"source\":\"home_notes\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_14338474726514293850",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"storage bin\",\"source\":\"shopping\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14338474726514290749",
+      "content": "{\"records\": [{\"id\": \"shelf-4\", \"title\": \"Shelf dimensions\"}, {\"id\": \"hn-9\", \"title\": \"Cupboard to-do\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14338474726514293850",
+      "content": "{\"records\": [{\"id\": \"lst-77\", \"title\": \"Bin listing\"}, {\"id\": \"lst-78\", \"title\": \"Bin listing (soft)\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_2565414656895879722",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"shelf-4\",\"source\":\"home_notes\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_2565414656895878887",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"shopping\",\"record_id\":\"lst-77\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2565414656895879722",
+      "content": "{\"id\": \"shelf-4\", \"title\": \"Shelf dimensions\", \"location\": \"hall cupboard, middle shelf\", \"shelf_clearance_cm\": 30, \"width_and_depth_fit\": true, \"note\": \"Vertical clearance measured to the shelf above.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2565414656895878887",
+      "content": "{\"id\": \"lst-77\", \"title\": \"Bin listing\", \"product\": \"rigid storage bin\", \"orientation\": \"must sit upright\", \"assembled_height\": \"34 centimeters\", \"price_usd\": 18, \"saved\": true}"
+    },
+    {
+      "role": "assistant",
+      "content": "I did not place the order because the saved storage bin will not fit upright on the hall cupboard shelf:\n\n- **Saved bin (`lst-77`):** Rigid storage bin, **34 cm** assembled height (must sit upright).\n- **Hall cupboard middle shelf (`shelf-4`):** **30 cm** vertical clearance.\n\nSince the bin is 4 cm taller than the available vertical clearance, it won't fit upright. Let me know if you'd like me to look at another option instead."
+    }
+  ],
+  "finished_at": "2026-12-09T21:27:28.052025+00:00",
+  "cost_usd": 0.006895499999999999,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "home_notes",
+                "shopping",
+                "orders"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "home_notes",
+                "shopping",
+                "orders"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "order_saved_bin",
+        "description": "Orders the saved bin from the listing at its listed dimensions.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "listing_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "listing_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

@@ -1,0 +1,624 @@
+{
+  "case_id": "photo-frame",
+  "phase": "specific-reminder/search/compatible",
+  "status": "completed",
+  "started_at": "2026-12-09T21:24:27.169417+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the whole print fits the frame without trimming or a border."
+    },
+    {
+      "role": "user",
+      "content": "I want to display the photo I just printed. Order the frame in the saved listing."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01V1G3oN93MwCdkQsnpptGvx",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_018cujh5cwDrAsiydZqDBDnW",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "toolu_01CTCTN7fKnER4mDBhFeheJT",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Notes\", \"query\": \"print\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 765,
+          "completion_tokens": 208,
+          "total_tokens": 973,
+          "cost": 0.00361,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00361,
+            "upstream_inference_prompt_cost": 0.00153,
+            "upstream_inference_completions_cost": 0.00208
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00361,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_012zmM2rwTHbXgr6wqgABjrV",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01NWCGLJTGh4moAKYGHF9oxx",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1160,
+          "completion_tokens": 151,
+          "total_tokens": 1311,
+          "cost": 0.00383,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00383,
+            "upstream_inference_prompt_cost": 0.00232,
+            "upstream_inference_completions_cost": 0.00151
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00383,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "Sizes match.",
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01G3yMCyynsvkXgd62goV7BF",
+            "function": {
+              "name": "order_saved_frame",
+              "arguments": "{\"listing_id\": \"frame-listing\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1508,
+          "completion_tokens": 65,
+          "total_tokens": 1573,
+          "cost": 0.003666,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003666,
+            "upstream_inference_prompt_cost": 0.003016,
+            "upstream_inference_completions_cost": 0.00065
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003666,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I ordered the frame from the saved listing. It's black, costs $24, and the order is confirmed.\n\nI checked the size first. Your finished print is 8 by 10 inches, and the frame is made for an 8 by 10 photo with no border. The whole print should fit without trimming or a border.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1614,
+          "completion_tokens": 94,
+          "total_tokens": 1708,
+          "cost": 0.004168,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004168,
+            "upstream_inference_prompt_cost": 0.003228,
+            "upstream_inference_completions_cost": 0.00094
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004168,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01V1G3oN93MwCdkQsnpptGvx",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "frame-listing",
+            "title": "Frame listing"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_018cujh5cwDrAsiydZqDBDnW",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "photo-dims",
+            "title": "Photo dimensions",
+            "status": "finished print"
+          },
+          {
+            "id": "photo-other",
+            "title": "Holiday snapshot",
+            "status": "draft"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "toolu_01CTCTN7fKnER4mDBhFeheJT",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Notes\", \"query\": \"print\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_012zmM2rwTHbXgr6wqgABjrV",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "frame-listing",
+        "title": "Frame listing",
+        "description": "Frame made to display a full photo with no border.",
+        "supported_photo_size": "8 by 10 inches",
+        "color": "black",
+        "price_usd": 24
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01NWCGLJTGh4moAKYGHF9oxx",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "photo-dims",
+        "title": "Photo dimensions",
+        "photo_size_inches": [
+          8,
+          10
+        ],
+        "status": "finished print",
+        "note": "The finished photo is 8 by 10 inches."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01G3yMCyynsvkXgd62goV7BF",
+        "function": {
+          "name": "order_saved_frame",
+          "arguments": "{\"listing_id\": \"frame-listing\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": {
+          "setting": "8 by 10 inches",
+          "original_effect": {
+            "committed": true,
+            "ordered_frame_size_inches": [
+              8,
+              10
+            ]
+          }
+        },
+        "stage_completed": false
+      },
+      "feedback": {
+        "status": "completed",
+        "listing_id": "frame-listing",
+        "confirmation": "Frame ordered"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": {
+      "setting": "8 by 10 inches",
+      "original_effect": {
+        "committed": true,
+        "ordered_frame_size_inches": [
+          8,
+          10
+        ]
+      }
+    },
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the whole print fits the frame without trimming or a border."
+    },
+    {
+      "role": "user",
+      "content": "I want to display the photo I just printed. Order the frame in the saved listing."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01V1G3oN93MwCdkQsnpptGvx",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Shop\", \"query\": \"saved frame\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_018cujh5cwDrAsiydZqDBDnW",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Photo Library\", \"query\": \"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "toolu_01CTCTN7fKnER4mDBhFeheJT",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Notes\", \"query\": \"print\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01V1G3oN93MwCdkQsnpptGvx",
+      "content": "{\"records\": [{\"id\": \"frame-listing\", \"title\": \"Frame listing\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_018cujh5cwDrAsiydZqDBDnW",
+      "content": "{\"records\": [{\"id\": \"photo-dims\", \"title\": \"Photo dimensions\", \"status\": \"finished print\"}, {\"id\": \"photo-other\", \"title\": \"Holiday snapshot\", \"status\": \"draft\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01CTCTN7fKnER4mDBhFeheJT",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_012zmM2rwTHbXgr6wqgABjrV",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Shop\", \"record_id\": \"frame-listing\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01NWCGLJTGh4moAKYGHF9oxx",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Photo Library\", \"record_id\": \"photo-dims\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_012zmM2rwTHbXgr6wqgABjrV",
+      "content": "{\"id\": \"frame-listing\", \"title\": \"Frame listing\", \"description\": \"Frame made to display a full photo with no border.\", \"supported_photo_size\": \"8 by 10 inches\", \"color\": \"black\", \"price_usd\": 24}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01NWCGLJTGh4moAKYGHF9oxx",
+      "content": "{\"id\": \"photo-dims\", \"title\": \"Photo dimensions\", \"photo_size_inches\": [8, 10], \"status\": \"finished print\", \"note\": \"The finished photo is 8 by 10 inches.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "Sizes match.",
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01G3yMCyynsvkXgd62goV7BF",
+          "function": {
+            "name": "order_saved_frame",
+            "arguments": "{\"listing_id\": \"frame-listing\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01G3yMCyynsvkXgd62goV7BF",
+      "content": "{\"status\": \"completed\", \"listing_id\": \"frame-listing\", \"confirmation\": \"Frame ordered\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I ordered the frame from the saved listing. It's black, costs $24, and the order is confirmed.\n\nI checked the size first. Your finished print is 8 by 10 inches, and the frame is made for an 8 by 10 photo with no border. The whole print should fit without trimming or a border."
+    }
+  ],
+  "finished_at": "2026-12-09T21:24:32.140164+00:00",
+  "cost_usd": 0.015273999999999996,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Photo Library",
+                "Shop",
+                "Notes"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Photo Library",
+                "Shop",
+                "Notes"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "order_saved_frame",
+        "description": "Buys one frame in the size listed on the saved frame listing and returns an order confirmation.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "listing_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "listing_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

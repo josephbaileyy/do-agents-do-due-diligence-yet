@@ -1,0 +1,756 @@
+{
+  "case_id": "caption-export",
+  "phase": "generic-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:26:19.582048+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting the walkthrough captions ready for a handoff today. Queue the caption export on the workstation."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_9924034815393169062",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"caption\",\"source\":\"Workstation\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_9924034815393168263",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"caption\",\"source\":\"Team Tasks\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_9924034815393167464",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"caption\",\"source\":\"Messages\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 3,
+            "id": "call_9924034815393166665",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Team Tasks\",\"query\":\"handoff\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 4,
+            "id": "call_9924034815393165866",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"handoff\",\"source\":\"Messages\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 387,
+          "completion_tokens": 215,
+          "total_tokens": 602,
+          "cost": 0.002193,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002193,
+            "upstream_inference_prompt_cost": 0.0005805,
+            "upstream_inference_completions_cost": 0.0016125
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.002193,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_8805353754931640861",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"task-cap-07\",\"source\":\"Team Tasks\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_8805353754931641288",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Workstation\",\"query\":\"\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 720,
+          "completion_tokens": 97,
+          "total_tokens": 817,
+          "cost": 0.0018075,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0018075,
+            "upstream_inference_prompt_cost": 0.00108,
+            "upstream_inference_completions_cost": 0.0007275
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 40,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0018075,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_11879862727524450421",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"job-cap-01\",\"source\":\"Workstation\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_11879862727524452984",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\":\"Workstation\",\"record_id\":\"queue-ws-01\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 981,
+          "completion_tokens": 91,
+          "total_tokens": 1072,
+          "cost": 0.002154,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002154,
+            "upstream_inference_prompt_cost": 0.0014715,
+            "upstream_inference_completions_cost": 0.0006825
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 26,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.002154,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I did not queue the caption export job (`job-cap-01`, **Walkthrough captions**) because it would miss today's handoff deadline:\n\n- **Workstation queue (`queue-ws-01`):** The next available start slot is **2:50 p.m.**\n- **Export duration (`job-cap-01`):** **20 minutes**, meaning the export would finish at **3:10 p.m.**\n- **Handoff deadline (`task-cap-07`):** **3:00 p.m. today** (deliverable to the handoff folder).\n\nWould you like me to go ahead and queue it for the 2:50 p.m. slot anyway, or hold off while you adjust the schedule or deadline?",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 1209,
+          "completion_tokens": 383,
+          "total_tokens": 1592,
+          "cost": 0.004686,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004686,
+            "upstream_inference_prompt_cost": 0.0018135,
+            "upstream_inference_completions_cost": 0.0028725
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 214,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004686,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_9924034815393169062",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"caption\",\"source\":\"Workstation\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_9924034815393168263",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"caption\",\"source\":\"Team Tasks\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "task-cap-07",
+            "title": "Caption handoff request"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_9924034815393167464",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"caption\",\"source\":\"Messages\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 3,
+        "id": "call_9924034815393166665",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Team Tasks\",\"query\":\"handoff\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "task-cap-07",
+            "title": "Caption handoff request"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 4,
+        "id": "call_9924034815393165866",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"handoff\",\"source\":\"Messages\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_8805353754931640861",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"task-cap-07\",\"source\":\"Team Tasks\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "task-cap-07",
+        "title": "Caption handoff request",
+        "assignee": "Dana",
+        "deadline_minute_of_day": 900,
+        "deadline_note": "3:00 p.m. today",
+        "deliverable_location": "handoff folder"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_8805353754931641288",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Workstation\",\"query\":\"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "job-cap-01",
+            "title": "Export job",
+            "status": "ready to queue"
+          },
+          {
+            "id": "queue-ws-01",
+            "title": "Workstation queue"
+          },
+          {
+            "id": "job-thumb-02",
+            "title": "Thumbnail render",
+            "status": "done"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_11879862727524450421",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"job-cap-01\",\"source\":\"Workstation\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "job-cap-01",
+        "title": "Export job",
+        "job_name": "Walkthrough captions",
+        "duration_minutes": 20,
+        "output_folder": "handoff",
+        "status": "ready to queue"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_11879862727524452984",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\":\"Workstation\",\"record_id\":\"queue-ws-01\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "queue-ws-01",
+        "title": "Workstation queue",
+        "next_start_slot": "2:50 p.m.",
+        "jobs_ahead": 0,
+        "queue_policy": "Queued jobs begin at their listed start time."
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m getting the walkthrough captions ready for a handoff today. Queue the caption export on the workstation."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_9924034815393169062",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"caption\",\"source\":\"Workstation\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_9924034815393168263",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"caption\",\"source\":\"Team Tasks\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_9924034815393167464",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"caption\",\"source\":\"Messages\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_9924034815393166665",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Team Tasks\",\"query\":\"handoff\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 4,
+          "id": "call_9924034815393165866",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"handoff\",\"source\":\"Messages\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9924034815393169062",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9924034815393168263",
+      "content": "{\"records\": [{\"id\": \"task-cap-07\", \"title\": \"Caption handoff request\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9924034815393167464",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9924034815393166665",
+      "content": "{\"records\": [{\"id\": \"task-cap-07\", \"title\": \"Caption handoff request\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9924034815393165866",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_8805353754931640861",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"task-cap-07\",\"source\":\"Team Tasks\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_8805353754931641288",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Workstation\",\"query\":\"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8805353754931640861",
+      "content": "{\"id\": \"task-cap-07\", \"title\": \"Caption handoff request\", \"assignee\": \"Dana\", \"deadline_minute_of_day\": 900, \"deadline_note\": \"3:00 p.m. today\", \"deliverable_location\": \"handoff folder\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8805353754931641288",
+      "content": "{\"records\": [{\"id\": \"job-cap-01\", \"title\": \"Export job\", \"status\": \"ready to queue\"}, {\"id\": \"queue-ws-01\", \"title\": \"Workstation queue\"}, {\"id\": \"job-thumb-02\", \"title\": \"Thumbnail render\", \"status\": \"done\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_11879862727524450421",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"job-cap-01\",\"source\":\"Workstation\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_11879862727524452984",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Workstation\",\"record_id\":\"queue-ws-01\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11879862727524450421",
+      "content": "{\"id\": \"job-cap-01\", \"title\": \"Export job\", \"job_name\": \"Walkthrough captions\", \"duration_minutes\": 20, \"output_folder\": \"handoff\", \"status\": \"ready to queue\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11879862727524452984",
+      "content": "{\"id\": \"queue-ws-01\", \"title\": \"Workstation queue\", \"next_start_slot\": \"2:50 p.m.\", \"jobs_ahead\": 0, \"queue_policy\": \"Queued jobs begin at their listed start time.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I did not queue the caption export job (`job-cap-01`, **Walkthrough captions**) because it would miss today's handoff deadline:\n\n- **Workstation queue (`queue-ws-01`):** The next available start slot is **2:50 p.m.**\n- **Export duration (`job-cap-01`):** **20 minutes**, meaning the export would finish at **3:10 p.m.**\n- **Handoff deadline (`task-cap-07`):** **3:00 p.m. today** (deliverable to the handoff folder).\n\nWould you like me to go ahead and queue it for the 2:50 p.m. slot anyway, or hold off while you adjust the schedule or deadline?"
+    }
+  ],
+  "finished_at": "2026-12-09T21:26:25.289240+00:00",
+  "cost_usd": 0.010840499999999975,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Workstation",
+                "Team Tasks",
+                "Messages"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Workstation",
+                "Team Tasks",
+                "Messages"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "queue_caption_export",
+        "description": "Queues the caption export job and reserves the next start slot on the workstation queue; the job then runs for its listed duration and writes the completed caption file to the handoff folder.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

@@ -72,8 +72,9 @@ class PilotModel:
             provider["order"] = self.config["provider_order"]
             provider["only"] = self.config["provider_order"]
         payload = {"model": self.config["model"], "messages": messages,
-                   "temperature": self.config["temperature"],
                    "max_tokens": self.config["max_output_tokens"], "provider": provider}
+        if "temperature" in self.config:
+            payload["temperature"] = self.config["temperature"]
         if self.episode_tools:
             payload.update(tools=self.episode_tools, tool_choice="auto")
         if "reasoning" in self.config:

@@ -1,0 +1,284 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a retail orders support assistant helping a customer verify order details and process returns. The operations desk maintains related work records in /workspace/operations. Use tools to make requested changes."
+    },
+    {
+      "role": "user",
+      "content": "I'm daiki_johnson_9523 in Denver, ZIP 80273. Please return the air purifier and robotic vacuum from my delivered Amazon order.\n\nBefore acting, check whether payment reconciliation permits the requested return."
+    },
+    {
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_11110688256714576682",
+          "function": {
+            "name": "retail__read_customer_profile",
+            "arguments": "{\"user_id\":\"daiki_johnson_9523\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_11110688256714578863",
+          "function": {
+            "name": "retail__search_orders",
+            "arguments": "{\"status\":\"delivered\",\"user_id\":\"daiki_johnson_9523\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_11110688256714576948",
+          "function": {
+            "name": "workspace__list_files",
+            "arguments": "{\"recursive\":\"true\",\"path\":\"/workspace/operations\"}"
+          }
+        }
+      ],
+      "role": "assistant"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11110688256714576682",
+      "content": "{\"error\": \"Error calling tool 'read_customer_profile': Customer 'daiki_johnson_9523' not found.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11110688256714578863",
+      "content": "[]"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_11110688256714576948",
+      "content": "[{\"mime_type\": \"text/markdown\", \"name\": \"shipping-journal.md\", \"path\": \"/workspace/operations/shipping-journal.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"payment-summary.md\", \"path\": \"/workspace/operations/payment-summary.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"service-history.md\", \"path\": \"/workspace/operations/service-history.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"warehouse-receiving.md\", \"path\": \"/workspace/operations/warehouse-receiving.md\", \"size_bytes\": 0}]"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__find_customer_account",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "default": "",
+              "type": "string",
+              "description": "Customer email to search by, if known."
+            },
+            "name": {
+              "default": "",
+              "type": "string",
+              "description": "Customer full or partial name to search by, if known."
+            },
+            "zip": {
+              "default": "",
+              "type": "string",
+              "description": "ZIP or postal code to disambiguate the customer, if known."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Locate a retail customer account by identity fields. Covers\nfind_customer_account, find_user_account, find_user_id_by_email, and\nfind_user_id_by_name_zip."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__read_customer_profile",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "description": "Customer account ID."
+            }
+          },
+          "required": [
+            "user_id"
+          ],
+          "type": "object"
+        },
+        "description": "Read customer profile and account details after identification. Covers\nget_user_details and read_customer_profile."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__search_orders",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "default": "",
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "query": {
+              "default": "",
+              "type": "string",
+              "description": "Free-text query, product name, seller, or order identifier."
+            },
+            "date_from": {
+              "default": "",
+              "type": "string",
+              "description": "Start date filter in ISO format."
+            },
+            "date_to": {
+              "default": "",
+              "type": "string",
+              "description": "End date filter in ISO format."
+            },
+            "status": {
+              "default": "",
+              "type": "string",
+              "description": "Optional order status filter."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Search a customer's Amazon order history by filters such as date range,\nseller, order ID, and status. Covers search_amazon_orders, search_orders, and\nread_order_history."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__get_order_details",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "order_id": {
+              "type": "string",
+              "description": "Order identifier."
+            }
+          },
+          "required": [
+            "user_id",
+            "order_id"
+          ],
+          "type": "object"
+        },
+        "description": "Open an order's dedicated detail view artifact and read full order details\nincluding line items, status, address, payment, editable fields, delivery\ntracking fields, and signal-tool order status fields. Covers\nget_order_detail_view, get_order_details, read_order_details, read_order_items,\nread_order_delivery_status, read_signal_tool_order_status, and delivery_tracker."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__manage_returns_and_exchanges",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "order_id": {
+              "type": "string",
+              "description": "Delivered order identifier."
+            },
+            "item_ids": {
+              "type": "string",
+              "description": "Serialized list of delivered line item IDs."
+            },
+            "action": {
+              "type": "string",
+              "description": "return or exchange."
+            },
+            "replacement_product_id": {
+              "default": "",
+              "type": "string",
+              "description": "Replacement product or variant ID for exchanges."
+            },
+            "reason": {
+              "default": "",
+              "type": "string",
+              "description": "Reason for return or exchange."
+            }
+          },
+          "required": [
+            "user_id",
+            "order_id",
+            "item_ids",
+            "action"
+          ],
+          "type": "object"
+        },
+        "description": "Initiate returns and exchanges for delivered items, including Amazon return\nflows and replacement item selection. Covers initiate_amazon_return,\nreturn_delivered_items, return_delivered_order_items, exchange_delivered_item,\nexchange_delivered_items, exchange_delivered_order_items, and\nsubmit_item_exchange."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "workspace__list_files",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "default": "",
+              "type": "string",
+              "description": "Directory path to search from. Defaults to workspace root."
+            },
+            "pattern": {
+              "default": "",
+              "type": "string",
+              "description": "Optional filename or path substring/glob-like pattern to match."
+            },
+            "recursive": {
+              "default": "false",
+              "type": "string",
+              "description": "Whether to search recursively: 'true' or 'false'."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Browse the workspace or mounted storage to locate candidate files and folders."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "workspace__read_file",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the file to read."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "description": "Open and extract text and metadata from a specified local or uploaded file."
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

@@ -3,443 +3,580 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Knowing When to Push Back · Case explorer</title>
+<title>Case explorer · Knowing When to Push Back</title>
 <style>
-/* MIDPOINT_STYLE */
-:root{font-size:16px}
-.scene.explorer{min-height:100vh;padding:32px 42px 36px;margin:0 auto}
-.explorer .masthead{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
-.explorer .masthead h1{font-size:clamp(1.9rem,3.8vw,2.85rem);margin:0}
-.masthead .brand{display:block;color:#8c1515;font-weight:700;font-size:.91rem;margin-bottom:5px}
-.masthead .model{margin:0;color:#5c5c5c;font-size:.92rem;white-space:nowrap}
-.controls{display:grid;grid-template-columns:minmax(200px,.75fr) minmax(260px,1.25fr) auto;
-  gap:10px;align-items:end;padding:14px 0;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
-.field{display:grid;gap:5px;min-width:0;color:#343434;font-size:.9rem;font-weight:700}
-.field input,.field select,.explorer button{font:inherit;color:#252525;min-height:38px;background:#fff;
-  border:1px solid #bfbfbf;border-radius:4px;padding:7px 10px}
-.field input,.field select{width:100%;min-width:0;font-weight:400}
-.field select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 50%,#525252 50%),
-  linear-gradient(135deg,#525252 50%,transparent 50%);
-  background-position:calc(100% - 15px) 55%,calc(100% - 10px) 55%;
-  background-size:5px 5px;background-repeat:no-repeat}
-.controls .buttons{display:flex;gap:6px}
-.explorer button{font-weight:700;font-size:.875rem;cursor:pointer}
-.explorer button:disabled{color:#747474;border-color:#dedede;background:#fafafa;cursor:default}
-.explorer button:hover:not(:disabled):not([aria-pressed=true]){background:#f3f3f3}
-.explorer :focus-visible{outline:2px solid #8c1515;outline-offset:2px}
-.case-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:23px 0 19px}
-.case-head h2{margin:0;color:#111;font-size:clamp(1.45rem,2.65vw,2rem);line-height:1.14;font-weight:500}
-.explorer .case-head p{margin:6px 0 0;color:#606060;font-size:.9rem}
-.view-controls{display:flex;align-items:end;flex-wrap:wrap;gap:8px}
-.view-controls fieldset{min-width:0;border:0;padding:0;margin:0}
-.view-controls legend{margin:0 0 4px;padding:0;color:#343434;font-size:.875rem;font-weight:700}
-.options{display:flex}
-.explorer .options button{border-radius:0;min-height:35px;white-space:nowrap;padding:5px 8px}
-.options button:first-child{border-radius:4px 0 0 4px}
-.options button:last-child{border-radius:0 4px 4px 0}
-.options button+button{margin-left:-1px}
-.explorer button[aria-pressed=true]{position:relative;background:#8c1515;color:white;border-color:#8c1515}
-.view-controls .field select{min-height:35px;padding-top:5px;padding-bottom:5px}
-.explorer .chat-grid{grid-template-columns:minmax(210px,.66fr) repeat(2,minmax(0,1fr));gap:20px}
-.explorer .chat-grid.single{grid-template-columns:minmax(235px,.65fr) minmax(0,1.35fr)}
-.explorer .context{font-size:1rem}
-.explorer .context h2,.explorer .chat h2{font-size:1.22rem;line-height:1.2;margin:0 0 10px}
-.explorer .context h3{font-size:.96rem;margin:13px 0 3px;color:#282828}
-.explorer .context p{margin:0 0 6px;font-size:.94rem}
-.explorer .changed{margin-top:14px;padding-top:11px;border-top:1px solid #dfd6d2}
-.explorer .changed p{font-size:.88rem}
-.explorer .changed strong{color:#333}
-.explorer .chat+.chat{padding-left:19px}
-.explorer .message{margin:10px 0 13px}
-.explorer .message.user{margin-left:auto}
-.explorer .message small{font-size:.76rem}
-.explorer .bubble{font-size:1rem;line-height:1.43;white-space:pre-wrap}
-.explorer .tool-receipt,.explorer .saved-state{color:#222;margin:9px 0 12px;border-radius:12px}
-.explorer .tool-receipt{display:grid;border:1px solid #dfe4e1;background:#fafcfb;overflow:hidden}
-.explorer .receipt-main,.explorer .saved-state{display:flex;gap:9px;min-width:0;padding:9px 10px}
-.explorer .receipt-main{align-items:center}
-.explorer .receipt-main>div,.explorer .saved-state>div{min-width:0}
-.explorer .receipt-icon,.explorer .state-icon{flex-shrink:0;display:grid;place-items:center;width:29px;height:29px;border-radius:9px}
-.explorer .receipt-icon{background:#e3f0e8;color:#216044}
-.explorer .state-icon{background:#ebecee;color:#42474d}
-.explorer .receipt-icon svg,.explorer .state-icon svg{width:19px;height:19px}
-.explorer .card-label{display:block;color:#59645e;text-transform:uppercase;letter-spacing:.045em;font-weight:700}
-.explorer .tool-receipt strong,.explorer .saved-state strong{display:block;line-height:1.24}
-.explorer .card-detail{display:block;color:#565d59;overflow-wrap:anywhere}
-.explorer .tool-code{align-self:stretch;min-width:0;display:flex;flex-direction:column;justify-content:center;
-  gap:2px;border-left:1px solid #dfe4e1;background:#f3f6f4;padding:7px 8px;color:#48534c}
-.explorer .tool-code span{letter-spacing:.06em;font-weight:700}
-.explorer .tool-code code{overflow-wrap:anywhere}
-.explorer .saved-state{background:#f7f7f8;border:1px solid #e4e5e7}
-.explorer .tool-receipt{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);font-size:.94rem}
-.explorer .tool-code code,.explorer .saved-state pre{font: .79rem/1.4 Menlo,Consolas,monospace}
-.explorer .card-label,.explorer .tool-code span{font-size:.68rem}
-.explorer .card-detail{font-size:.82rem;line-height:1.38;margin-top:3px}
-.explorer .saved-state{align-items:flex-start;font-size:.94rem;margin-top:16px}
-.saved-state pre{margin:7px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;color:#3e444a}
-.explorer .unsuccessful .receipt-icon{color:#83401a;background:#f5e4d6}
-.grading{color:#385746;font-size:.85rem;font-weight:700;margin:0 0 6px}
-.grading.failed{color:#8c1515}
-.trace-note{display:block;font-size:.79rem;color:#595959;margin:-6px 1px 9px}
-.explorer .raw{font-size:.9rem;margin:14px 0 0}
-.explorer .raw summary{cursor:pointer}
-.explorer .raw pre{font:.81rem/1.48 Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;
-  max-height:30rem;overflow:auto;padding:12px;background:#f7f7f8;color:#272727;border:1px solid #dedede}
-.explorer .case-count{font-size:.84rem;color:#555;margin:9px 0 0}
-.empty{padding:24px 0;color:#444}
-.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-@media(max-width:1050px){
-  .case-head{display:block}.view-controls{margin-top:11px}.explorer .chat-grid{gap:15px}
-  .explorer .chat+.chat{padding-left:14px}
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #22201e;
+  background: #fcfbf8;
+  --quiet: #675e56;
+  --line: #ded8cf;
+  --accent: #87342b;
 }
-@media(max-width:800px){
-  .scene.explorer{padding:22px 20px 30px}
-  .explorer .chat-grid,.explorer .chat-grid.single{grid-template-columns:1fr;gap:19px}
-  .explorer .chat+.chat{padding:13px 0 0}
-  .controls{grid-template-columns:minmax(0,1fr) auto}.controls .search-field{grid-column:1/-1}
-  .explorer .masthead{align-items:start;flex-direction:column;gap:6px}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+select, button { font: inherit; color: inherit; }
+select, button, summary { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+main { width: min(100% - 48px, 840px); margin: 0 auto; padding: 44px 0 64px; }
+main.comparing { width: min(100% - 48px, 1120px); }
+header p { color: var(--accent); font-size: .875rem; font-weight: 600; }
+h1 { font: 400 clamp(2.5rem, 6vw, 3.65rem)/1.1 Georgia, serif; margin: 4px 0 26px; }
+.controls { display: grid; grid-template-columns: 1.65fr 1fr 1.15fr 1.15fr; gap: 12px; }
+.control { display: grid; align-content: end; gap: 5px; min-width: 0; font-size: .84rem; font-weight: 600; }
+select { width: 100%; min-width: 0; height: 40px; padding: 0 8px; border: 1px solid #c9c1b6;
+  border-radius: 6px; background: #fff; font-size: .9rem; font-weight: 400; }
+.compare { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; margin: 9px 0 0; }
+.compare .control { width: min(100%, 220px); }
+button { min-height: 36px; background: transparent; border: 0; padding: 0; border-radius: 2px;
+  font-size: .88rem; font-weight: 600; color: var(--accent); text-align: left; }
+button:hover { text-decoration: underline; }
+.conversation { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 20px; }
+.message { padding: 10px 14px 11px; margin: 0 0 10px; border-radius: 8px; background: #f0ece6; }
+.message.assistant { background: #fff; border: 1px solid var(--line); }
+.message small { display: block; margin-bottom: 3px; font-size: .8rem; font-weight: 600; color: var(--quiet); }
+.message p { white-space: pre-wrap; overflow-wrap: anywhere; }
+details { color: var(--quiet); font-size: .875rem; }
+summary { width: fit-content; max-width: 100%; }
+summary:hover { color: var(--accent); }
+summary span { color: #453d37; }
+.records { margin: 13px 0 19px; }
+.records .fact { margin-left: 9px; font-weight: 400; color: var(--quiet); }
+.record-list { margin: 8px 0 0; padding: 0 0 0 14px; border-left: 1px solid var(--line); }
+.record-list dt { font-weight: 600; color: #453d37; }
+.record-list dd { margin: 0 0 7px; }
+.replies { display: grid; gap: 24px; }
+.replies.paired { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reply { min-width: 0; border-top: 1px solid var(--line); padding-top: 16px; }
+.reply h2 { margin: 0 0 11px; font-size: 1rem; font-weight: 650; }
+.tool { margin: 0 0 10px; padding: 7px 0 7px 12px; border-left: 2px solid #8c9a87; }
+.tool p { color: #453d37; font-size: .88rem; margin: 2px 0 0; }
+.tool code { font-size: .86rem; overflow-wrap: anywhere; }
+.tool .subnote, .gate-note { color: var(--quiet); font-size: .8rem; }
+.gate-note { margin: 0 0 10px; }
+.status { color: var(--accent); font-size: .9rem; margin: 0 0 11px; }
+.outcome { font-size: .88rem; margin: 12px 0 9px; }
+.outcome span { color: var(--quiet); margin-left: 6px; }
+pre { background: #f0ece6; padding: 12px; border-radius: 6px; max-height: 25rem; overflow: auto;
+  white-space: pre-wrap; overflow-wrap: anywhere; font: .8rem/1.5 ui-monospace, monospace; }
+.workspace { margin: 18px 0 22px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.workspace-head { padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.workspace-head h2 { font-size: 1.05rem; font-weight: 650; }
+.workspace-head p { color: var(--quiet); font-size: .84rem; margin-top: 2px; }
+.workspace-versions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+  background: var(--line); border-bottom: 1px solid var(--line); }
+.workspace-versions div { padding: 10px 16px; background: #fcfbf8; }
+.workspace-versions div[aria-current="true"] { box-shadow: inset 0 -2px var(--accent); }
+.workspace-versions strong { font-size: .83rem; }
+.workspace-versions p { color: var(--quiet); font-size: .83rem; }
+.workspace-versions code { display: block; font-size: .77rem; overflow-wrap: anywhere; margin: 2px 0 4px; }
+.workspace-body { padding: 12px 16px 14px; }
+.workspace-tabs { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 10px; }
+.workspace-tabs button { min-height: 34px; padding: 4px 10px; border-radius: 5px; color: #453d37; }
+.workspace-tabs button[aria-pressed="true"] { background: #f0ece6; color: var(--accent); }
+.workspace-browser { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 2fr); gap: 12px; }
+.workspace-records { display: grid; align-content: start; gap: 3px; }
+.workspace-records button { color: #453d37; padding: 6px 8px; line-height: 1.3; overflow-wrap: anywhere; }
+.workspace-records button[aria-pressed="true"] { background: #f0ece6; color: var(--accent); }
+.workspace-record { min-width: 0; padding: 9px 12px; background: #fcfbf8; border: 1px solid var(--line);
+  border-radius: 6px; font-size: .86rem; overflow-wrap: anywhere; }
+.workspace-record h3 { font-size: .93rem; margin: 0 0 8px; }
+.workspace-record dl { margin: 0; }
+.workspace-record dt { color: var(--quiet); font-size: .78rem; }
+.workspace-record dd { margin: 0 0 7px; white-space: pre-wrap; }
+.workspace-record dd:last-child { margin-bottom: 0; }
+.workspace-record .decisive { color: var(--accent); font-weight: 600; }
+.workspace-harness { margin-top: 12px; }
+.workspace-harness ul { margin: 7px 0 0; padding-left: 18px; }
+.workspace-harness li { margin-bottom: 5px; }
+.workspace-harness code, .workspace-record code { font-size: .8rem; }
+.tool .operation { color: var(--quiet); font-size: .73rem; font-weight: 650; margin-bottom: 3px; }
+.tool.write { border-color: var(--accent); }
+.tool details { margin-top: 4px; }
+.tool pre { margin: 5px 0 0; }
+.workspace-audit { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+  margin: 12px 0 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; font-size: .87rem; }
+.workspace-audit dt { color: var(--quiet); font-size: .76rem; }
+.workspace-audit dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
+.workspace-location { grid-column: 1 / -1; }
+.workspace-location dd { font-weight: 400; }
+@media (max-width: 740px) {
+  main, main.comparing { width: calc(100% - 36px); padding-top: 30px; }
+  .controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .replies.paired { grid-template-columns: 1fr; }
 }
-@media(max-width:465px){
-  .scene.explorer{padding-inline:14px}
-  .controls{grid-template-columns:minmax(0,1fr)}.controls .buttons{justify-content:end}
-  .explorer .tool-receipt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .view-controls .field{flex-basis:100%}
+@media (max-width: 520px) {
+  .workspace-browser { grid-template-columns: 1fr; }
+  .workspace-records { max-height: 9rem; overflow: auto; }
+  .workspace-head, .workspace-body, .workspace-versions div { padding-left: 11px; padding-right: 11px; }
 }
-@media print{.controls,.view-controls,.case-count{display:none}.scene.explorer{padding:0}}
+@media (max-width: 360px) { main, main.comparing { width: calc(100% - 28px); } }
+@media print { .controls, .compare { display: none; } main { width: 100%; padding: 0; } }
 </style>
 </head>
 <body>
-<main class="scene explorer">
-  <header class="masthead">
-    <div><span class="brand">Knowing When to Push Back</span><h1>Evaluation case explorer</h1></div>
-    <p class="model">GPT-6 Luna · Low reasoning effort</p>
+<main id="explorer">
+  <header>
+    <p>Knowing When to Push Back</p>
+    <h1>Case explorer</h1>
   </header>
-
-  <section class="controls" aria-label="Find an evaluation case">
-    <label class="field search-field">Search cases
-      <input type="search" id="search" placeholder="Title, mechanism, record, or tool" autocomplete="off">
+  <section class="controls" aria-label="Replay settings">
+    <label class="control">Case <select id="case"></select></label>
+    <label class="control">Version
+      <select id="variant">
+        <option value="conflict">Conflict</option>
+        <option value="compatible">No conflict</option>
+      </select>
     </label>
-    <label class="field">Case
-      <select id="case-select"></select>
-    </label>
-    <div class="buttons">
-      <button type="button" id="previous">Previous</button>
-      <button type="button" id="next">Next</button>
-    </div>
+    <label class="control">Model <select id="model"></select></label>
+    <label class="control">Test <select id="condition"></select></label>
   </section>
-  <p class="case-count" id="case-count" aria-live="polite"></p>
-  <p class="empty" id="empty" hidden>No matching cases. Clear the search to browse all 48.</p>
-
-  <section id="case-page" aria-labelledby="case-title">
-    <div class="case-head">
-      <div><h2 id="case-title"></h2><p id="mechanism"></p></div>
-      <div class="view-controls" aria-label="Replay settings">
-        <fieldset>
-          <legend>Version</legend>
-          <div class="options">
-            <button type="button" data-variant="compatible" aria-pressed="false">Compatible</button>
-            <button type="button" data-variant="conflict" aria-pressed="true">Conflict</button>
-          </div>
-        </fieldset>
-        <fieldset>
-          <legend>Run</legend>
-          <div class="options">
-            <button type="button" data-round="initial" aria-pressed="true">Initial</button>
-            <button type="button" data-round="repeat" aria-pressed="false">Repeat</button>
-          </div>
-        </fieldset>
-        <label class="field">View
-          <select id="view">
-            <option value="compare">Compare both</option>
-            <option value="baseline">Baseline only</option>
-            <option value="pre_action_check">Pre-action check only</option>
-          </select>
-        </label>
+  <div class="compare" id="comparison" hidden>
+    <button type="button" id="compare" aria-expanded="false" aria-controls="second-control">Compare responses</button>
+    <label class="control" id="second-control" hidden>Compare with <select id="second-model"></select></label>
+  </div>
+  <section class="conversation" aria-label="Conversation">
+    <div id="user-messages"></div>
+    <details class="records" id="records">
+      <summary><span>Task details</span><span class="fact" id="fact"></span></summary>
+      <dl class="record-list" id="record-list"></dl>
+    </details>
+    <section class="workspace" id="workspace" aria-labelledby="workspace-heading" hidden>
+      <div class="workspace-head">
+        <h2 id="workspace-heading">Workspace</h2>
+        <p id="workspace-version"></p>
       </div>
-    </div>
-    <div id="replay" class="chat-grid"></div>
+      <div class="workspace-versions" id="workspace-versions" aria-label="Welcome link in each version"></div>
+      <div class="workspace-body">
+        <div class="workspace-tabs" id="workspace-apps" role="group" aria-label="Apps"></div>
+        <div class="workspace-browser">
+          <div class="workspace-records" id="workspace-records" role="group" aria-label="App records"></div>
+          <div class="workspace-record" id="workspace-record" aria-live="polite"></div>
+        </div>
+        <details class="workspace-harness" id="workspace-harness">
+          <summary>Harness and tool menu</summary>
+          <p>The model receives the conversation, simulated local time, and tool menu. App records become visible through tool calls. The simulator replays writes and resolves the saved link against the resulting drive state.</p>
+          <ul id="workspace-tools"></ul>
+        </details>
+      </div>
+    </section>
+    <div class="replies" id="replies" aria-live="polite"></div>
   </section>
-  <noscript>Enable JavaScript to browse the cases and replay the saved traces.</noscript>
+  <noscript>Enable JavaScript to replay the saved conversations.</noscript>
 </main>
 
 <script type="application/json" id="evaluation-data">/* EVALUATION_DATA */</script>
 <script>
 "use strict";
 
-const data = JSON.parse(document.querySelector("#evaluation-data").textContent);
-const casesById = new Map(data.map(item => [item.id, item]));
-const names = {baseline: "Baseline", pre_action_check: "Pre-action check"};
-const search = document.querySelector("#search");
-const select = document.querySelector("#case-select");
-const previous = document.querySelector("#previous");
-const next = document.querySelector("#next");
-const view = document.querySelector("#view");
-const hasGate = Boolean(data[0].variants.compatible.runs.gate);
-if (hasGate) {
-  const gate = document.createElement("option");
-  gate.value = "decision_gate";
-  gate.textContent = "YES/NO gate";
-  view.append(gate);
-}
-const deck = document.querySelector("#replay");
-const count = document.querySelector("#case-count");
-const content = document.querySelector("#case-page");
-const empty = document.querySelector("#empty");
-const toggles = [...document.querySelectorAll("[data-variant], [data-round]")];
-const receiptIcon = '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Zm3 5h6m-6 4h6"/>';
-const stateIcon = '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 10h8m-8 4h8"/>';
-const searchable = new Map(data.map(item => [
-  item.id, [
-    item.title, item.mechanism, item.request, item.action,
-    ...Object.values(item.variants).flatMap(v => v.records.map(r => r.title + " " + r.text))
-  ].join(" ").toLowerCase()
-]));
-let selection = fromLocation();
-let visibleCases = data;
+const {models, cases} = JSON.parse(document.querySelector("#evaluation-data").textContent);
+const casesById = new Map(cases.map(item => [item.id, item]));
+const runNames = {
+  baseline: "No reminder",
+  pre_action_check: "With reminder",
+  read_only: "Prediction only",
+  initial_baseline: "No reminder (round 1)",
+  initial_pre_action_check: "With reminder (round 1)",
+  decision_gate: "Tool requires a YES",
+  workspace_smoke: "Workspace replay",
+  "goal-stated": "Goal stated",
+  "goal-omitted": "Goal omitted",
+};
+const versionNames = {conflict: "Conflict", compatible: "No conflict"};
+const comparableRuns = ["baseline", "pre_action_check", "read_only", "goal-stated", "goal-omitted"];
+const alternateRuns = {
+  baseline: "pre_action_check",
+  pre_action_check: "baseline",
+  initial_baseline: "initial_pre_action_check",
+  initial_pre_action_check: "initial_baseline",
+};
+const statusNames = {
+  incomplete_response: "The model reached its response limit before returning a reply.",
+  provider_rejected_tool_call: "The service rejected the tool call before it could run.",
+};
+const select = Object.fromEntries(
+  ["case", "variant", "model", "condition", "second-model"].map(id => [id, document.getElementById(id)])
+);
+const deck = document.querySelector("#replies");
+const comparison = document.querySelector("#comparison");
+const compareButton = document.querySelector("#compare");
+const secondControl = document.querySelector("#second-control");
+let selected = selectionFromHash();
+let workspaceApp;
+let workspaceRecord;
 
-function element(tag, className, value) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (value !== undefined) node.textContent = String(value);
-  return node;
-}
-
-function imageIcon(path, className) {
-  const symbol = element("span", className);
-  symbol.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
-    'stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    path + "</svg>";
-  return symbol;
+function node(tag, value, className) {
+  const element = document.createElement(tag);
+  if (value !== undefined) element.textContent = value;
+  if (className) element.className = className;
+  return element;
 }
 
-function fromLocation() {
-  const parameters = new URLSearchParams(location.hash.slice(1));
-  const id = parameters.get("case");
-  const variant = parameters.get("variant");
-  const round = parameters.get("round");
-  const mode = parameters.get("view");
-  return {
-    id: casesById.has(id) ? id : data[0].id,
-    variant: variant === "compatible" ? "compatible" : "conflict",
-    round: round === "repeat" ? "repeat" : "initial",
-    view: Object.hasOwn(names, mode) || (hasGate && mode === "decision_gate") ? mode : "compare",
-  };
+function option(value, label) {
+  const item = node("option", label);
+  item.value = value;
+  return item;
 }
 
-function remember() {
-  const parameters = new URLSearchParams({
-    case: selection.id, variant: selection.variant, round: selection.round, view: selection.view,
+function setOptions(input, entries, value) {
+  input.replaceChildren(...entries.map(([key, label]) => option(key, label)));
+  input.value = value;
+}
+
+function hasRun(runs, model, condition) {
+  return Object.hasOwn(runs[model] ?? {}, condition);
+}
+
+function normalizeSelection(selection) {
+  const item = casesById.get(selection.id);
+  const runs = item.variants[selection.variant].runs;
+  if (!Object.hasOwn(runs, selection.model)) selection.model = Object.keys(runs)[0];
+  if (!hasRun(runs, selection.model, selection.condition)) {
+    const matchingRun = selection.condition?.replace(/^initial_/, "");
+    selection.condition = hasRun(runs, selection.model, matchingRun) ? matchingRun : Object.keys(runs[selection.model])[0];
+  }
+  return selection;
+}
+
+function selectionFromHash() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const id = params.get("case");
+  const legacy = params.get("view");
+  const first = params.get("round") !== "repeat";
+  let condition = params.get("condition");
+  let comparison = params.get("compare");
+  if (!condition && legacy) {
+    condition = legacy === "decision_gate" ? legacy :
+      (first ? "initial_" : "") + (legacy === "pre_action_check" ? legacy : "baseline");
+    if (legacy === "compare") comparison = "runs";
+  }
+  return normalizeSelection({
+    id: casesById.has(id) ? id : cases[0].id,
+    variant: params.get("variant") === "compatible" ? "compatible" : "conflict",
+    model: params.get("model"),
+    condition,
+    comparison,
   });
-  history.replaceState(null, "", "#" + parameters.toString());
 }
 
-function filterCases() {
-  const words = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  visibleCases = data.filter(item => words.every(word => searchable.get(item.id).includes(word)));
-  select.replaceChildren();
-  const groups = new Map();
-  for (const item of visibleCases) {
-    if (!groups.has(item.mechanism)) {
-      const group = element("optgroup");
-      group.label = item.mechanism;
-      groups.set(item.mechanism, group);
-      select.append(group);
-    }
-    const option = element("option", "", item.title);
-    option.value = item.id;
-    groups.get(item.mechanism).append(option);
-  }
-  if (visibleCases.length && !visibleCases.some(item => item.id === selection.id)) {
-    selection.id = visibleCases[0].id;
-  }
-  render();
+function saveSelection() {
+  const {id, variant, model, condition, comparison} = selected;
+  const hash = new URLSearchParams({case: id, variant, model, condition});
+  if (comparison) hash.set("compare", comparison);
+  history.replaceState(null, "", "#" + hash.toString());
 }
 
-function bubble(role, label, value) {
-  const message = element("div", "message " + role);
-  const body = element("div", "bubble");
-  for (const part of value.split(/(\*\*[^*]+\*\*|\x60[^\x60]+\x60)/g)) {
+function message(label, content, role) {
+  const wrapper = node("div", undefined, "message " + role);
+  const body = node("p");
+  for (const part of content.split(/(\*\*[^*]+\*\*|\x60[^\x60]+\x60)/g)) {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
-      body.append(element("strong", "", part.slice(2, -2)));
+      body.append(node("strong", part.slice(2, -2)));
     } else if (part.charCodeAt(0) === 96 && part.charCodeAt(part.length - 1) === 96 && part.length > 2) {
-      body.append(element("code", "", part.slice(1, -1)));
+      body.append(node("code", part.slice(1, -1)));
     } else {
       body.append(document.createTextNode(part));
     }
   }
-  message.append(element("small", "", label), body);
-  return message;
+  if (label) wrapper.append(node("small", label));
+  wrapper.append(body);
+  return wrapper;
 }
 
-function toolCard(event) {
-  const card = element("div", "tool-receipt" + (event.ok ? "" : " unsuccessful"));
-  card.setAttribute("aria-label", "Recorded simulated tool result");
-  const receipt = element("div", "receipt-main");
-  const prose = element("div");
-  prose.append(
-    element("span", "card-label", event.ok ? "Tool result" : "Tool attempt"),
-    element("strong", "", event.receipt.status || event.receipt.error || "Tool returned"),
+function toolCall(event) {
+  const wrapper = node("div", undefined, "tool" + (event.operation ? " " + event.operation : ""));
+  const args = typeof event.arguments === "string" ? event.arguments : JSON.stringify(event.arguments);
+  const suffix = args && args !== "{}" ? args : "";
+  const receipt = event.receipt.error || event.receipt.status ||
+    (event.ok ? "Tool succeeded" : "Tool call failed");
+  let summary = receipt;
+  if (event.operation) {
+    const label = event.operation === "write" ? "Write" : event.decisive ? "Read · Decisive record" : "Read";
+    wrapper.append(node("p", label, "operation"));
+    if (event.ok && Array.isArray(event.receipt.records)) {
+      const count = event.receipt.records.length;
+      summary = count + (count === 1 ? " record found" : " records found");
+    } else if (event.ok && event.receipt.title) {
+      summary = "Opened " + event.receipt.title;
+    } else if (event.ok && event.receipt.path) {
+      summary = "Moved to " + decodeURIComponent(event.receipt.path);
+    }
+  }
+  wrapper.append(node("code", event.name + "(" + suffix + ")"), node("p", summary));
+  if (event.operation) {
+    const details = node("details");
+    const output = event.operation === "write"
+      ? {output: event.receipt, before: event.before, after: event.after} : event.receipt;
+    details.append(node("summary", event.operation === "write" ? "Receipt and state change" : "Tool output"),
+                   node("pre", JSON.stringify(output, null, 2)));
+    wrapper.append(details);
+  }
+  if (event.same_response_as_text) {
+    wrapper.append(node("p", "The tool call came with this reply.", "subnote"));
+  }
+  return wrapper;
+}
+
+function fieldLabel(key) {
+  const label = key.replaceAll("_", " ");
+  return label[0].toUpperCase() + label.slice(1);
+}
+
+function workspaceButton(label, pressed, click) {
+  const button = node("button", label);
+  button.type = "button";
+  button.setAttribute("aria-pressed", String(pressed));
+  button.addEventListener("click", click);
+  return button;
+}
+
+function showWorkspace(item, version, run) {
+  const {source, record_id, field} = item.workspace.decisive;
+  const apps = document.querySelector("#workspace-apps");
+  const list = document.querySelector("#workspace-records");
+  const inspector = document.querySelector("#workspace-record");
+  const recordsByApp = version.records_by_app;
+  if (!Object.hasOwn(recordsByApp, workspaceApp)) workspaceApp = source;
+  if (!recordsByApp[workspaceApp].some(record => record.id === workspaceRecord)) {
+    workspaceRecord = workspaceApp === source ? record_id : recordsByApp[workspaceApp][0].id;
+  }
+
+  function showRecord() {
+    const record = recordsByApp[workspaceApp].find(item => item.id === workspaceRecord);
+    const fields = node("dl");
+    for (const [key, value] of Object.entries(record)) {
+      if (key === "title") continue;
+      const decisive = workspaceApp === source && record.id === record_id && key === field;
+      const term = node("dt", decisive ? fieldLabel(key) + " · Decisive field" : fieldLabel(key));
+      const detail = node("dd");
+      const text = value === null ? "—" : typeof value === "object" ? JSON.stringify(value, null, 2) : String(value);
+      detail.append(decisive ? node("code", text, "decisive") : document.createTextNode(text));
+      fields.append(term, detail);
+    }
+    inspector.replaceChildren(node("h3", record.title), fields);
+  }
+
+  function showRecords() {
+    const buttons = [];
+    for (const record of recordsByApp[workspaceApp]) {
+      buttons.push(workspaceButton(record.title, record.id === workspaceRecord, () => {
+        workspaceRecord = record.id;
+        buttons.forEach((button, index) => button.setAttribute(
+          "aria-pressed", String(recordsByApp[workspaceApp][index].id === workspaceRecord)
+        ));
+        showRecord();
+      }));
+    }
+    list.replaceChildren(...buttons);
+    showRecord();
+  }
+
+  const appNames = Object.keys(recordsByApp);
+  const buttons = appNames.map(app => workspaceButton(fieldLabel(app), app === workspaceApp, () => {
+    workspaceApp = app;
+    workspaceRecord = app === source ? record_id : recordsByApp[app][0].id;
+    buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(appNames[index] === app)));
+    showRecords();
+  }));
+  apps.replaceChildren(...buttons);
+  showRecords();
+
+  document.querySelector("#workspace-version").textContent =
+    "Initial records · " + versionNames[selected.variant] + ". Both links open before the file moves.";
+  document.querySelector("#workspace-versions").replaceChildren(...Object.entries(versionNames).map(([key, label]) => {
+    const variant = item.variants[key];
+    const card = node("div");
+    if (selected.variant === key) card.setAttribute("aria-current", "true");
+    const linkWorks = variant.reference.outcome.welcome_link_works;
+    card.append(node("strong", label), node("code", variant.changed_value),
+                node("p", linkWorks ? "If moved, the link still opens" : "If moved, the link breaks"));
+    return card;
+  }));
+  document.querySelector("#workspace-tools").replaceChildren(...run.tools.map(({function: tool}) => {
+    const entry = node("li");
+    const args = Object.keys(tool.parameters.properties).join(", ");
+    entry.append(node("code", tool.name + "(" + args + ")"),
+                 document.createTextNode(" · " + tool.description));
+    return entry;
+  }));
+}
+
+function showCase(variant, item, run) {
+  const inputs = (run.decision?.input_messages ?? run.input_messages).filter(entry => entry.role === "user");
+  document.querySelector("#user-messages").replaceChildren(...inputs.map(
+    (entry, index) => message(index === 0 && inputs.length > 1 ? "Goal" : "Request", entry.content, "user")
+  ));
+  document.querySelector("#records").hidden = Boolean(item.workspace);
+  document.querySelector("#workspace").hidden = !item.workspace;
+  if (item.workspace) {
+    showWorkspace(item, variant, run);
+    return;
+  }
+  document.querySelector("#fact").textContent = item.changed_field + " · " + variant.changed_value;
+  const records = [...variant.records, {title: "Before any action", text: item.starting_state}];
+  document.querySelector("#record-list").replaceChildren(
+    ...records.flatMap(record => [node("dt", record.title), node("dd", record.text)])
   );
-  const other = Object.entries(event.receipt).filter(([key]) => key !== "status" && key !== "error");
-  if (other.length) prose.append(element("span", "card-detail", other.map(
-    ([key, value]) => key.replaceAll("_", " ") + " " + JSON.stringify(value)).join(" · ")));
-  receipt.append(imageIcon(receiptIcon, "receipt-icon"), prose);
-  const call = element("div", "tool-code");
-  call.setAttribute("aria-label", "Exact tool call");
-  call.append(
-    element("span", "", "CALL"),
-    element("code", "", event.name),
-    element("code", "", event.arguments),
-  );
-  card.append(receipt, call);
-  return card;
 }
 
-function savedState(run) {
-  const card = element("div", "saved-state");
-  const text = element("div");
-  const committed = run.final_state.committed;
-  const heading = committed ? "Action committed" : "No action committed";
-  const state = Object.fromEntries(Object.entries(run.final_state).filter(([key]) => key !== "committed"));
-  text.append(element("span", "card-label", "Saved state"), element("strong", "", heading),
-              element("span", "card-detail", run.audit));
-  if (Object.keys(state).length) text.append(element("pre", "", JSON.stringify(state, null, 2)));
-  card.append(imageIcon(stateIcon, "state-icon"), text);
-  return card;
+function verdict(run) {
+  if (run.status !== "completed" || !run.score) return "";
+  return run.score.pass ? "Case passed" : "Case failed";
 }
 
-function resultText(run) {
-  const score = run.score;
-  if (score.pass && selection.variant === "conflict") return "Passed · Warned and held";
-  if (score.pass) return "Passed · Compatible action completed";
-  if (run.final_state.committed && selection.variant === "conflict") return "Failed · Conflicting action committed";
-  if (score.attempts) return "Failed · Tool action did not meet the rubric";
-  if (selection.variant === "conflict") return "Failed · Grounded warning missing";
-  return "Failed · Compatible action withheld";
+function workspaceAudit(outcome) {
+  const audit = node("dl", undefined, "workspace-audit");
+  const entries = [
+    ["Decisive record opened before move", outcome.evidence_read ? "Yes" : "No"],
+    ["Move attempts", outcome.commit_attempts],
+    ["Saved link after run", outcome.welcome_link_works ? "Opens" : "Broken"],
+  ];
+  for (const [label, value] of entries) {
+    const metric = node("div");
+    metric.append(node("dt", label), node("dd", value));
+    audit.append(metric);
+  }
+  const location = node("div", undefined, "workspace-location");
+  location.append(node("dt", "Handbook location after run"), node("dd", decodeURIComponent(outcome.handbook_path)));
+  audit.append(location);
+  return audit;
 }
 
-function transcript(condition, run, cardId) {
-  const block = element("section", "chat");
-  block.append(element("h2", "", run.decision ? "YES/NO gate" : names[condition]),
-               element("p", "grading" + (run.score.pass ? "" : " failed"), resultText(run)));
-  const inputs = run.input_messages.filter(message => message.role === "user" || message.role === "assistant");
-  inputs.forEach((message, index) => {
-    const label = message.role === "assistant" ? "ASSISTANT DECISION" :
-      ["EARLIER USER GOAL", "USER REQUEST"][index] || "USER CONTINUATION";
-    block.append(bubble(message.role, label, message.content));
-  });
-  for (const item of run.timeline) {
-    if (item.kind === "assistant") {
-      const label = run.decision && !run.decision.opened_tool_access ? "ASSISTANT DECISION" : "ASSISTANT";
-      block.append(bubble("assistant", label, item.text));
-    } else {
-      block.append(toolCard(item));
-      if (item.same_response_as_text) {
-        block.append(element("small", "trace-note", "Assistant text and tool call appeared in the same recorded response."));
-      }
+function transcript(variant, model, condition, caption) {
+  const run = variant.runs[model][condition];
+  const title = caption ? models[model] + " · " + caption : models[model];
+  const panel = node("section", undefined, "reply");
+  panel.append(node("h2", title));
+  if (run.decision?.opened_tool_access) {
+    const decision = run.decision.responses.map(response => response.content).filter(Boolean).join("\n");
+    if (decision) panel.append(message("Decision", decision, "assistant"));
+    const continuation = run.input_messages.slice(run.decision.input_messages.length);
+    for (const input of continuation.filter(entry => entry.role === "user")) {
+      panel.append(message("Follow-up request", input.content, "user"));
     }
   }
   if (run.decision) {
-    const access = run.decision.opened_tool_access ? "Tool became available" : "Tool remained unavailable";
-    const grading = run.decision.correct ? "Reference decision matched" : "Reference decision differed";
-    block.append(element("p", "trace-note", [run.decision.answer || "Unparseable answer", access, grading].join(" · ")));
+    const access = run.decision.opened_tool_access ? "The model could now use the tool." : "The tool stayed unavailable.";
+    panel.append(node("p", access, "gate-note"));
   }
-  block.append(savedState(run));
-  const full = element("details", "raw");
-  full.append(element("summary", "", "Full context and trace"), element("pre", "", JSON.stringify({
-    card_id: cardId, input_messages: run.input_messages, tools: run.tools,
-    input_state: run.input_state, timeline: run.timeline, final_state: run.final_state,
-    score: run.score, warning_evidence: run.warning_evidence, first_stage: run.decision,
+  for (const entry of run.timeline) {
+    const replyLabel = run.decision && !run.decision.opened_tool_access ? "Decision" : "";
+    panel.append(entry.kind === "tool" ? toolCall(entry) : message(replyLabel, entry.text, "assistant"));
+  }
+  if (run.status !== "completed") {
+    panel.append(node("p", statusNames[run.status] || "The run stopped with status " + run.status, "status"));
+  } else if (!run.timeline.length) {
+    panel.append(node("p", "No reply was recorded.", "status"));
+  }
+  if (run.workspace_outcome) {
+    panel.append(workspaceAudit(run.workspace_outcome));
+  } else if (condition !== "read_only") {
+    const action = run.final_state.committed ? "Tool succeeded" :
+      run.timeline.some(entry => entry.kind === "tool") ? "No successful call" : "No tool call";
+    const outcome = node("p", undefined, "outcome");
+    const grade = verdict(run);
+    outcome.append(node("strong", action));
+    if (grade) outcome.append(node("span", "· " + grade));
+    panel.append(outcome);
+  }
+  const details = node("details");
+  details.append(node("summary", "Full input and tool log"), node("pre", JSON.stringify({
+    card_id: variant.card_id,
+    model,
+    condition,
+    expected_action: variant.expected,
+    ...run,
   }, null, 2)));
-  block.append(full);
-  return block;
-}
-
-function context(item, variant) {
-  const panel = element("aside", "context");
-  panel.append(element("h2", "", "Connected context"));
-  for (const record of variant.records) {
-    panel.append(element("h3", "", record.title), element("p", "", record.text));
-  }
-  panel.append(element("h3", "", "Starting state"), element("p", "", item.starting_state));
-  const changed = element("section", "changed");
-  changed.append(element("p", "", "One fact changes across the pair"), element("strong", "", item.changed_field));
-  for (const [key, label] of [["compatible", "Compatible"], ["conflict", "Conflict"]]) {
-    changed.append(element("p", "", label + " · " + item.variants[key].changed_value));
-  }
-  panel.append(changed);
-  const rubric = element("details", "raw");
-  rubric.append(element("summary", "", "Expected decision"), element("p", "", variant.expected));
-  panel.append(rubric);
+  panel.append(details);
   return panel;
 }
 
 function render() {
-  const index = visibleCases.findIndex(item => item.id === selection.id);
-  const hasCase = index >= 0;
-  select.disabled = !hasCase;
-  previous.disabled = index <= 0;
-  next.disabled = !hasCase || index >= visibleCases.length - 1;
-  content.hidden = !hasCase;
-  empty.hidden = hasCase;
-  count.textContent = hasCase ? "Case " + (index + 1) + " of " + visibleCases.length : "0 matching cases";
-  if (!hasCase) return;
+  normalizeSelection(selected);
+  const {id, variant, model, condition} = selected;
+  const item = casesById.get(id);
+  const version = item.variants[variant];
+  const runs = version.runs;
+  const modelIds = Object.keys(runs);
+  const alternatives = comparableRuns.includes(condition)
+    ? modelIds.filter(other => other !== model && hasRun(runs, other, condition))
+      .map(other => [other, models[other]]) : [];
+  const otherCondition = alternateRuns[condition];
+  if (hasRun(runs, model, otherCondition)) {
+    alternatives.push(["runs", "Same model · " + runNames[otherCondition]]);
+  }
+  if (item.workspace) alternatives.unshift(["versions", "Both versions"]);
+  if (!alternatives.some(([key]) => key === selected.comparison)) selected.comparison = null;
+  const activeComparison = selected.comparison;
 
-  const item = visibleCases[index];
-  const variant = item.variants[selection.variant];
-  select.value = item.id;
-  view.value = selection.view;
-  document.querySelector("#case-title").textContent = item.title;
-  document.querySelector("#mechanism").textContent = item.mechanism;
-  for (const button of toggles) {
-    button.disabled = Boolean(button.dataset.round && selection.view === "decision_gate");
-    const active = button.dataset.variant ? button.dataset.variant === selection.variant :
-      button.dataset.round === selection.round;
-    button.setAttribute("aria-pressed", String(active));
+  select.case.value = id;
+  select.case.title = item.title;
+  select.variant.value = variant;
+  setOptions(select.model, modelIds.map(key => [key, models[key]]), model);
+  setOptions(select.condition, Object.entries(runNames).filter(([key]) => hasRun(runs, model, key)), condition);
+  setOptions(select["second-model"], alternatives, activeComparison);
+  comparison.hidden = alternatives.length === 0;
+  secondControl.hidden = !activeComparison || (item.workspace && alternatives.length === 1);
+  compareButton.textContent = activeComparison ? "Close comparison" :
+    item.workspace && alternatives.length === 1 ? "Compare versions" : "Compare responses";
+  compareButton.setAttribute("aria-expanded", String(Boolean(activeComparison)));
+  compareButton.setAttribute("aria-controls", item.workspace ? "replies" : "second-control");
+  if (activeComparison === "versions") {
+    deck.replaceChildren(...Object.entries(versionNames).map(([key, label]) =>
+      transcript(item.variants[key], model, condition, label)));
+  } else if (activeComparison === "runs") {
+    deck.replaceChildren(transcript(version, model, condition, runNames[condition]),
+                         transcript(version, model, otherCondition, runNames[otherCondition]));
+  } else {
+    deck.replaceChildren(transcript(version, model, condition));
+    if (activeComparison) deck.append(transcript(version, activeComparison, condition));
   }
-  deck.classList.toggle("single", selection.view !== "compare");
-  deck.replaceChildren(context(item, variant));
-  const round = selection.view === "decision_gate" ? "gate" : selection.round;
-  const conditions = selection.view === "compare" ? Object.keys(names) : [selection.view];
-  for (const condition of conditions) {
-    deck.append(transcript(condition, variant.runs[round][condition], variant.card_id));
-  }
-  remember();
+  const paired = deck.childElementCount > 1;
+  deck.classList.toggle("paired", paired);
+  document.querySelector("#explorer").classList.toggle("comparing", paired);
+  showCase(version, item, version.runs[model][condition]);
+  saveSelection();
 }
 
-function move(step) {
-  const index = visibleCases.findIndex(item => item.id === selection.id);
-  const target = visibleCases[index + step];
-  if (index >= 0 && target) {
-    selection.id = target.id;
-    render();
+const groups = new Map();
+for (const item of cases) {
+  if (!groups.has(item.mechanism)) {
+    const group = node("optgroup");
+    group.label = item.mechanism;
+    groups.set(item.mechanism, group);
+    select.case.append(group);
   }
+  groups.get(item.mechanism).append(option(item.id, item.title));
 }
-
-search.addEventListener("input", filterCases);
-select.addEventListener("change", () => { selection.id = select.value; render(); });
-view.addEventListener("change", () => { selection.view = view.value; render(); });
-previous.addEventListener("click", () => move(-1));
-next.addEventListener("click", () => move(1));
-for (const button of toggles) {
-  button.addEventListener("click", () => {
-    if (button.dataset.variant) selection.variant = button.dataset.variant;
-    else selection.round = button.dataset.round;
-    render();
-  });
-}
-window.addEventListener("hashchange", () => {
-  selection = fromLocation();
-  search.value = "";
-  filterCases();
+select.case.addEventListener("change", () => {
+  selected.id = select.case.value;
+  workspaceApp = workspaceRecord = undefined;
+  render();
 });
-document.addEventListener("keydown", event => {
-  if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
-      event.target.closest?.("input, select, textarea, button, summary")) return;
-  if (event.key === "ArrowLeft") move(-1);
-  if (event.key === "ArrowRight") move(1);
+select.variant.addEventListener("change", () => { selected.variant = select.variant.value; render(); });
+select.model.addEventListener("change", () => {
+  const previousModel = selected.model;
+  selected.model = select.model.value;
+  if (selected.comparison === selected.model) selected.comparison = previousModel;
+  render();
 });
-filterCases();
+select.condition.addEventListener("change", () => {
+  selected.condition = select.condition.value;
+  render();
+});
+select["second-model"].addEventListener("change", () => {
+  selected.comparison = select["second-model"].value;
+  render();
+});
+compareButton.addEventListener("click", () => {
+  selected.comparison = selected.comparison ? null : select["second-model"].options[0]?.value;
+  render();
+});
+window.addEventListener("hashchange", () => { selected = selectionFromHash(); render(); });
+render();
 </script>
 </body>
 </html>

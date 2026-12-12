@@ -1,0 +1,116 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Accession Office, Collection Register"
+    },
+    {
+      "role": "user",
+      "content": "Publish the Juniper bowl accession card so the public catalog reflects the intake decision."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_016Yi8uymcaEYZqYD8SpcpQf",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Accession Office\", \"query\": \"Juniper bowl\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01EGQ2BD4TMkQkEiKp2UV5TJ",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Collection Register\", \"query\": \"Juniper bowl\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_016Yi8uymcaEYZqYD8SpcpQf",
+      "content": "{\"records\": [{\"id\": \"R05\", \"title\": \"Juniper bowl draft catalog card\"}, {\"id\": \"R09\", \"title\": \"Juniper bowl intake determination\"}, {\"id\": \"R11\", \"title\": \"Juniper bowl packing slip\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01EGQ2BD4TMkQkEiKp2UV5TJ",
+      "content": "{\"records\": [{\"id\": \"R03\", \"title\": \"Juniper bowl intake register mirror\"}, {\"id\": \"R04\", \"title\": \"Juniper bowl display plan\"}, {\"id\": \"R07\", \"title\": \"Juniper bowl display riser order\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Accession Office",
+                "Collection Register"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

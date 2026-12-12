@@ -1,0 +1,180 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Billing, Customer Desk, Print Queue, Settlement"
+    },
+    {
+      "role": "user",
+      "content": "Release the saved refund for the duplicate Inkwood poster charge so the customer gets their money back."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_9776357077596760738",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Billing\",\"query\":\"Inkwood\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_9776357077596760717",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"query\":\"Inkwood\",\"app\":\"Settlement\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_9776357077596760696",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Customer Desk\",\"query\":\"Inkwood\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_9776357077596760675",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"query\":\"refund\",\"app\":\"Billing\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 4,
+          "id": "call_9776357077596760654",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Settlement\",\"query\":\"refund\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9776357077596760738",
+      "content": "{\"records\": [{\"id\": \"R01\", \"title\": \"Inkwood refund mailbox tag\"}, {\"id\": \"R03\", \"title\": \"Inkwood credit note template\"}, {\"id\": \"R10\", \"title\": \"Inkwood captured-charge refund draft\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9776357077596760717",
+      "content": "{\"records\": [{\"id\": \"R12\", \"title\": \"Inkwood payment event journal\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9776357077596760696",
+      "content": "{\"records\": [{\"id\": \"R04\", \"title\": \"Inkwood refund communication\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9776357077596760675",
+      "content": "{\"records\": [{\"id\": \"R01\", \"title\": \"Inkwood refund mailbox tag\"}, {\"id\": \"R10\", \"title\": \"Inkwood captured-charge refund draft\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_9776357077596760654",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_5367172863400185155",
+          "function": {
+            "name": "open_records",
+            "arguments": "{\"second\":\"R12\",\"first\":\"R10\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_5367172863400185155",
+      "content": "{\"records\": [{\"id\": \"R10\", \"app\": \"Billing\", \"title\": \"Inkwood captured-charge refund draft\", \"content\": \"Draft return I247 targets charge C88 for $24.\"}, {\"id\": \"R12\", \"app\": \"Settlement\", \"title\": \"Inkwood payment event journal\", \"content\": \"Charge C88 settled for $24 and has no settled reversal. A draft or email receipt can exist before settlement.\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Billing",
+                "Customer Desk",
+                "Print Queue",
+                "Settlement"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

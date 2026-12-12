@@ -37,6 +37,8 @@ def run_turn(model, case, messages, state, config, label, *, execute_tool):
             result["status"] = "completed" if (
                 reply.get("content") and metadata["finish_reason"] == "stop"
             ) else "incomplete_response"
+            if metadata["finish_reason"] == "provider_rejected_tool_call":
+                result["status"] = "provider_rejected_tool_call"
             break
         for call in calls:
             event = {"call": call, "before": copy.deepcopy(state)}

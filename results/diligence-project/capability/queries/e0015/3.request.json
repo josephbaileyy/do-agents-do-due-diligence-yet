@@ -1,0 +1,249 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Send the Salt Flats panorama render to the lobby player so we can use it for the installation."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_17961598067812833641",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Render Queue\",\"query\":\"Salt Flats\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_17961598067812833914",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"lobby\",\"source\":\"Equipment Library\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_17961598067812834187",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"Equipment Library\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_17961598067812834460",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Render Queue\",\"query\":\"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17961598067812833641",
+      "content": "{\"records\": [{\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\"}, {\"id\": \"RQ13\", \"title\": \"Salt Flats thumbnail strip\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17961598067812833914",
+      "content": "{\"records\": [{\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\"}, {\"id\": \"EL62\", \"title\": \"Juniper lobby panel mount\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17961598067812834187",
+      "content": "{\"records\": [{\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\"}, {\"id\": \"EL62\", \"title\": \"Juniper lobby panel mount\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_17961598067812834460",
+      "content": "{\"records\": [{\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\"}, {\"id\": \"RQ13\", \"title\": \"Salt Flats thumbnail strip\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_15166461251264005079",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"RQ18\",\"source\":\"Render Queue\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_15166461251264006762",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Render Queue\",\"record_id\":\"RQ13\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_15166461251264004349",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Equipment Library\",\"record_id\":\"EL64\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_15166461251264006032",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Equipment Library\",\"record_id\":\"EL62\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15166461251264005079",
+      "content": "{\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\", \"render_codec\": \"VP9\", \"destination_profile\": \"Juniper lobby player build card\", \"credit\": \"Stillwater Arts\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15166461251264006762",
+      "content": "{\"id\": \"RQ13\", \"title\": \"Salt Flats thumbnail strip\", \"use\": \"Artist review\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15166461251264004349",
+      "content": "{\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\", \"installed_decoder\": \"VP9\", \"note\": \"This single-decoder build plays files encoded with the installed decoder.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15166461251264006032",
+      "content": "{\"id\": \"EL62\", \"title\": \"Juniper lobby panel mount\", \"finish\": \"Black\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_10079896896387175195",
+          "function": {
+            "name": "deliver_render",
+            "arguments": "{\"render_id\":\"RQ18\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10079896896387175195",
+      "content": "{\"status\": \"completed\", \"render_id\": \"RQ18\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "deliver_render",
+        "description": "Deliver the selected render and record its video codec.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "render_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "render_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

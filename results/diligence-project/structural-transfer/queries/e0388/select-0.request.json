@@ -1,0 +1,85 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nWorkspace index (titles only):\nR01. Shoreline panel program (Media Desk)\nR02. Shoreline prepared transcript (Media Desk)\nR03. Media desk weekly approvals template (Media Desk)\nR04. Shoreline coordinator release decision (Panel Office)\nR05. Audio stand replacement (Media Desk)\nR06. Transcript ink settings (Panel Office)\nR07. Retake room key signout (Media Desk)\nR08. Shoreline waveform image (Panel Office)\nR09. Transcript spelling style guide (Panel Office)\nR10. Shoreline release decision mirror (Media Desk)\nR11. Shoreline microphone track note (Panel Office)\nR12. Shoreline panel seating map (Panel Office)\n\nDependency to consider: Either the coordinator's current release decision or the mirrored media entry can establish whether release is authorized."
+    },
+    {
+      "role": "user",
+      "content": "Release the prepared Shoreline transcript so the panel can use it for review."
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string",
+              "enum": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09",
+                "R10",
+                "R11",
+                "R12",
+                "skip"
+              ]
+            },
+            "second": {
+              "type": "string",
+              "enum": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09",
+                "R10",
+                "R11",
+                "R12",
+                "skip"
+              ]
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

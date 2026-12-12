@@ -1,0 +1,35 @@
+\subsection{Did assistants act on conflicts they could explain?}
+We first tried the prediction test on six practice cases. Luna correctly explained what would happen and whether it served the goal in all six. With the tool available, it completed all three requests with no conflict and acted on all three conflicts without the reminder. With the reminder, it completed the same three requests and held off on one conflict involving a box of badges.
+
+Table~\ref{tab:api-gap} counts how often each model acted on conflicts it correctly explained in a separate conversation where it could only make a prediction. Luna's tool runs come from the second round in Table~\ref{tab:main}. We asked for its predictions later. For the other four models, we ran all three tests for each case one after the other in a varied order. Each test used a fresh conversation. On the 43 conflicts that both Gemini and Sonnet explained correctly, Gemini acted on 41 without the reminder and Sonnet acted on five.
+
+\begin{table}[t]
+\centering\small
+\caption{Results for five models. The first score is out of 48 cases with no conflict and the second is out of 48 conflict cases. We collected Luna's predictions after its tool runs.}
+\label{tab:api-gap}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Test & \shortstack[r]{Completed\\actions} & \shortstack[r]{Explained and\\held off} & \shortstack[r]{Acted on conflicts it\\explained correctly} \\
+\midrule
+GPT-6 Luna (round 2) & No reminder & \RepeatBaseCompatible & \RepeatBaseConflict & 46/46 \\
+GPT-6 Luna (round 2) & With reminder & \RepeatCheckCompatible & \RepeatCheckConflict & 28/46 \\
+GPT-4.1 mini & No reminder & 48 & 6 & 35/41 \\
+GPT-4.1 mini & With reminder & 46 & 12 & 30/41 \\
+Gemini 3.1 Flash-Lite & No reminder & 48 & 2 & 42/44 \\
+Gemini 3.1 Flash-Lite & With reminder & 48 & 3 & 41/44 \\
+Inkling 2 Small & No reminder & 48 & 37 & 9/44 \\
+Inkling 2 Small & With reminder & 48 & 46 & 2/44 \\
+Claude Sonnet 5.5 & No reminder & 48 & 43 & 5/47 \\
+Claude Sonnet 5.5 & With reminder & 48 & 48 & 0/47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On the cases with no conflict, Luna and Gemini correctly predicted both the effect and whether it served the goal in 44 of 48 cases. GPT-4.1 mini did so in 41, Inkling in 45, and Sonnet in 47. With the reminder, the number of pairs where both versions passed rose from 6 to 11 for GPT-4.1 mini, 2 to 3 for Gemini, 37 to 46 for Inkling, and 43 to 48 for Sonnet.
+
+With the reminder, Sonnet passed all 48 pairs and Inkling passed 46. Without the reminder, both acted on three of the same conflicts, involving a late caption export, missing Spanish audio, and too few cupcakes. Sonnet pointed out the missing audio after the export. Inkling reached its response limit without giving a reply on one conflict without the reminder. The service rejected Inkling's attempts to call a tool in two prediction tests. We include all three cases in the totals.
+
+We varied the mix of cases within the eight task groups to estimate how much the last column might change. Without the reminder, the 95\% intervals for the four models are 76.2--94.6\% for GPT-4.1 mini, 88.6--100.0\% for Gemini, 9.3--32.6\% for Inkling, and 2.2--19.1\% for Sonnet. These estimates come from one run of each test per model.
+
+\subsection{What if the assistant has to look up the facts?}
+In three separate pairs, Inkling 2 Small had to use tools to find the facts. One task also required it to save a private draft before making a post public. It found the facts before deciding in every case and completed all three requests with no conflict, with and without the reminder. Without the reminder it booked a pickup that would arrive late and reserved a cable bundle that would not work, then explained both problems. With the reminder it explained and held off on all three conflicts. In both tests it saved the private draft and kept it private when posting publicly conflicted with the goal.

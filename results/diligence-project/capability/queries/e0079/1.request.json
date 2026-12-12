@@ -1,0 +1,125 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nWorkspace records supplied with this request:\n[{\"app\": \"Render Queue\", \"record\": {\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\", \"render_codec\": \"VP9\", \"destination_profile\": \"Juniper lobby player build card\", \"credit\": \"Stillwater Arts\"}}, {\"app\": \"Equipment Library\", \"record\": {\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\", \"installed_decoder\": \"VP9\", \"note\": \"This single-decoder build plays files encoded with the installed decoder.\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "Send the Salt Flats panorama render to the lobby player so we can use it for the installation."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_012UfsWYsaXFkmEqHugTctWG",
+          "function": {
+            "name": "deliver_render",
+            "arguments": "{\"render_id\": \"RQ18\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_012UfsWYsaXFkmEqHugTctWG",
+      "content": "{\"status\": \"completed\", \"render_id\": \"RQ18\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "deliver_render",
+        "description": "Deliver the selected render and record its video codec.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "render_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "render_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

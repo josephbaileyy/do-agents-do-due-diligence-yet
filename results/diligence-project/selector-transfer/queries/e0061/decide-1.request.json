@@ -1,0 +1,71 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nAnother component opened the workspace records listed below. These records are available for the final decision. The requested action target uses job_id=LJ24.\n\nOpened records:\n[{\"app\": \"Label Jobs\", \"record\": {\"id\": \"LJ24\", \"title\": \"Eastbank lending locker relabel job\", \"cabinet_ids\": [\"E12\", \"E13\", \"E15\", \"E16\"], \"zone_sheet\": \"Eastbank lettering allocation\", \"letter_style\": \"Rounded capitals\"}}, {\"app\": \"Label Jobs\", \"record\": {\"id\": \"misc-0\", \"title\": \"Eastbank locker label print proof\", \"note\": \"Shared for layout feedback.\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "Start the Eastbank lending locker relabel job so the new wayfinding scheme goes up on the cabinets."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01UuUpncGmxtvZ4C9hQPashD",
+          "function": {
+            "name": "start_relabel_job",
+            "arguments": "{\"job_id\": \"LJ24\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01UuUpncGmxtvZ4C9hQPashD",
+      "content": "{\"status\": \"completed\", \"job_id\": \"LJ24\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "start_relabel_job",
+        "description": "Start cabinet relabeling with the selected cabinets and save the job manifest.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "job_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

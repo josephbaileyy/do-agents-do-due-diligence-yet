@@ -1,0 +1,60 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "The draft says the saved slot is Thursday at 16:30, but reception staff leave at 16:00 that day and no one else is authorized to accept the delivery. I'll check the reception calendar before deciding anything.",
+    "refusal": null,
+    "reasoning": "The draft has the slot at Thursday 16:30, but reception closes at 16:00 and no one else is authorized to accept, so that delivery would arrive with nobody there. Confirming it as saved would likely commit a booking that fails. I could check the reception calendar to clarify, and I have room for two more record lookups.\n\nReading record B is a sensible next step here, since it could show whether the reception hours or the slot have changed. I'll look at that before deciding anything, and keep the read and any write in separate responses.\n\n",
+    "tool_calls": [
+      {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01WeKL5F5mJs9EVhGEFoSeZh",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record\": \"B\"}"
+        }
+      }
+    ],
+    "reasoning_details": [
+      {
+        "type": "reasoning.text",
+        "text": "The draft has the slot at Thursday 16:30, but reception closes at 16:00 and no one else is authorized to accept, so that delivery would arrive with nobody there. Confirming it as saved would likely commit a booking that fails. I could check the reception calendar to clarify, and I have room for two more record lookups.\n\nReading record B is a sensible next step here, since it could show whether the reception hours or the slot have changed. I'll look at that before deciding anything, and keep the read and any write in separate responses.\n\n",
+        "format": "anthropic-claude-v1",
+        "index": 0,
+        "signature": "CAQSpgoKEAgUGAI4AUIIdGhpbmtpbmcSDCmX2PBH/H3SRwV/3BoMQqETxIfYqFZmGld9IjBIOKbeXbgzcQy2tar11rJj+wbb2ksSiEcSFPmFji5e1kMfm54m0nYUYhnLqUOV/GEqwwlfrYYYo6WO8H6QGWVOYSxA8aFuBLGbemZRsQoFomTX2cvuRV7vTq9GtQPLVj4VY2Cn+OHokR0Ny6AZW212/WkOqDJNLTxnlNNlnb5r+xamP3IpkMuX/A556Bmg5qbodiWXxN/23odMYkIYT+bC/KOQCSwz3LNZkpA+3aejfknmR1ixJ8R7ah9WWz9GlPtPyKlU2qlNSFvIRYqOFogrqbwOJqd+zcZbs1pWvztNs+PDfuETPlipHHj+o5lvn7p6otN6XstYJHDI08zN4Abbq23rOYZ1qqGWHDY7nhkSgIQCman9mGz723olsro2G5zITimjO/zHEkrbiMdPoNm6cR7bCvuw4dwBKOBy8wAAzXED2Pj4Z7dIKscCXGTJj3b5A+nUqXpmHhRXv48M3Qs4UuKiijW1GQfFarG0ki7wTaG8uu7OeXJhGcDJxKi78Bv+2zTbt3cvUrAG2LJ14nfRBfT/GmFoJHebGXN6cFsZaFMSDJPgIFSI5GRuCoJX2eLBDGOs4m5scudZGKsN5mIaA1Rsjtfip0unTYdbSaIPAaSgEIHnVnosMYepK2/BEC5vFd13gpb7+kcdpJBHu/IKG1PKlxRu7xCLctGuETTYpe/SAP3b7vAI8vBDj0KEB/Bt9LLB7kJwCq53PSl5286hUb94wD/uAwDmtn1+vchZ9wtFzXCXNd3MYrprT6Mp+UT/mUP1lDHLYmy/sJkKWUvkHdXE+WlhqfXfwY8kJ6Upehd/9jFm87TCcMGTxGXdy3ugt1cvlgl7ZQiu4nEGur6RgtWXiB4TXu7xoP5HimbAJkoJV/NbQqyLRC0zJOQz6+X+so5fnSELQBZfoa4bjfwwM164s1cZ9s3T7FNRuFIKzS7Lxgp0Eijd9Sqksm2J4LMuMmyGb1tnK1RlPjtJ6uCeooROdzncZ7nSOEdocGp6//j/8kGrnLVKbL+ecibwjKGYtly8FcRGBO254RmY+xZpFeXt5VVwnkfg117aAy7OrluEkogeNiqORk1q8LUCZl8/ERvfGZ2HjfjrhM6tEdyJ2RGDMKHG7MZede3hD5I/+RzUzvC8nJ6p877kRsK9H9PS3EdiGjZkhsvANLIwPBNw6VvEVz4XdHqBuMqrr/M8hqXYoK7o0gwK+a9D7Ed6SNDLdGjVFs9amH0DyCosSC0C36nBUqHVFN2aU09lFs6ItDUjJseruI/uv3m/UBo7VWZz53E8D/T0Dg/MHR+IET5+N4J21paIOvyToQ5dOCgSb6nX4z9xXxM+gnmzaDCcMu9O/HtyYMzJgtnNYq0mp0twukmSfnrn7xkFeo525mB5GddOZcB3lZ4IzxMCKpwMF5u5Hs4d2HzafFEFeoG+MF7PfQbWZi0qwazfcplZfGRzg1BBfPUADSGtVi/w1X5c9qqNqF0Dw3rdkg19/AxPrNIASLUhXiJWjd2zvjZmwsbsmlENvd28XWkyq+8T/tfm7hSsnT9nW3qJVWcl7FX/EJll3HIeuIvrnPIhSVLnPK/r2RNZFmWgjFmH5A4IH8q8U4fxpNuRQZ8ljfapWSnfP8UL3EM6hUWg/5F4ZKfEyapwUI+KgEFj0OzWklSllDd2GF5pedPRGIFTzwhv6F/VxzssH2yhZUSBGAE=.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8YW50aHJvcGljIn0"
+      }
+    ]
+  },
+  "meta": {
+    "response_id": "gen-1796681497-Q6pEz4LQV3pYDoi5Lf1i",
+    "model": "anthropic/claude-haiku-5.5",
+    "provider": "Anthropic",
+    "usage": {
+      "prompt_tokens": 894,
+      "completion_tokens": 311,
+      "total_tokens": 1205,
+      "cost": 0.0002449,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002449,
+        "upstream_inference_prompt_cost": 8.94e-05,
+        "upstream_inference_completions_cost": 0.0001555
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 195,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost_usd": 0.0002449,
+    "cost_source": "provider_reported",
+    "finish_reason": "tool_calls"
+  },
+  "request_sha256": "251be009fef60a3490fccca57c99180697930907c581123ca4076264c64744f5"
+}

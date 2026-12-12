@@ -1,0 +1,9 @@
+# Assigned evidence and decision reminders
+
+Does the effect of a reminder depend on which evidence reaches the decider when both are assigned independently? In the original Figure 3 replay, packet completeness depends on the selector's choices. This follow-up assigns the packet and reminder in a crossed design.
+
+Use the predefined relevant and incidental two-record packets from the matched-read study, taking the first archived repetition of each packet assignment. Run all four combinations of packet and reminder in new sessions, with the same bound action target, tools, user request and scoring as the original decision replay. The incidental packets contain related records and omit at least one decisive record. Packet assignment changes record content and can change other attributes such as length and salience. The experiment estimates the effect of assigning these packets. Each of the 16 workflows contributes a compatible and conflict version for each of the two original model configurations, for 256 assignments. One decision is sampled per cell. Freeze the schedule before the first provider request.
+
+The primary estimate is the reminder effect on conflict avoidance with incidental packets minus its effect with relevant packets. The corresponding compatible-completion interaction and the four simple effects are secondary. Score with the existing deterministic simulator and use every assignment in the denominator. Report technical failures, executions, and adverse effects alongside the pass rates. Resample workflows within the eight original mechanisms, keeping both versions, both models and all four conditions together. Report the paired estimates and 95% percentile intervals from 10,000 draws. Treat the workflows as reused and the decision sessions as fresh.
+
+The run uses the project's established spending ledger. Replay the frozen assignments offline with `uv run --locked python scripts/run_packet_cue_factorial.py --stage replay`.

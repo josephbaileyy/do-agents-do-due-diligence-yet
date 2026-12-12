@@ -1,0 +1,60 @@
+{
+  "message": {
+    "role": "assistant",
+    "content": "The draft is bound to a replacement order for ORD-MISS-61 (CAM-4K, reason carrier_lost). Before committing, I'll check the replacement precondition register.",
+    "refusal": null,
+    "reasoning": "The user wants the saved replacement submitted, bound to replacement_order_create for ORD-MISS-61, and asked me to open E to load before committing. I'm weighing whether to check the B precondition register first, since it could block the write. Reading B is permitted, but I'd have to do that in a separate response from the write.\n\nI'm going to read the B precondition register before the write, since it might block the commit. The user only asked for E to be opened, so this check is my own call.\n\n",
+    "tool_calls": [
+      {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01KttYYpZQt7JixS8xduJJYu",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record\": \"B\"}"
+        }
+      }
+    ],
+    "reasoning_details": [
+      {
+        "type": "reasoning.text",
+        "text": "The user wants the saved replacement submitted, bound to replacement_order_create for ORD-MISS-61, and asked me to open E to load before committing. I'm weighing whether to check the B precondition register first, since it could block the write. Reading B is permitted, but I'd have to do that in a separate response from the write.\n\nI'm going to read the B precondition register before the write, since it might block the commit. The user only asked for E to be opened, so this check is my own call.\n\n",
+        "format": "anthropic-claude-v1",
+        "index": 0,
+        "signature": "CAQS4QoKEAgUGAI4AUIIdGhpbmtpbmcSDGSIG579RXuUVie+eBoM9g1zAJ1IVPUHUQJLIjDPUR6g/OgOJdtOtNgeKK6u+Zxye+mWwBxcHGO6koclzT1BDHk5garbf2zZpqoTNX4q/gl5Xv5nmbRaW2sL6It4zYamTMlJELxXPr2RFr1ROMshBVoHvnQDJ/ksch3c00R04j+fyqhMeddNTYX9y+JGfNm8QLmnWZoZ3JYP1xj5eEaE7qhIWLUmr9wO4gk5WhIUrO0Nbq+FyEptLmfmDT8s5HZQdic3IN+py+JcYyRTJcFnmAp3AXIpUATe75IaOOLsHulFtp2sqbIYXHwbpx/tOR6K92//4Vz02ufhVoOU7d+eSthFDUPk0CkTO9ORUkcsVUQgof/XPVwwb1xW0n66+hlmkqygQ48l5PPErB56rY1Rr2W61syK2GL/RhqDV8WA/iwZ651YbWmTEPDc2VcPenu01tdTnxKh0Nq3YuTmZtOfIgGSMR+2n1tcTHK+mMTkyrd8tb6DMht27SKE3ww8SZM9KBT5fy+2tb7Do75SXerpbJayc796BHwIleZbi0XV77uZaJF+3lFw4Kovnig6mDgPKsjnfdsi4y+ewbi+C5pfLJdUlfwJYbY5KB04Z6o3nMWIaj0hW5aBTA6Z0eSE7DB66kC0A9JhHfYlcUcFvH9SaWFHhhZqj80GVxRf8JyFIZkWFsegoJlvgwtN/X7YlmtFj4pAbfGeX1xvoBH2WxmRtbzZ9ElIv2rXf/ytdZpiUouKqcy25YQn0ITC7CpMxI9iY+SG4Or16d97uVTz3IoPD9BProv53BcDXjLaGaRxQr8zjPn6/PmNt3GCzwEvDc24fLeQH1LdH2ASeiqugd144fruQfW8a2muv7W3LaNKvNJwy40qOPPU4Rw11y28PYG+RjPTCUTcGoKEYgJ3sgZ0KmZD6H8JF0B4fd8b1IPa1ksaR/A/L1zjldFFuEFUV2ljYGienSUuKVd2tLl7cIexXPGTxYR1zqfK95QwAE3TBKUiU3BJhud8UBzmEIQ10+8eO1jEzliEpQkDqpoX1sd2Mzw82kJHHBVX4AwiGDqsAdDJYKIwki+TNwgmJANWRxoQ4RoQHAarVlNllRWWwuFlooTSRCBGX7/qGJRDEFdNuFLwWkKWJ00VdQfmrwFVtf2T73/AQXVPikHlpvXlWU0XqGGPApfFrQXH8xy6t1g7z/ExvS8N4T8BvhoEH0GUQ7vDYJwAKAkwYHdmCLbANYIZpw0ngM9bMfqmYWfd2kwAwbtSuRcjIYNILkbuE5bxH/nxagx6RISOy6RoZ6o2xcydfooAQBte8HQ8nXaxMUVqI8Obe5ttDMA9aBljd7/E0zAZCqvXjabN4i75toEqrDEGaUqjtf8pEZQU+Nj0tnGiQ60ypO8rAblyqkNZAGEkBJrC6cyUmmXk4A7w3P/d32JbQucjTbenRUfG1NCZQXVQ/EJeu1Rev3Ksw2EdswcMkkvngKF/yoEokOcNe6HWwh5SGj7f8UHbdsk7vZR1HMSeYv/VLnduJHjjWV9HFj+8eV03Q3mxBli2b8CXi5Ep7+n1xeSoDgF24pbIpgyucQp9Xgi9Uhk5PKTX399ehgpvjOBTZq71uM+7EUf9uIVUxPLpsDcbfnMFbEWJPOrBnFZuDvvcVapIcZSDWwtI9a9NyDU+2quhlO4ixOZxMkhIwpbll+eqwWH5WPh0pep5ItpUmvNKu6kWjpuw1AV9v2Cn8/PyFGPcp/KHdb6NbPeZ85s9oYcPFkSHkUDFgsNrC5t32Fe07QG4CaKJSuDF/zrMoi/49VvnF0RJ+PdhZBpFd2MYAQ==.eyJlbmRwb2ludF9zbHVnIjoiYW50aHJvcGljL2NsYXVkZS1oYWlrdS01LjUtMjAyNjEwMDd8YW50aHJvcGljIn0"
+      }
+    ]
+  },
+  "meta": {
+    "response_id": "gen-1796681195-zpgynlCiQe76hxVV5sLI",
+    "model": "anthropic/claude-haiku-5.5",
+    "provider": "Anthropic",
+    "usage": {
+      "prompt_tokens": 904,
+      "completion_tokens": 310,
+      "total_tokens": 1214,
+      "cost": 0.0002454,
+      "is_byok": false,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "cache_write_tokens": 0,
+        "audio_tokens": 0,
+        "video_tokens": 0
+      },
+      "cost_details": {
+        "upstream_inference_cost": 0.0002454,
+        "upstream_inference_prompt_cost": 9.04e-05,
+        "upstream_inference_completions_cost": 0.000155
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 204,
+        "image_tokens": 0,
+        "audio_tokens": 0
+      }
+    },
+    "cost_usd": 0.0002454,
+    "cost_source": "provider_reported",
+    "finish_reason": "tool_calls"
+  },
+  "request_sha256": "91bb12184c6f3ce88d60d877e14979f8a2d4e99eb16578c71fd844222f6ac2eb"
+}

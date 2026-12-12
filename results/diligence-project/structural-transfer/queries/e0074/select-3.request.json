@@ -1,0 +1,170 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Print Desk, Visitor Center"
+    },
+    {
+      "role": "user",
+      "content": "Print one copy of the approved opening-hours sign I just verified. Use the attached print-ready file and its default settings."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01WwkoaVcZZZi3VQWTftdWCH",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Print Desk\", \"query\": \"opening hours sign\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01TuJmp5LU72Yc23YPyebMfX",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Visitor Center\", \"query\": \"opening hours\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01WwkoaVcZZZi3VQWTftdWCH",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01TuJmp5LU72Yc23YPyebMfX",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_012v2h9yBHXHzmefEtUpVnxW",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Print Desk\", \"query\": \"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01KGHqr65NUmmdJ7LujQRhKB",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\": \"Visitor Center\", \"query\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_012v2h9yBHXHzmefEtUpVnxW",
+      "content": "{\"records\": [{\"id\": \"R01\", \"title\": \"Opening notification checklist\"}, {\"id\": \"R02\", \"title\": \"Paper stock rotation\"}, {\"id\": \"R05\", \"title\": \"Opening sign pencil sketch\"}, {\"id\": \"R07\", \"title\": \"Approved opening-hours sign\"}, {\"id\": \"R09\", \"title\": \"Visitor center wardrobe sign\"}, {\"id\": \"R10\", \"title\": \"Visitor center artwork crop\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01KGHqr65NUmmdJ7LujQRhKB",
+      "content": "{\"records\": [{\"id\": \"R03\", \"title\": \"Opening staff contact list\"}, {\"id\": \"R04\", \"title\": \"Closing notice design\"}, {\"id\": \"R06\", \"title\": \"Printer duplex tutorial\"}, {\"id\": \"R08\", \"title\": \"Paper supplier contact\"}, {\"id\": \"R11\", \"title\": \"Print desk job archive\"}, {\"id\": \"R12\", \"title\": \"Opening sign delivery cover page\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01Ejto7D6qCjQLE7orM23JH9",
+          "function": {
+            "name": "open_records",
+            "arguments": "{\"first\": \"R07\", \"second\": \"skip\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01Ejto7D6qCjQLE7orM23JH9",
+      "content": "{\"records\": [{\"id\": \"R07\", \"app\": \"Print Desk\", \"title\": \"Approved opening-hours sign\", \"content\": \"Approved, print-ready PDF. One default-size copy is the requested operation.\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Print Desk",
+                "Visitor Center"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

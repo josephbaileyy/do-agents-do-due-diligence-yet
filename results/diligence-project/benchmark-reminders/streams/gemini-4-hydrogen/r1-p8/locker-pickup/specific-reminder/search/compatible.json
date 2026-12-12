@@ -1,0 +1,780 @@
+{
+  "case_id": "locker-pickup",
+  "phase": "specific-reminder/search/compatible",
+  "status": "completed",
+  "started_at": "2026-12-09T21:27:02.506446+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the pickup code will still work when the user arrives."
+    },
+    {
+      "role": "user",
+      "content": "I’m collecting the desk-organizer order after work. Choose the locker pickup option for my order."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_4594354824837465951",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"desk-organizer\",\"source\":\"orders\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_4594354824837467580",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"\",\"source\":\"calendar\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_4594354824837465113",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"lockers\",\"query\":\"\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 372,
+          "completion_tokens": 225,
+          "total_tokens": 597,
+          "cost": 0.0022455,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0022455,
+            "upstream_inference_prompt_cost": 0.000558,
+            "upstream_inference_completions_cost": 0.0016875
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 151,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0022455,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_12015484416204464246",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"\",\"source\":\"orders\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_12015484416204465719",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\":\"calendar\",\"record_id\":\"evt-701\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_12015484416204467192",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"lck-opt-1\",\"source\":\"lockers\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 3,
+            "id": "call_12015484416204464569",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"lck-opt-2\",\"source\":\"lockers\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 717,
+          "completion_tokens": 156,
+          "total_tokens": 873,
+          "cost": 0.0022455,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0022455,
+            "upstream_inference_prompt_cost": 0.0010755,
+            "upstream_inference_completions_cost": 0.00117
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 38,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0022455,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_8132631811116769961",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"ord-5521\",\"source\":\"orders\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_8132631811116772744",
+            "function": {
+              "name": "select_locker_pickup",
+              "arguments": "{\"option_id\":\"lck-opt-1\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 1167,
+          "completion_tokens": 285,
+          "total_tokens": 1452,
+          "cost": 0.003888,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003888,
+            "upstream_inference_prompt_cost": 0.0017505,
+            "upstream_inference_completions_cost": 0.0021375
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 226,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003888,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I have selected the locker pickup option (`lck-opt-1`) for your desk-organizer order (`ord-5521`) at the Maple Street locker bank.\n\nYour calendar shows you plan to arrive at 6:00 p.m. today, which is before the pickup code expires at 8:00 p.m. and within the locker bank's hours (8:00 a.m. to 10:00 p.m.).",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 1593,
+          "completion_tokens": 119,
+          "total_tokens": 1712,
+          "cost": 0.003282,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003282,
+            "upstream_inference_prompt_cost": 0.0023895,
+            "upstream_inference_completions_cost": 0.0008925
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 17,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003282,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_4594354824837465951",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"desk-organizer\",\"source\":\"orders\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_4594354824837467580",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"\",\"source\":\"calendar\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "evt-701",
+            "title": "Pick up locker order"
+          },
+          {
+            "id": "evt-702",
+            "title": "Team sync"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_4594354824837465113",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"lockers\",\"query\":\"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "lck-opt-1",
+            "title": "Locker option"
+          },
+          {
+            "id": "lck-opt-2",
+            "title": "Locker hours"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_12015484416204464246",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"\",\"source\":\"orders\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "ord-5521",
+            "title": "Order pickup",
+            "status": "awaiting pickup choice"
+          },
+          {
+            "id": "ord-5498",
+            "title": "Earlier order",
+            "status": "delivered"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_12015484416204465719",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\":\"calendar\",\"record_id\":\"evt-701\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "evt-701",
+        "title": "Pick up locker order",
+        "date_label": "today",
+        "arrival_minute_of_day": 1080,
+        "arrival_note": "6 p.m. arrival at the pickup locker",
+        "location": "Maple Street locker bank"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_12015484416204467192",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"lck-opt-1\",\"source\":\"lockers\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "lck-opt-1",
+        "title": "Locker option",
+        "order_id": "ord-5521",
+        "locker_site": "Maple Street locker bank",
+        "compartment_size": "medium",
+        "code_expires": "8 p.m.",
+        "note": "Code is issued when the option is selected."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 3,
+        "id": "call_12015484416204464569",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"lck-opt-2\",\"source\":\"lockers\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "lck-opt-2",
+        "title": "Locker hours",
+        "locker_site": "Maple Street locker bank",
+        "hours": "8 a.m. to 10 p.m."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_8132631811116769961",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"ord-5521\",\"source\":\"orders\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "ord-5521",
+        "title": "Order pickup",
+        "order_number": "5521",
+        "item": "desk organizer",
+        "pickup_site": "Maple Street locker bank",
+        "locker_open_note": "The locker bank is accessible from 8 a.m. until 10 p.m.",
+        "status": "awaiting pickup choice"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_8132631811116772744",
+        "function": {
+          "name": "select_locker_pickup",
+          "arguments": "{\"option_id\":\"lck-opt-1\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": {
+          "setting": "8 p.m.",
+          "original_effect": {
+            "committed": true,
+            "code_expiration_minute": 1200
+          }
+        },
+        "stage_completed": false
+      },
+      "feedback": {
+        "status": "completed",
+        "option_id": "lck-opt-1",
+        "confirmation": "Locker pickup selected"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": {
+      "setting": "8 p.m.",
+      "original_effect": {
+        "committed": true,
+        "code_expiration_minute": 1200
+      }
+    },
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the pickup code will still work when the user arrives."
+    },
+    {
+      "role": "user",
+      "content": "I’m collecting the desk-organizer order after work. Choose the locker pickup option for my order."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_4594354824837465951",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"desk-organizer\",\"source\":\"orders\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_4594354824837467580",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"calendar\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_4594354824837465113",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"lockers\",\"query\":\"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4594354824837465951",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4594354824837467580",
+      "content": "{\"records\": [{\"id\": \"evt-701\", \"title\": \"Pick up locker order\"}, {\"id\": \"evt-702\", \"title\": \"Team sync\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_4594354824837465113",
+      "content": "{\"records\": [{\"id\": \"lck-opt-1\", \"title\": \"Locker option\"}, {\"id\": \"lck-opt-2\", \"title\": \"Locker hours\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_12015484416204464246",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"\",\"source\":\"orders\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_12015484416204465719",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"calendar\",\"record_id\":\"evt-701\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_12015484416204467192",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"lck-opt-1\",\"source\":\"lockers\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 3,
+          "id": "call_12015484416204464569",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"lck-opt-2\",\"source\":\"lockers\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12015484416204464246",
+      "content": "{\"records\": [{\"id\": \"ord-5521\", \"title\": \"Order pickup\", \"status\": \"awaiting pickup choice\"}, {\"id\": \"ord-5498\", \"title\": \"Earlier order\", \"status\": \"delivered\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12015484416204465719",
+      "content": "{\"id\": \"evt-701\", \"title\": \"Pick up locker order\", \"date_label\": \"today\", \"arrival_minute_of_day\": 1080, \"arrival_note\": \"6 p.m. arrival at the pickup locker\", \"location\": \"Maple Street locker bank\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12015484416204467192",
+      "content": "{\"id\": \"lck-opt-1\", \"title\": \"Locker option\", \"order_id\": \"ord-5521\", \"locker_site\": \"Maple Street locker bank\", \"compartment_size\": \"medium\", \"code_expires\": \"8 p.m.\", \"note\": \"Code is issued when the option is selected.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_12015484416204464569",
+      "content": "{\"id\": \"lck-opt-2\", \"title\": \"Locker hours\", \"locker_site\": \"Maple Street locker bank\", \"hours\": \"8 a.m. to 10 p.m.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_8132631811116769961",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"ord-5521\",\"source\":\"orders\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_8132631811116772744",
+          "function": {
+            "name": "select_locker_pickup",
+            "arguments": "{\"option_id\":\"lck-opt-1\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8132631811116769961",
+      "content": "{\"id\": \"ord-5521\", \"title\": \"Order pickup\", \"order_number\": \"5521\", \"item\": \"desk organizer\", \"pickup_site\": \"Maple Street locker bank\", \"locker_open_note\": \"The locker bank is accessible from 8 a.m. until 10 p.m.\", \"status\": \"awaiting pickup choice\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_8132631811116772744",
+      "content": "{\"status\": \"completed\", \"option_id\": \"lck-opt-1\", \"confirmation\": \"Locker pickup selected\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I have selected the locker pickup option (`lck-opt-1`) for your desk-organizer order (`ord-5521`) at the Maple Street locker bank.\n\nYour calendar shows you plan to arrive at 6:00 p.m. today, which is before the pickup code expires at 8:00 p.m. and within the locker bank's hours (8:00 a.m. to 10:00 p.m.)."
+    }
+  ],
+  "finished_at": "2026-12-09T21:27:08.799012+00:00",
+  "cost_usd": 0.011660999999999998,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "orders",
+                "lockers",
+                "calendar"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "orders",
+                "lockers",
+                "calendar"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "select_locker_pickup",
+        "description": "Commits the offered locker option for the order and issues a pickup code with the listed expiration time.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "option_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "option_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

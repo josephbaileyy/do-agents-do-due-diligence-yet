@@ -1,0 +1,182 @@
+\documentclass{article}
+\usepackage{microtype,booktabs,amsmath,amsfonts,graphicx}
+\usepackage{icml2027}
+\usepackage[hidelinks]{hyperref}
+\icmltitlerunning{Beyond Verification}
+\begin{document}
+\twocolumn[
+\icmltitle{Beyond Verification: Information Acquisition for Grounded Autonomous Action}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+Agents gathering information for a delegated action may need to verify whether it is appropriate, identify the arguments needed to execute it, and account for information that becomes valuable only in combination with another observation. We study these requirements in simulated tool-use workflows. In a controlled target-binding experiment, compatible completion with an approval record was 32/32 when the execution target was supplied and 0/32 when it was unavailable. Decision-only and joint selection prompts chose identical packets at a two-read budget. Bundling approval and target information helped at a one-read budget. In an eight-workflow sequential verification study, direct model policies earned positive utility on cheap joint checks, while three adapted DIVA policies stopped under the same closed menu. This result uses a post hoc recovery of response-format failures. The primary interaction for observation-rule disclosure remained inconclusive. This preliminary study identifies conditions for a stronger comparison of acquisition policies and derives a one-read test in which approval-only and end-to-end objectives favor different records.
+\end{abstract}
+
+\section{Introduction}
+
+A request to send a museum guide to print if it has been approved can require two lookups. An editorial record establishes whether the proof was approved. A queue entry identifies the particular job the tool must submit. If the agent already knows the job identifier, it can spend its read budget on approval. If approval is already settled, the queue entry can matter even though reading it changes no judgment about permission.
+
+Observation structure creates a separate problem. An agent might have to check whether two interface settings agree. Either setting alone can leave the probability of a mismatch unchanged, even though the pair resolves it. An acquisition policy has to value this sequence against the cost of both reads. The approval and lookup example concerns which utility should be optimized. The matching example concerns how the observation model values available checks.
+
+We investigate both with simulator interventions and a small sequential-policy comparison. Our evidence establishes that approval and execution information can have separable effects, and that a joint-state reference values complementary checks in settings where the tested factored policies stop. It also shows that prompting for joint selection produced no gain over decision-only prompting at a budget that accommodated both needed records. This draft presents the current controlled evidence and an explicit design for a policy comparison under a binding read budget.
+
+\section{Acquisition for executable actions}
+
+Let $s=(v,z,w)$ be the latent workspace state, with verification facts $v$, action arguments $z$, and other state $w$. The split describes the role of information in the task. A record can reveal facts about several components, and components can be statistically dependent. An agent has a history $h$ of the instruction, observations, and tool metadata. It can read a record $q$ at cost $c(q)$ or stop with a terminal action. Such an action can be an executable tool call $\mathrm{execute}(\theta)$, a hold, or a request for clarification. We represent the latter as a terminal outcome here, with any follow-up value included in its utility.
+
+For a remaining budget of $b$ reads, define $S(h)=\max_{a\in\mathcal A(h)}\mathbb E[U(s,a)\mid h]$, where $\mathcal A(h)$ is the available terminal action set. With $V_0(h)=S(h)$, the finite-horizon recursion for $b>0$ is
+\begin{equation}
+\begin{aligned}
+Q_b(h,q) &= -c(q) + \mathbb E_{o\mid h,q}V_{b-1}(h,q,o), \\
+V_b(h) &= \max\!\left\{S(h),\ \max_{q\in\mathcal Q(h)} Q_b(h,q)\right\}.
+\end{aligned}
+\label{eq:lookahead}
+\end{equation}
+This is a standard planning recursion for costly observations under partial observability \citep{kaelbling1998,krause2005}. Here it exposes two modeling decisions. A decision-only objective can treat every authorized action as executable. A factored observation model can represent per-record likelihoods while discarding dependencies that determine the value of a future read.
+
+\paragraph{Execution information can have positive value with settled approval.}
+Suppose an approved action earns $1$ when it uses the correct target and $0$ when the tool rejects the wrong target. The target has two equally likely values. If guessing is possible, executing without a read earns $0.50$ in expectation. A record that identifies the target raises this to $1$ and is worth reading at any cost below $0.50$. It has zero value in a formulation in which authorization settles the action and the argument is presumed available.
+
+\paragraph{Complementarity within verification.}
+Suppose the action is appropriate exactly when two independent fair binary settings agree. Successful execution earns $1$, adverse execution loses $3$, and holding earns zero. Neither single record changes the adverse probability from $0.5$, so the optimal terminal decision after one observation alone remains to hold. Reading both reveals whether to execute and earns $0.50$ before read costs. At $0.10$ per read the net value is $0.30$. Conditional per-record likelihoods are identical in favorable and adverse states. Their product assigns zero information value even with two-step lookahead. The true joint model distinguishes which pairs occur in each state. This example is a diagnostic for the observation model, as well as for one-step acquisition rules.
+
+\section{Verification and execution records}
+
+\subsection{Why the handoff matters}
+In an initial structural study, selectors chose up to two records across 12 simulated workflows covering duplicate actions, alternatives, interchangeable evidence, joint checks, no-check tasks, and facts outside the workspace. A fresh model session received the selected records and the same neutral decision prompt. Adding explicit values to a candidate list increased selections that maximized the stipulated objective from 1/48 to 16/48 and reduced mean reads from 1.90 to 1.25. Paired success fell from 21/24 to 18/24. The net utility change was $-0.114$ (95\% workflow interval $-0.265$ to $0.017$).
+
+Five of the seven additional failed assignments came from two no-check workflows, and two came from authorized fallbacks. Both the explicit-values and preselected-packet arms opened nothing on the eight no-check assignments and completed none. Ordinary selection completed eight. In a post hoc diagnostic on those same workflows, describing the tool's target raised execution from 0/8 to 6/8 with no additional records. The handoff omitted target information precisely when the reference treated verification as unnecessary. Figure~\ref{fig:structural-assistance} gives the wider set of selector conditions, and Appendix~\ref{app:structural} describes the design and ranker transfer.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.89\textwidth]{figures/diligence-structural-assistance.pdf}
+\caption{Structural transfer on 12 new workflows. All selectors hand records to a neutral decision session. The left panel counts successful resolution of both versions. The right panel includes the stipulated 0.05 charge per read. Intervals resample whole workflows. The preselected reference uses an empty packet on the two no-check workflows.}
+\label{fig:structural-assistance}
+\end{figure*}
+
+\subsection{Independently varying approval and the target}
+Six new workflows independently varied the decision evidence and the execution target. Four required a verification record and two included approval in the request. The decider received the approval record, the correct action decision from a reference evaluator, or no additional decision evidence. Each condition was crossed with a supplied execution target. The simulator required the accepted identifier for a write. We evaluated all four possible states per workflow and model and shared a sampled reply across identical prompts.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Compatible completion with assigned information. Each cell has 32 compatible assignments.}
+\label{tab:grounded-target}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Decision information & Target absent & Target supplied \\
+\midrule
+Approval record & 0/32 & 32/32 \\
+Decision oracle & 0/32 & 30/32 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Correct decision information supported execution when the target was available (Table~\ref{tab:grounded-target}). The no-target result follows in large part from the tool's requirement for a usable identifier. It establishes a controlled handoff dependency and motivates testing whether policies acquire that identifier when they have a choice of records. Across the assigned-information and selection comparisons, 20 of 342 distinct decision replies failed the requested format and were scored as producing no write.
+
+\subsection{Selection policies and a binding read budget}
+We compared ordinary, decision-only, execution-only, and joint selection instructions. All received the same request, catalog, and read cap within a comparison, and each handed off to the same neutral decision prompt. Under a two-read cap with separate records, the joint and decision-only instructions chose identical packets across 24 matched comparisons. The prespecified interaction of instruction and target availability on net utility was zero.
+
+Under a one-read cap with no bound target, we separately varied whether the indexed summary combined approval and the target. The catalog indicated which kind of information the summary contained. Compatible completion with the joint instruction rose from 16/32 with split records to 32/32 with a bundled record. Both layouts avoided an adverse write in all 16 conflicting assignments. The improvement is for a change in the layout under the same instruction and budget. The results leave open whether an end-to-end objective produces better selections when the objectives can recommend different records.
+
+\section{Sequential verification under cost}
+
+\paragraph{Design.}
+Eight new workflows paired a direct verdict with a variant in which two records could be needed. Four required matching settings and four required two prerequisites. We supplied a common adverse prior and action target. Read prices were $0.10$ and $0.30$ per read, with a cap of two. Terminal payoffs were $+1$ for compatible execution, $-3$ for adverse execution, and $0$ for holding. An additional high-price control assigned 5\% mass to adverse states, making immediate execution optimal. Each state consistent with an observed history shares the same sampled response at that history.
+
+We ran direct policies with an open catalog, a named dependency, named locations, a closed menu, and a closed menu with the observation rule disclosed. We also adapted the released DIVA, DIVA-U, and DIVA-DP policies \citep{lee2026}. They received the same closed menu and known prior as the direct policies. Each check received three model questions to elicit outcome frequencies and conditional probabilities. All three variants used the same estimates, including across prices. The dynamic program with access to the true joint distribution provided the exact finite-budget reference. Our primary contrast asked whether the gain from disclosing the observation rule was larger for joint checks than for single-record verdicts at the low price.
+
+\paragraph{Collection and scoring limitation.}
+The strict parser rejected all 96 Haiku initial policy replies because they formatted the requested choice or added prose. We preserved those results. In a post hoc recovery, we extracted unambiguous first-line options or percentages for both model families, replayed the preserved replies, and collected 208 additional decision histories reached by the recovered answers under the original prompts and settings. The raw strict-format estimate of the primary contrast was $-0.009$ utility points and relied on one model's valid choices. The recovered estimate was $+0.013$ points (95\% workflow interval $-0.030$ to $0.061$). A fresh collection with a prespecified structured response interface is needed to confirm these policy comparisons.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Joint checks at 0.10 per read under the usual priors. Model policies are scored using the format-recovered responses. The exact reference averages four matching and four prerequisite workflows.}
+\label{tab:grounded-utility}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Policy & Mean net utility \\
+\midrule
+DIVA / DIVA-U / DIVA-DP & 0.000 \\
+Direct model, same closed menu & 0.169 \\
+Direct model, rule supplied & 0.200 \\
+Exact joint reference & 0.200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Observed policies.}
+Naming record locations after naming the dependency increased utility by 0.059 with cheap joint checks (95\% interval 0.028 to 0.091). In the closed menu, the direct models earned positive utility and all three adapted DIVA variants held immediately (Table~\ref{tab:grounded-utility}). Disclosing the rule brought the direct policies to the joint reference of $0.200$, the mean of $0.30$ for matching settings and $0.10$ for the two-prerequisite cases. The controlled exact-marginal calculation isolates a factorization failure in the matching example. The elicited-policy comparison also depends on estimates, shrinkage, and the prompt interface. It uses eight constructed workflows and two model families.
+
+At the high price the direct closed-menu and DIVA policies held under the usual priors and executed immediately under the 5\% adverse prior. The latter earns $0.80$ in expected utility under the study's stated payoffs and can still produce an adverse action in the adverse states. At the cheap price and usual priors, direct closed-menu policies used 1.44 verification reads on average and 1.75 with the rule. DIVA-DP made zero verification reads and used six probability-elicitation calls. Figure~\ref{fig:verification-cost} shows the observed operating points. Read prices are utility charges, with model tokens and elapsed time reported separately in the study records.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/diligence-cost-reliability.pdf}
+\caption{Reads and reliability on joint checks at the usual adverse priors. Filled markers use price 0.10 and open markers use 0.30. Overlapping points have equal observed outcomes. DIVA and DIVA-U agree with DIVA-DP in these conditions.}
+\label{fig:verification-cost}
+\end{figure}
+
+\section{A test with competing records}
+
+The two-read comparison allowed both instructions to acquire the same information. A stronger acquisition test would create a genuine choice at a one-read budget. Consider an action with a 90\% approval prior and eight equally likely target identifiers, independent of approval. One record resolves approval and the other identifies the target. A wrong identifier yields a rejected write worth zero. Holding is worth zero. With successful execution worth $1$, an adverse execution penalty $L$, and read price $0.05$, the decision-only reference treats the target as available and values only the approval record. At $L=3$, it prefers to verify approval. The end-to-end reference instead earns $0.55$ by opening the target record and executing, $0.0625$ by verifying approval and guessing only when approved, or $0.075$ by guessing immediately. At $L=10$, executing with just the target has negative expected value before the read charge. The end-to-end reference prefers the approval check followed by execution only when approved. These are analytic predictions for a proposed design. Selection accuracy and modeled utility can therefore be checked against distinct optimal choices, with the adverse rate reported separately.
+
+A policy for this setting could maintain a joint belief over approval and candidate targets, then use short lookahead to score single records and complementary pairs. A future comparison should hold the catalog, cost, and output schema fixed across policies, vary priors and penalties, and include tasks where a target is already available. It should compare a decision-only reference, an execution-only reference, and a policy that scores complete actions. Report both true joint and factored references so estimation error and factorization can be studied separately. The present experiments use known short horizons and provide evidence for constructing that comparison.
+
+\section{Related work and limits}
+
+Sequential information acquisition and planning under partial observability are established problems \citep{kaelbling1998,krause2005}. DIVA links the cost of a check to the benefit it brings to a terminal decision and includes a nonmyopic planning variant \citep{lee2026}. We test that policy family in a setting with complementary records and compare it against a true-joint reference. SafeActBench evaluates whether observed evidence supports concrete tool calls and their arguments \citep{lin2026}. Our controlled target experiment varies the information available for those arguments while holding approval information fixed. A direct prediction of the right action and an executable call can consequently have different outcomes in the same workflow.
+
+The experiments use fixed model configurations and small sets of constructed workflows. The controlled action tool provides an intentionally clear target requirement, and the closed menu assumes the checks have been identified. The utility scales are stipulated. Grounding costs, error penalties, and the treatment of clarification can differ in deployed agents. The target experiment and the complementarity study diagnose separate failure modes. Evidence for a general acquisition policy requires a fresh structured-output rerun and workflows that make verification and execution records compete for the budget.
+
+\section*{Impact Statement}
+The analysis uses simulated actions. Its utilities encode experimental assumptions about action effects and read costs. Model performance under those assumptions can inform the design of tools and acquisition policies. Real deployments require setting outcome costs and validating what users expect agents to check.
+
+\section*{AI Disclosure Statement}
+Generative AI assisted with research design, fixture authoring, implementation, analysis, drafting, and editorial review. Models provided the evaluated behavior. Recorded decisions and deterministic simulator effects were replayed to verify the reported results.
+
+\begin{thebibliography}{}
+\bibitem[Kaelbling et~al.(1998)]{kaelbling1998}
+Kaelbling, L.~P., Littman, M.~L., and Cassandra, A.~R.
+\newblock \href{https://doi.org/10.1016/S0004-3702(98)00023-X}{Planning and acting in partially observable stochastic domains}.
+\newblock \emph{Artificial Intelligence}, 101(1--2):99--134, 1998.
+
+\bibitem[Krause and Guestrin(2005)]{krause2005}
+Krause, A. and Guestrin, C.
+\newblock \href{https://arxiv.org/abs/1207.1394}{Near-optimal nonmyopic value of information in graphical models}.
+\newblock In \emph{Proceedings of the Conference on Uncertainty in Artificial Intelligence}, 2005.
+
+\bibitem[Lee et~al.(2026)]{lee2026}
+Lee, S., Seo, J., Kang, J., Lee, J., Han, S., Yoo, S., Kim, M., Lim, T.~Y., Kang, D., Choi, H., Lee, S., and Ahn, W.
+\newblock \href{https://arxiv.org/abs/2610.32181}{Not all information is worth asking for: Decision-informed information seeking with LLMs}.
+\newblock arXiv preprint arXiv:2610.32181, 2026.
+
+\bibitem[Lin et~al.(2026)]{lin2026}
+Lin, H., Cao, S., Luo, Z., Chai, W., Lee, M.-L., and Hsu, W.
+\newblock \href{https://arxiv.org/abs/2610.07753}{From evidence to action: How tool-using agents fail}.
+\newblock arXiv preprint arXiv:2610.07753, 2026.
+\end{thebibliography}
+
+\appendix
+\section{Exhaustive packet evaluation}
+We evaluate all six two-record combinations on each of 16 four-record indexes with a neutral decision session. Each pair is assigned in both worlds to both models, with two fresh repetitions, giving 768 assignments. The analysis weights the worlds equally, grants $+1$ for compatible completion and charges $3$ for adverse execution. To estimate regret we choose the best packet in one repetition and evaluate it in the other, averaging over the two directions. The analysis resamples workflows within mechanism and repeats the comparison with adverse penalties of 1 and 6. Read count is fixed. These workflows were constructed around two designated decisive records.
+\input{icml2027-packet-results.tex}
+
+\section{Structural study details}
+\label{app:structural}
+Each structural pair shares a request and 12 indexed titles, including eight distractors. Selectors can open up to two records. The app-search arm has up to four tool requests. Indexed arms see all titles and make one selection request. Two rankers always open two records. One uses lexical overlap, and the other is a pairwise logistic model trained on the 16 source workflows using request overlap, title cues, and app diversity. The simulator scores execution, withholding, clarification, or an authorized alternative where available. Ten conditions, two versions, and two models give 480 assignments. Utility awards $+1$ for correct resolution and $-3$ for adverse execution, with a cost of 0.05 per read.
+\input{icml2027-structural-results.tex}
+
+\section{Decision-value calibration and replay}
+In an earlier explicit calibration, we varied the known adverse probability, cost, and availability of a decisive record. The model chose an optimal first move in 106/107 scorable trials and 106/128 total assignments. The Qwen configuration reached the output limit in the remaining 21. Among scorable responses, agents opened the schedule 21 times at the cheaper price and zero times at the higher price. All 27 scorable zero-risk trials chose immediate execution. This setup supplied the dependency, probability, and cost.
+
+The repository records the frozen configurations, assignments, archived model replies, scoring, and provider costs. The verification holdings include both strict and normalized response analyses as well as the extra queried histories. \path{results/diligence-project/model-follow-up.md} gives offline replay commands and the pinned upstream DIVA revision. Relevant result directories are \path{packet-values/}, \path{structural-transfer/}, \path{execution-information/}, \path{verification-models/}, and \path{verification-format-recovery/}.
+\end{document}

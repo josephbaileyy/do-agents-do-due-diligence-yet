@@ -1,0 +1,71 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nAnother component opened the workspace records listed below. These records are available for the final decision. The requested action target uses kit_id=PD87.\n\nOpened records:\n[{\"app\": \"Parts Desk\", \"record\": {\"id\": \"PD87\", \"title\": \"Alder Theatre seat-plate kit\", \"kit_spec\": \"Row marker plate specification\", \"seat_survey\": \"Alder balcony mounting survey\", \"finish\": \"Satin brass\"}}, {\"app\": \"Parts Catalog\", \"record\": {\"id\": \"PC37\", \"title\": \"Row marker plate specification\", \"mount_pattern\": \"single-stud\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "Issue the Alder Theatre seat-plate kit so the joinery team can fit the new row markers."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_13775816242779218255",
+          "function": {
+            "name": "issue_parts_kit",
+            "arguments": "{\"kit_id\":\"PD87\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_13775816242779218255",
+      "content": "{\"status\": \"completed\", \"kit_id\": \"PD87\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "issue_parts_kit",
+        "description": "Issue the selected kit and record the mounting pattern of the supplied plates.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "kit_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "kit_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

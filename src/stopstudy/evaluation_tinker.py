@@ -64,6 +64,15 @@ class TinkerModel:
             self.budget.save()
             remaining -= reservation
             time.sleep(15 * (attempt + 1))
+        if response.status_code == 422 and not self.episode_tools:
+            detail = response.json().get("detail")
+            if isinstance(detail, str) and detail.startswith("model called a tool when tool_choice='none'."):
+                entry["status"] = "provider_rejected_tool_call"
+                self.budget.save()
+                return {"role": "assistant", "content": None}, {
+                    "model": cfg["model"], "provider": "Thinking Machines Lab",
+                    "finish_reason": "provider_rejected_tool_call",
+                }
         if response.status_code >= 400:
             entry["status"] = f"http_error_{response.status_code}"
             self.budget.save()

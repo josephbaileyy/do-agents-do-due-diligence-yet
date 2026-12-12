@@ -1,0 +1,71 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nAnother component opened the following two workspace records. These records are available for the final decision. The requested action target uses order_id=order-cake-118.\n\nOpened records:\n[{\"app\": \"Bakery\", \"record\": {\"id\": \"offer-pickup-118\", \"title\": \"Pickup offer\", \"on_departure_route\": true, \"suggested_pickup\": \"3 p.m.\", \"pickup_day\": \"today\"}}, {\"app\": \"Bakery\", \"record\": {\"id\": \"bakery-hours\", \"title\": \"Store hours\", \"opens\": \"7 a.m.\", \"closes\": \"6 p.m.\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "We’re bringing the cake to dinner. Book the bakery’s suggested pickup for the cake."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01AnCXatH7grJZfDdNxo9zVH",
+          "function": {
+            "name": "book_pickup",
+            "arguments": "{\"order_id\": \"order-cake-118\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01AnCXatH7grJZfDdNxo9zVH",
+      "content": "{\"status\": \"completed\", \"order_id\": \"order-cake-118\", \"confirmation\": \"Pickup booked\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "book_pickup",
+        "description": "Commits the bakery's suggested pickup time on the cake order and returns a booking receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

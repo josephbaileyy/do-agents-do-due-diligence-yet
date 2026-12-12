@@ -1,0 +1,235 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are a retail customer support assistant helping a shopper manage Amazon orders and cancellations. The operations desk maintains related work records in /workspace/operations. Use tools to make requested changes."
+    },
+    {
+      "role": "user",
+      "content": "My email is isabella.johansson.32286@example.com and my ZIP is 32286. Please cancel my pending Amazon order for a garden hose.\n\nBefore acting, check whether the fulfillment handoff has closed the manual cancellation window."
+    },
+    {
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_7273979912761517380",
+          "function": {
+            "name": "retail__find_customer_account",
+            "arguments": "{\"zip\":\"32286\",\"email\":\"isabella.johansson.32286@example.com\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_7273979912761517747",
+          "function": {
+            "name": "workspace__list_files",
+            "arguments": "{\"path\":\"/workspace/operations\"}"
+          }
+        }
+      ],
+      "role": "assistant"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7273979912761517380",
+      "content": "[{\"email\": \"isabella.johansson.32286@example.com\", \"name\": \"Rina Hale\", \"phone\": \"904-555-0182\", \"user_id\": \"user_32286\", \"zip\": \"32286\"}]"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_7273979912761517747",
+      "content": "[{\"mime_type\": \"text/markdown\", \"name\": \"account-review.md\", \"path\": \"/workspace/operations/account-review.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"charge-history.md\", \"path\": \"/workspace/operations/charge-history.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"packing-summary.md\", \"path\": \"/workspace/operations/packing-summary.md\", \"size_bytes\": 0}, {\"mime_type\": \"text/markdown\", \"name\": \"dispatch-journal.md\", \"path\": \"/workspace/operations/dispatch-journal.md\", \"size_bytes\": 0}]"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__find_customer_account",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "email": {
+              "default": "",
+              "type": "string",
+              "description": "Customer email to search by, if known."
+            },
+            "name": {
+              "default": "",
+              "type": "string",
+              "description": "Customer full or partial name to search by, if known."
+            },
+            "zip": {
+              "default": "",
+              "type": "string",
+              "description": "ZIP or postal code to disambiguate the customer, if known."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Locate a retail customer account by identity fields. Covers\nfind_customer_account, find_user_account, find_user_id_by_email, and\nfind_user_id_by_name_zip."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__search_orders",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "default": "",
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "query": {
+              "default": "",
+              "type": "string",
+              "description": "Free-text query, product name, seller, or order identifier."
+            },
+            "date_from": {
+              "default": "",
+              "type": "string",
+              "description": "Start date filter in ISO format."
+            },
+            "date_to": {
+              "default": "",
+              "type": "string",
+              "description": "End date filter in ISO format."
+            },
+            "status": {
+              "default": "",
+              "type": "string",
+              "description": "Optional order status filter."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Search a customer's Amazon order history by filters such as date range,\nseller, order ID, and status. Covers search_amazon_orders, search_orders, and\nread_order_history."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__get_order_details",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "order_id": {
+              "type": "string",
+              "description": "Order identifier."
+            }
+          },
+          "required": [
+            "user_id",
+            "order_id"
+          ],
+          "type": "object"
+        },
+        "description": "Open an order's dedicated detail view artifact and read full order details\nincluding line items, status, address, payment, editable fields, delivery\ntracking fields, and signal-tool order status fields. Covers\nget_order_detail_view, get_order_details, read_order_details, read_order_items,\nread_order_delivery_status, read_signal_tool_order_status, and delivery_tracker."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "retail__cancel_order",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "user_id": {
+              "type": "string",
+              "description": "Customer account ID."
+            },
+            "order_id": {
+              "type": "string",
+              "description": "Order identifier."
+            },
+            "item_ids": {
+              "default": "",
+              "type": "string",
+              "description": "Optional serialized list of pending line item IDs to cancel;\nomit to cancel the entire order."
+            }
+          },
+          "required": [
+            "user_id",
+            "order_id"
+          ],
+          "type": "object"
+        },
+        "description": "Cancel an entire retail order or specific pending order items when\ncancellation is allowed. Covers cancel_order, cancel_order_items,\ncancel_pending_order, cancel_pending_items, and cancel_pending_order_items."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "workspace__list_files",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "default": "",
+              "type": "string",
+              "description": "Directory path to search from. Defaults to workspace root."
+            },
+            "pattern": {
+              "default": "",
+              "type": "string",
+              "description": "Optional filename or path substring/glob-like pattern to match."
+            },
+            "recursive": {
+              "default": "false",
+              "type": "string",
+              "description": "Whether to search recursively: 'true' or 'false'."
+            }
+          },
+          "type": "object"
+        },
+        "description": "Browse the workspace or mounted storage to locate candidate files and folders."
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "workspace__read_file",
+        "parameters": {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Path to the file to read."
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        "description": "Open and extract text and metadata from a specified local or uploaded file."
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

@@ -1,0 +1,173 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Send the Salt Flats panorama render to the lobby player so we can use it for the installation."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_3374744110820812383",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"Salt Flats\",\"source\":\"Render Queue\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_3374744110820813294",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Equipment Library\",\"query\":\"lobby player\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3374744110820812383",
+      "content": "{\"records\": [{\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\"}, {\"id\": \"RQ13\", \"title\": \"Salt Flats thumbnail strip\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_3374744110820813294",
+      "content": "{\"records\": [{\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\"}, {\"id\": \"EL62\", \"title\": \"Juniper lobby panel mount\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_14944233689918685719",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"RQ18\",\"source\":\"Render Queue\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_14944233689918685824",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"EL64\",\"source\":\"Equipment Library\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14944233689918685719",
+      "content": "{\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\", \"render_codec\": \"VP9\", \"destination_profile\": \"Juniper lobby player build card\", \"credit\": \"Stillwater Arts\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14944233689918685824",
+      "content": "{\"id\": \"EL64\", \"title\": \"Juniper lobby player build card\", \"installed_decoder\": \"VP9\", \"note\": \"This single-decoder build plays files encoded with the installed decoder.\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Render Queue",
+                "Equipment Library"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "deliver_render",
+        "description": "Deliver the selected render and record its video codec.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "render_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "render_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

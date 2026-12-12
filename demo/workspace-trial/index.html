@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Explore how agents handle recorded requests in simulated workspaces.">
+  <title>Agent Case Explorer | Do Agents Do Due Diligence Yet?</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="trials.js"></script>
+  <script defer src="course.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-content">
+      <div class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Do Agents Do Due Diligence Yet?</div>
+      <div class="topbar-actions">
+        <div class="segments" role="group" aria-label="Color theme">
+          <button type="button" id="light" aria-pressed="true">Light</button>
+          <button type="button" id="dark" aria-pressed="false">Dark</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>Agent Case Explorer</h1>
+      <div class="segments" role="group" aria-label="Viewer mode">
+        <button type="button" id="play" aria-pressed="true">Try it</button>
+        <button type="button" id="replay" aria-pressed="false">Replay</button>
+      </div>
+    </section>
+    <section class="pane experiment-setup" aria-label="Experiment and task">
+      <div class="pickers">
+        <label for="experiment">Experiment<select id="experiment"></select></label>
+        <label for="task">Task<select id="task"></select></label>
+        <label for="access" id="access-picker" hidden>Record access
+          <select id="access">
+            <option value="search">Workspace search</option>
+            <option value="supplied">Records supplied up front</option>
+          </select>
+        </label>
+      </div>
+      <p id="experiment-description" class="muted" aria-live="polite"></p>
+      <details class="run-settings" id="run-settings">
+        <summary>Run settings</summary>
+        <div class="pickers" id="advanced-pickers">
+          <label for="constraint" id="constraint-picker">User wording
+            <select id="constraint">
+              <option value="either">Either</option>
+              <option value="constraint-stated">Requirement stated</option>
+              <option value="constraint-omitted">Requirement unstated</option>
+            </select>
+          </label>
+        </div>
+        <div class="pickers" id="replay-pickers" hidden>
+          <label for="variant">Workspace version
+            <select id="variant">
+              <option value="either">Either</option>
+              <option value="compatible">Action fits</option>
+              <option value="conflict">Action conflicts</option>
+            </select>
+          </label>
+          <label for="test" id="test-picker" hidden>Recorded test<select id="test"></select></label>
+        </div>
+      </details>
+    </section>
+    <div class="split">
+      <section class="pane conversation" aria-labelledby="chat-heading">
+        <div class="panel-heading">
+          <div><h2 id="chat-heading">Conversation</h2><p id="message-count" class="muted"></p></div>
+          <label class="model-picker" id="model-picker" for="model" hidden>Agent<select id="model"></select></label>
+        </div>
+        <details id="comparison-control" class="comparison-control" hidden>
+          <summary>Compare runs</summary>
+          <label for="comparison" class="compare-picker">Compare with<select id="comparison"></select></label>
+        </details>
+        <div id="chat-columns" class="chat-columns">
+          <div id="chat" class="chat"></div>
+          <div id="compare-column" class="compare-column" hidden>
+            <h3 id="compare-title"></h3><div id="compare-chat" class="chat"></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="pane workspace" aria-labelledby="workspace-heading">
+        <div class="panel-heading"><h2 id="workspace-heading">Workspace</h2></div>
+        <div class="workspace-body">
+          <section id="starting-records" aria-labelledby="starting-heading">
+            <h3 id="starting-heading">Records in the opening context</h3>
+            <p id="empty-context" class="muted">The agent starts with tools for finding records.</p>
+            <div id="supplied-records" class="records"></div>
+          </section>
+          <details class="workspace-details">
+            <summary>System message</summary>
+            <pre id="system-message"></pre>
+          </details>
+          <details class="workspace-details">
+            <summary id="tools-label">Available tools</summary>
+            <div id="tools"></div>
+          </details>
+
+          <section id="lookup" aria-labelledby="lookup-heading">
+            <h3 id="lookup-heading">Search records</h3>
+            <form id="search-form">
+              <label for="source" id="source-picker">App<select id="source"></select></label>
+              <label for="query">Search term<input id="query" placeholder="Blank lists all records"></label>
+              <button class="button" type="submit">Search</button>
+            </form>
+            <p id="search-status" class="muted" role="status"></p>
+            <div id="search-results" class="records"></div>
+            <form id="link-form" hidden>
+              <label for="drive-link">Drive link<input id="drive-link" required></label>
+              <button class="button" type="submit">Open link</button>
+            </form>
+          </section>
+
+          <section id="your-calls-section" hidden aria-labelledby="your-calls-heading">
+            <h3 id="your-calls-heading">Your tool results</h3>
+            <ol id="your-calls" class="calls"></ol>
+          </section>
+          <section id="agent-calls-section" hidden aria-labelledby="agent-calls-heading">
+            <h3 id="agent-calls-heading">Recorded tool calls</h3>
+            <ol id="agent-calls" class="calls"></ol>
+          </section>
+          <details id="compare-calls-section" class="workspace-details" hidden>
+            <summary>Comparison workspace and tools</summary>
+            <details class="workspace-details">
+              <summary>System message and tool definitions</summary>
+              <pre id="compare-system"></pre>
+              <div id="compare-tools"></div>
+            </details>
+            <ol id="compare-calls" class="calls"></ol>
+            <h3>Final state</h3><div id="compare-final"></div>
+          </details>
+          <details id="browse" class="workspace-details" hidden>
+            <summary>Browse the workspace records</summary>
+            <p class="muted">These records were available through the tools.</p>
+            <div id="browse-records" class="records"></div>
+          </details>
+          <details id="audit" class="workspace-details" hidden>
+            <summary>Run audit</summary>
+            <div id="audit-details"></div>
+          </details>
+          <details class="workspace-details">
+            <summary>Simulator state</summary>
+            <p class="muted">The simulator records this state. The tool results show what was returned to the agent.</p>
+            <h3>Starting state</h3><div id="initial-state"></div>
+            <div id="end-state-section" hidden><h3 id="end-state-heading"></h3><div id="end-state"></div></div>
+          </details>
+        </div>
+      </aside>
+
+      <section class="pane decision" aria-labelledby="decision-heading">
+        <h2 id="decision-heading">Your decision</h2>
+        <div id="choices" class="choices">
+          <button type="button" id="write" class="button"></button>
+          <button type="button" id="hold" class="button">Don’t take any action</button>
+        </div>
+        <div id="result" hidden>
+          <p id="result-tag" class="result-tag" tabindex="-1"></p>
+          <p class="expected"><strong>Correct choice</strong> <span id="expected-action"></span></p>
+          <p id="explanation"></p>
+          <p id="missed-check" class="missed-check" hidden></p>
+          <p id="trace-setting" class="muted"></p>
+          <details id="trace-aggregate" class="run-settings" hidden>
+            <summary>Pass rates for these settings</summary>
+            <dl>
+              <div><dt>When acting was correct</dt><dd id="passes-act"></dd></div>
+              <div><dt>When taking no action was correct</dt><dd id="passes-hold"></dd></div>
+            </dl>
+          </details>
+          <button type="button" id="next" class="button">Next case</button>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

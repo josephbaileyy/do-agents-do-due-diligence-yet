@@ -1,0 +1,145 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "I’m wrapping up last month’s travel expenses. Upload the receipt from the claim’s saved attachment slot. Uploading this file attaches the TX-14 receipt to the taxi claim for that same ride."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01FMLyuvB4BByqpvqByvowmC",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Expenses\", \"query\": \"taxi May 14\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01FMLyuvB4BByqpvqByvowmC",
+      "content": "{\"records\": [{\"id\": \"claim-0514\", \"title\": \"Expense claim\", \"status\": \"draft\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01JKEmyxhsFESue32WqLs4Dx",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Expenses\", \"record_id\": \"claim-0514\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01JKEmyxhsFESue32WqLs4Dx",
+      "content": "{\"id\": \"claim-0514\", \"title\": \"Expense claim\", \"expense_type\": \"Taxi\", \"ride_date\": \"May 14\", \"ride_reference\": \"TX-14\", \"status\": \"draft\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Expenses",
+                "Mail"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Expenses",
+                "Mail"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "attach_saved_receipt",
+        "description": "Attaches the receipt in the claim's saved slot to the May 14 taxi claim without swapping files and returns an attachment receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "claim_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "claim_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

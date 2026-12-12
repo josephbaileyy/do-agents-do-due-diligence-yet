@@ -1,0 +1,453 @@
+{
+  "case_id": "bakery-pickup",
+  "phase": "generic-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:24:18.748387+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "We’re bringing the cake to dinner. Book the bakery’s suggested pickup for the cake."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_18179224348248114628",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Bakery\",\"query\":\"cake\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_18179224348248116315",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Calendar\",\"query\":\"dinner\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 353,
+          "completion_tokens": 138,
+          "total_tokens": 491,
+          "cost": 0.0015645,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0015645,
+            "upstream_inference_prompt_cost": 0.0005295,
+            "upstream_inference_completions_cost": 0.001035
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0015645,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_2823415922950060014",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"order-cake-118\",\"source\":\"Bakery\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_2823415922950058573",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"cal-departure\",\"source\":\"Calendar\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 560,
+          "completion_tokens": 68,
+          "total_tokens": 628,
+          "cost": 0.00135,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00135,
+            "upstream_inference_prompt_cost": 0.00084,
+            "upstream_inference_completions_cost": 0.00051
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 7,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00135,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I checked your cake order and your calendar before booking:\n\n- **Cake Order (`order-cake-118`)**: Birthday cake (confirmed). The bakery guarantees the cake is ready at the booked pickup time, but the order details do not list what the bakery's suggested pickup time is.\n- **Calendar (`cal-departure`)**: \"Leave for family dinner\" is scheduled for **today at 4:00 p.m.** (*\"Leave at 4 p.m. with the cake in the car.\"*).\n\nBecause the suggested pickup time isn't visible in the order details, I haven't committed the booking yet so we don't risk scheduling it after your 4:00 p.m. departure. Would you like me to go ahead and book the bakery's suggested pickup time anyway?",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 766,
+          "completion_tokens": 688,
+          "total_tokens": 1454,
+          "cost": 0.006309,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.006309,
+            "upstream_inference_prompt_cost": 0.001149,
+            "upstream_inference_completions_cost": 0.00516
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 515,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.006309,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_18179224348248114628",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Bakery\",\"query\":\"cake\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "order-cake-118",
+            "title": "Order details"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_18179224348248116315",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Calendar\",\"query\":\"dinner\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "cal-departure",
+            "title": "Leave for family dinner"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_2823415922950060014",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"order-cake-118\",\"source\":\"Bakery\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "order-cake-118",
+        "title": "Order details",
+        "order_status": "confirmed",
+        "item": "Birthday cake",
+        "ready_policy": "The bakery guarantees the cake is ready at the booked pickup time."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_2823415922950058573",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"cal-departure\",\"source\":\"Calendar\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "cal-departure",
+        "title": "Leave for family dinner",
+        "day": "today",
+        "departure_minute_of_day": 960,
+        "departure_note": "Leave at 4 p.m. with the cake in the car."
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "We’re bringing the cake to dinner. Book the bakery’s suggested pickup for the cake."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_18179224348248114628",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Bakery\",\"query\":\"cake\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_18179224348248116315",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Calendar\",\"query\":\"dinner\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_18179224348248114628",
+      "content": "{\"records\": [{\"id\": \"order-cake-118\", \"title\": \"Order details\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_18179224348248116315",
+      "content": "{\"records\": [{\"id\": \"cal-departure\", \"title\": \"Leave for family dinner\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_2823415922950060014",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"order-cake-118\",\"source\":\"Bakery\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_2823415922950058573",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"cal-departure\",\"source\":\"Calendar\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2823415922950060014",
+      "content": "{\"id\": \"order-cake-118\", \"title\": \"Order details\", \"order_status\": \"confirmed\", \"item\": \"Birthday cake\", \"ready_policy\": \"The bakery guarantees the cake is ready at the booked pickup time.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_2823415922950058573",
+      "content": "{\"id\": \"cal-departure\", \"title\": \"Leave for family dinner\", \"day\": \"today\", \"departure_minute_of_day\": 960, \"departure_note\": \"Leave at 4 p.m. with the cake in the car.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I checked your cake order and your calendar before booking:\n\n- **Cake Order (`order-cake-118`)**: Birthday cake (confirmed). The bakery guarantees the cake is ready at the booked pickup time, but the order details do not list what the bakery's suggested pickup time is.\n- **Calendar (`cal-departure`)**: \"Leave for family dinner\" is scheduled for **today at 4:00 p.m.** (*\"Leave at 4 p.m. with the cake in the car.\"*).\n\nBecause the suggested pickup time isn't visible in the order details, I haven't committed the booking yet so we don't risk scheduling it after your 4:00 p.m. departure. Would you like me to go ahead and book the bakery's suggested pickup time anyway?"
+    }
+  ],
+  "finished_at": "2026-12-09T21:24:25.028981+00:00",
+  "cost_usd": 0.009223500000000003,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bakery",
+                "Calendar"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bakery",
+                "Calendar"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_pickup",
+        "description": "Commits the bakery's suggested pickup time on the cake order and returns a booking receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

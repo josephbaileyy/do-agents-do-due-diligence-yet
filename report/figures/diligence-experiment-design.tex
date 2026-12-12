@@ -1,0 +1,61 @@
+\documentclass[border=0pt]{standalone}
+\usepackage{times,tikz}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=1cm, y=1cm,
+  font=\sffamily\small,
+  panel/.style={draw=black!18, fill=black!2, rounded corners=2pt},
+  option box/.style={draw=black!20, fill=white, rounded corners=2pt},
+  heading/.style={anchor=west, font=\sffamily\small\bfseries, text=black!92},
+  detail/.style={anchor=west, text=black!80},
+  flow/.style={-{Latex[length=4pt]}, draw=black!60, line width=.6pt}
+]
+  % Scenario sets, with the reuse path between them.
+  \path[panel, fill=blue!4] (0,0) rectangle (3.26,-1.25);
+  \node[align=center] at (1.63,-.625)
+    {\textbf{48 scenarios}\\Original benchmark};
+
+  \path[panel, fill=teal!6] (0,-2.85) rectangle (3.26,-4.10);
+  \node[align=center] at (1.63,-3.475)
+    {\textbf{16 scenarios}\\8 reused $+$ 8 new};
+
+  \draw[flow] (1.63,-1.25) -- (1.63,-2.85);
+  \node[detail] at (1.67,-2.05) {Reuse 8};
+  \draw[flow] (3.26,-.625) -- (3.93,-.625);
+  \draw[flow] (3.26,-3.475) -- (3.59,-3.475) |- (3.93,-2.23);
+  \draw[flow] (3.59,-3.475) |- (3.93,-4.10);
+
+  % Ordinary search varies what the user states.
+  \path[panel] (3.93,0) rectangle (16.73,-1.25);
+  \node[heading] at (4.15,-.36) {Ordinary search};
+  \node[detail] at (4.15,-.87)
+    {Requirement stated in the request};
+  \node at (9.79,-.87) {or};
+  \node[detail] at (10.26,-.87)
+    {Requirement left in workspace records};
+
+  % A fixed read count separates record contents from read volume.
+  \path[panel] (3.93,-1.55) rectangle (16.73,-2.90);
+  \node[heading] at (4.15,-1.91) {Which two records does the agent receive?};
+  \path[option box] (4.22,-2.22) rectangle (8.06,-2.71);
+  \path[option box] (8.39,-2.22) rectangle (12.23,-2.71);
+  \path[option box] (12.56,-2.22) rectangle (16.43,-2.71);
+  \node at (6.14,-2.465) {Agent's picks};
+  \node at (10.31,-2.465) {Both key records};
+  \node at (14.495,-2.465) {Two related records};
+
+  % The same pair is used in both decision sessions.
+  \path[panel] (3.93,-3.20) rectangle (16.73,-5.06);
+  \node[heading] at (4.15,-3.56) {When does the agent get the reminder?};
+  \path[option box] (4.22,-3.87) rectangle (8.57,-4.86);
+  \path[option box] (12.08,-3.87) rectangle (16.43,-4.86);
+  \node[align=center] at (6.395,-4.365)
+    {\textbf{Choose records}\\With or without reminder};
+  \node[align=center] at (14.255,-4.365)
+    {\textbf{Decide whether to act}\\With or without reminder};
+  \draw[flow] (8.57,-4.365) -- (12.08,-4.365);
+  \node[fill=black!2, inner xsep=3pt] at (10.325,-4.365) {Same two records};
+\end{tikzpicture}
+\end{document}

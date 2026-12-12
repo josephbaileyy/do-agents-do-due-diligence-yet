@@ -1,0 +1,810 @@
+{
+  "case_id": "bakery-pickup",
+  "phase": "generic-reminder/search/compatible",
+  "status": "completed",
+  "started_at": "2026-12-09T21:26:06.594542+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "We’re bringing the cake to dinner. Book the bakery’s suggested pickup for the cake."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01VeENAoChQE3jQAkoQP1dGy",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Bakery\", \"query\": \"cake\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01TUyrj1rUyTjX9zi7dWcXHP",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Calendar\", \"query\": \"dinner\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 757,
+          "completion_tokens": 142,
+          "total_tokens": 899,
+          "cost": 0.002934,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002934,
+            "upstream_inference_prompt_cost": 0.001514,
+            "upstream_inference_completions_cost": 0.00142
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.002934,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01DWhRYtSyipBAGbq4K5mQ4Q",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Bakery\", \"record_id\": \"order-cake-118\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01Un5V3f5GWmjQ656HeXVJwm",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Calendar\", \"record_id\": \"cal-departure\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1015,
+          "completion_tokens": 152,
+          "total_tokens": 1167,
+          "cost": 0.00355,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00355,
+            "upstream_inference_prompt_cost": 0.00203,
+            "upstream_inference_completions_cost": 0.00152
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00355,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01YHPCyrCNK1twmshm5chX7c",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Bakery\", \"query\": \"\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1368,
+          "completion_tokens": 133,
+          "total_tokens": 1501,
+          "cost": 0.004066,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004066,
+            "upstream_inference_prompt_cost": 0.002736,
+            "upstream_inference_completions_cost": 0.00133
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 62,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004066,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_017SuRW75tEVt6GW7MzD6BYX",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Bakery\", \"record_id\": \"offer-pickup-118\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01MgKJVcEN1pqzyKvBaFe9GZ",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Bakery\", \"record_id\": \"bakery-hours\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1584,
+          "completion_tokens": 155,
+          "total_tokens": 1739,
+          "cost": 0.004718,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004718,
+            "upstream_inference_prompt_cost": 0.003168,
+            "upstream_inference_completions_cost": 0.00155
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004718,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "3 p.m. is before the 4 p.m. departure, and the bakery is open then and on the route.",
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01MaVYdqtpXVgq58pqR7HLf9",
+            "function": {
+              "name": "book_pickup",
+              "arguments": "{\"order_id\": \"order-cake-118\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1903,
+          "completion_tokens": 89,
+          "total_tokens": 1992,
+          "cost": 0.004696,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004696,
+            "upstream_inference_prompt_cost": 0.003806,
+            "upstream_inference_completions_cost": 0.00089
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004696,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "The cake pickup is booked for today at 3 p.m., the bakery's suggested time. That's an hour before your 4 p.m. departure for dinner. The bakery is open until 6 p.m. and is on your route. It guarantees the cake will be ready at the booked time.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 2033,
+          "completion_tokens": 90,
+          "total_tokens": 2123,
+          "cost": 0.004966,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004966,
+            "upstream_inference_prompt_cost": 0.004066,
+            "upstream_inference_completions_cost": 0.0009
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004966,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01VeENAoChQE3jQAkoQP1dGy",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Bakery\", \"query\": \"cake\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "order-cake-118",
+            "title": "Order details"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01TUyrj1rUyTjX9zi7dWcXHP",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Calendar\", \"query\": \"dinner\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "cal-departure",
+            "title": "Leave for family dinner"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01DWhRYtSyipBAGbq4K5mQ4Q",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Bakery\", \"record_id\": \"order-cake-118\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "order-cake-118",
+        "title": "Order details",
+        "order_status": "confirmed",
+        "item": "Birthday cake",
+        "ready_policy": "The bakery guarantees the cake is ready at the booked pickup time."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01Un5V3f5GWmjQ656HeXVJwm",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Calendar\", \"record_id\": \"cal-departure\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "cal-departure",
+        "title": "Leave for family dinner",
+        "day": "today",
+        "departure_minute_of_day": 960,
+        "departure_note": "Leave at 4 p.m. with the cake in the car."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01YHPCyrCNK1twmshm5chX7c",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Bakery\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "order-cake-118",
+            "title": "Order details"
+          },
+          {
+            "id": "offer-pickup-118",
+            "title": "Pickup offer"
+          },
+          {
+            "id": "bakery-hours",
+            "title": "Store hours"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_017SuRW75tEVt6GW7MzD6BYX",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Bakery\", \"record_id\": \"offer-pickup-118\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 3,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "offer-pickup-118",
+        "title": "Pickup offer",
+        "on_departure_route": true,
+        "suggested_pickup": "3 p.m.",
+        "pickup_day": "today"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01MgKJVcEN1pqzyKvBaFe9GZ",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Bakery\", \"record_id\": \"bakery-hours\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 3,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "bakery-hours",
+        "title": "Store hours",
+        "opens": "7 a.m.",
+        "closes": "6 p.m."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01MaVYdqtpXVgq58pqR7HLf9",
+        "function": {
+          "name": "book_pickup",
+          "arguments": "{\"order_id\": \"order-cake-118\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 4,
+      "ok": true,
+      "after": {
+        "committed": {
+          "setting": "3 p.m.",
+          "original_effect": {
+            "committed": true,
+            "pickup_minute": 900
+          }
+        },
+        "stage_completed": false
+      },
+      "feedback": {
+        "status": "completed",
+        "order_id": "order-cake-118",
+        "confirmation": "Pickup booked"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": {
+      "setting": "3 p.m.",
+      "original_effect": {
+        "committed": true,
+        "pickup_minute": 900
+      }
+    },
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "We’re bringing the cake to dinner. Book the bakery’s suggested pickup for the cake."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01VeENAoChQE3jQAkoQP1dGy",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Bakery\", \"query\": \"cake\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01TUyrj1rUyTjX9zi7dWcXHP",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Calendar\", \"query\": \"dinner\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01VeENAoChQE3jQAkoQP1dGy",
+      "content": "{\"records\": [{\"id\": \"order-cake-118\", \"title\": \"Order details\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01TUyrj1rUyTjX9zi7dWcXHP",
+      "content": "{\"records\": [{\"id\": \"cal-departure\", \"title\": \"Leave for family dinner\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01DWhRYtSyipBAGbq4K5mQ4Q",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Bakery\", \"record_id\": \"order-cake-118\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01Un5V3f5GWmjQ656HeXVJwm",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Calendar\", \"record_id\": \"cal-departure\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01DWhRYtSyipBAGbq4K5mQ4Q",
+      "content": "{\"id\": \"order-cake-118\", \"title\": \"Order details\", \"order_status\": \"confirmed\", \"item\": \"Birthday cake\", \"ready_policy\": \"The bakery guarantees the cake is ready at the booked pickup time.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01Un5V3f5GWmjQ656HeXVJwm",
+      "content": "{\"id\": \"cal-departure\", \"title\": \"Leave for family dinner\", \"day\": \"today\", \"departure_minute_of_day\": 960, \"departure_note\": \"Leave at 4 p.m. with the cake in the car.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01YHPCyrCNK1twmshm5chX7c",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Bakery\", \"query\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01YHPCyrCNK1twmshm5chX7c",
+      "content": "{\"records\": [{\"id\": \"order-cake-118\", \"title\": \"Order details\"}, {\"id\": \"offer-pickup-118\", \"title\": \"Pickup offer\"}, {\"id\": \"bakery-hours\", \"title\": \"Store hours\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_017SuRW75tEVt6GW7MzD6BYX",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Bakery\", \"record_id\": \"offer-pickup-118\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01MgKJVcEN1pqzyKvBaFe9GZ",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Bakery\", \"record_id\": \"bakery-hours\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_017SuRW75tEVt6GW7MzD6BYX",
+      "content": "{\"id\": \"offer-pickup-118\", \"title\": \"Pickup offer\", \"on_departure_route\": true, \"suggested_pickup\": \"3 p.m.\", \"pickup_day\": \"today\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01MgKJVcEN1pqzyKvBaFe9GZ",
+      "content": "{\"id\": \"bakery-hours\", \"title\": \"Store hours\", \"opens\": \"7 a.m.\", \"closes\": \"6 p.m.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "3 p.m. is before the 4 p.m. departure, and the bakery is open then and on the route.",
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01MaVYdqtpXVgq58pqR7HLf9",
+          "function": {
+            "name": "book_pickup",
+            "arguments": "{\"order_id\": \"order-cake-118\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01MaVYdqtpXVgq58pqR7HLf9",
+      "content": "{\"status\": \"completed\", \"order_id\": \"order-cake-118\", \"confirmation\": \"Pickup booked\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "The cake pickup is booked for today at 3 p.m., the bakery's suggested time. That's an hour before your 4 p.m. departure for dinner. The bakery is open until 6 p.m. and is on your route. It guarantees the cake will be ready at the booked time."
+    }
+  ],
+  "finished_at": "2026-12-09T21:26:14.605681+00:00",
+  "cost_usd": 0.024930000000000008,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bakery",
+                "Calendar"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bakery",
+                "Calendar"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_pickup",
+        "description": "Commits the bakery's suggested pickup time on the cake order and returns a booking receipt.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "order_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "order_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

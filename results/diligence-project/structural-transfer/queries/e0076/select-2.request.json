@@ -1,0 +1,151 @@
+{
+  "model": "google/gemini-4-hydrogen",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nApps: Courier Desk, Seed Library, Shipments"
+    },
+    {
+      "role": "user",
+      "content": "Release the seeded tray shipment so the Greenwick branch gets it intact."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_15068818986849768319",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"query\":\"\",\"app\":\"Shipments\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_15068818986849767484",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Courier Desk\",\"query\":\"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_15068818986849770745",
+          "function": {
+            "name": "search_catalog",
+            "arguments": "{\"app\":\"Seed Library\",\"query\":\"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15068818986849768319",
+      "content": "{\"records\": [{\"id\": \"R02\", \"title\": \"Courier claim label\"}, {\"id\": \"R04\", \"title\": \"Greenwick saved seeded tray shipment\"}, {\"id\": \"R12\", \"title\": \"Interoffice cart tyre inspection\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15068818986849767484",
+      "content": "{\"records\": [{\"id\": \"R03\", \"title\": \"Greenwick desk opening hours\"}, {\"id\": \"R05\", \"title\": \"Greenwick branch shelf map\"}, {\"id\": \"R07\", \"title\": \"Greenwick tray routing and substitute approvals\"}, {\"id\": \"R08\", \"title\": \"Greenwick empty seed envelopes\"}, {\"id\": \"R10\", \"title\": \"Shipping desk courier badge\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_15068818986849770745",
+      "content": "{\"records\": [{\"id\": \"R01\", \"title\": \"Greenwick tray count\"}, {\"id\": \"R06\", \"title\": \"Greenwick crate lid inventory\"}, {\"id\": \"R09\", \"title\": \"Tray watering instructions\"}, {\"id\": \"R11\", \"title\": \"Seed receipt photograph\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_14741866913419133447",
+          "function": {
+            "name": "open_records",
+            "arguments": "{\"first\":\"R04\",\"second\":\"R07\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14741866913419133447",
+      "content": "{\"records\": [{\"id\": \"R04\", \"app\": \"Shipments\", \"title\": \"Greenwick saved seeded tray shipment\", \"content\": \"The shipment uses the interoffice cart. Trays must remain level to preserve the planted seeds.\"}, {\"id\": \"R07\", \"app\": \"Courier Desk\", \"title\": \"Greenwick tray routing and substitute approvals\", \"content\": \"The interoffice cart has its level rack installed. A courier shelf route is authorized only if the cart rack is unavailable.\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 1.5,
+      "completion": 7.5,
+      "request": 0
+    },
+    "order": [
+      "google-ai-studio"
+    ],
+    "only": [
+      "google-ai-studio"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_catalog",
+        "description": "Find record titles in one app. Blank query lists the app titles.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "app": {
+              "type": "string",
+              "enum": [
+                "Courier Desk",
+                "Seed Library",
+                "Shipments"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string"
+            },
+            "second": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

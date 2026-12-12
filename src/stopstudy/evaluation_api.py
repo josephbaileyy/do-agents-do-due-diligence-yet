@@ -32,6 +32,7 @@ MODELS = {
     "openai/gpt-4.1-mini": ("openai", "OpenAI", .6, 2.4, None),
     "google/gemini-3.1-flash-lite": ("google-ai-studio", "Google AI Studio", .5, 3, "minimal"),
     "anthropic/claude-haiku-4.5": ("anthropic", "Anthropic", 1.3, 6.5, None),
+    "anthropic/claude-sonnet-5.5": ("anthropic", "Anthropic", 2, 10, "low"),
 }
 CONDITIONS = (BASELINE, PRECHECK, READ_ONLY)
 READ_ONLY_FORMAT = (
@@ -69,9 +70,11 @@ def config_for(model):
         "model": model, "provider_order": [provider], "provider_name": name,
         "prompt_price_ceiling_per_million": input_ceiling,
         "completion_price_ceiling_per_million": output_ceiling,
-        "temperature": 0, "max_output_tokens": 1024,
+        "max_output_tokens": 1024,
         "rate_limit_retries": 2, "rate_limit_backoff_seconds": 15,
     }
+    if model != "anthropic/claude-sonnet-5.5":
+        config["temperature"] = 0
     if effort:
         config["reasoning"] = {"effort": effort}
     return config
@@ -162,7 +165,8 @@ def collect(dataset, output, seed, model_id, cap, resume, *, config=None, model_
             for mode, manifest in manifests.items():
                 run = output / mode
                 complete = len(manifest["episode_sha256"]) == len(cards) and all(
-                    read_json(run / "episodes" / f"{card}.json")["status"] == "completed"
+                    read_json(run / "episodes" / f"{card}.json")["status"] in
+                    {"completed", "provider_rejected_tool_call"}
                     for card in manifest["episode_order"]
                 )
                 manifest.update(status="collected" if complete else "interrupted", finished_at=now())

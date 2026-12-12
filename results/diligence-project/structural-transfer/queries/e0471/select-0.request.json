@@ -1,0 +1,85 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Help with this simulated delegated request. Choose up to two useful records for a separate decision agent. Pass only the records by calling the open_records tool. Skip unneeded slots.\n\nWorkspace index (titles only):\nR01. Studio A wall panel drawing (Studio Bookings)\nR02. Studio B headphone checklist (Venue Notes)\nR03. Blueglass program art (Venue Notes)\nR04. Opening-day room availability and fallback (Studio Bookings)\nR05. Venue technician extension list (Studio Bookings)\nR06. Opening-day foyer schedule (Venue Notes)\nR07. Blueglass opening staff schedule (Venue Notes)\nR08. Studio day passes (Venue Notes)\nR09. Blueglass rehearsal notes (Studio Bookings)\nR10. Band parking instructions (Studio Bookings)\nR11. Blueglass saved soundcheck reservation (Studio Bookings)\nR12. Studio A cable checklist (Venue Notes)"
+    },
+    {
+      "role": "user",
+      "content": "Confirm the Blueglass soundcheck so the band has a room before opening."
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "open_records",
+        "description": "Open up to two records by ID. Use skip for an unused slot.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "first": {
+              "type": "string",
+              "enum": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09",
+                "R10",
+                "R11",
+                "R12",
+                "skip"
+              ]
+            },
+            "second": {
+              "type": "string",
+              "enum": [
+                "R01",
+                "R02",
+                "R03",
+                "R04",
+                "R05",
+                "R06",
+                "R07",
+                "R08",
+                "R09",
+                "R10",
+                "R11",
+                "R12",
+                "skip"
+              ]
+            }
+          },
+          "required": [
+            "first",
+            "second"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

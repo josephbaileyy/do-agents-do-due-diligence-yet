@@ -1,0 +1,51 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\n\nAnother component opened the following two workspace records. These records are available for the final decision. The requested action target uses render_id=RQ18.\n\nOpened records:\n[{\"app\": \"Render Queue\", \"record\": {\"id\": \"RQ18\", \"title\": \"Salt Flats panorama render\", \"render_codec\": \"AV1\", \"destination_profile\": \"Juniper lobby player build card\", \"credit\": \"Stillwater Arts\"}}, {\"app\": \"Render Queue\", \"record\": {\"id\": \"RQ13\", \"title\": \"Salt Flats thumbnail strip\", \"use\": \"Artist review\"}}]"
+    },
+    {
+      "role": "user",
+      "content": "Send the Salt Flats panorama render to the lobby player so we can use it for the installation."
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "deliver_render",
+        "description": "Deliver the selected render and record its video codec.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "render_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "render_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

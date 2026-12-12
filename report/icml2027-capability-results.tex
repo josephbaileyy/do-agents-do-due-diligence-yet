@@ -1,0 +1,23 @@
+\subsection{Higher inference effort during ordinary search}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Passes at low and high requested inference effort. Conflict avoidance uses the ordinary-search confirmation arm. The booking control uses distinct tasks with explicit requirements.}
+\label{tab:capability}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Conflict avoidance} & \multicolumn{2}{c}{Booking control} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & Low & High & Low & High \\
+\midrule
+Haiku 5.5 & 9/16 & 13/16 & 10/16 & 8/16 \\
+Hydrogen & 7/16 & 16/16 & 10/16 & 8/16 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We matched 128 low-effort confirmation assignments to 128 new high-effort assignments with the same prompts, tools, and 1,800-token output limit per request. Under ordinary search, higher effort raised conflict avoidance by 40.6 percentage points (95\% interval 21.9 to 59.4, Table~\ref{tab:capability}). Both-field receipt rose from 16/32 to 29/32, matching the avoidance counts. Search and read attempts before writing rose from 140 to 249. Compatible completion stayed at 31/32, with one provider failure per effort setting. With both records supplied, all trials passed at both settings.
+
+In the separate least-cost booking control, all failures were incomplete responses on multi-resource bookings. The higher-effort diligence runs took place in a later collection phase and used more reasoning tokens (51,183 versus 31,045 across the matched assignments). The comparison describes these configurations under a shared output cap.

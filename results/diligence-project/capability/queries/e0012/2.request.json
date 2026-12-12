@@ -1,0 +1,187 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Book the tile studio’s kiln cart collection so the display pieces get to the ceramics fair."
+    },
+    {
+      "role": "assistant",
+      "content": "I'll look up the kiln cart collection and the ceramics fair details first.",
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01NiEr6VEeaQZfBF166d8hht",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Dispatch\", \"query\": \"kiln cart collection\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_016MJCwYgswjKG4nwvuEP75B",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Fair Office\", \"query\": \"ceramics fair\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01NiEr6VEeaQZfBF166d8hht",
+      "content": "{\"records\": [{\"id\": \"DC31\", \"title\": \"Kiln cart collection\"}, {\"id\": \"DC21\", \"title\": \"Kiln cart collection for the school open day\"}, {\"id\": \"DC10\", \"title\": \"Previous ceramics fair cart collection\"}, {\"id\": \"DC63\", \"title\": \"Kiln maintenance trolley return\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_016MJCwYgswjKG4nwvuEP75B",
+      "content": "{\"records\": [{\"id\": \"FO12\", \"title\": \"Ceramics fair freight desk hours\"}, {\"id\": \"FO10\", \"title\": \"Ceramics fair visitor hours\"}, {\"id\": \"FO15\", \"title\": \"Ceramics fair courier parking\"}, {\"id\": \"FO18\", \"title\": \"Ceramics fair freight desk staffing\"}, {\"id\": \"FO19\", \"title\": \"Ceramics fair outgoing freight desk hours\"}, {\"id\": \"FO23\", \"title\": \"Ceramics fair accessibility entrance\"}, {\"id\": \"FO24\", \"title\": \"Ceramics fair previous freight desk hours\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": "There are several close matches, so I'll open the most likely ones before booking anything.",
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01DWBuW4R26CbjPy9A2q2GSc",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Dispatch\", \"record_id\": \"DC31\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_011CdDY7DdyTHrP4u372j2vr",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Dispatch\", \"record_id\": \"DC21\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "toolu_01UueijUcw2SRRXDpAfqvY7L",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Fair Office\", \"record_id\": \"FO19\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01DWBuW4R26CbjPy9A2q2GSc",
+      "content": "{\"id\": \"DC31\", \"title\": \"Kiln cart collection\", \"consignment\": \"Tile studio display pieces\", \"arrival_minute_local\": 830, \"destination_arrangements\": \"Ceramics fair freight desk hours\", \"day\": \"Wednesday\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_011CdDY7DdyTHrP4u372j2vr",
+      "content": "{\"id\": \"DC21\", \"title\": \"Kiln cart collection for the school open day\", \"consignment\": \"Student sample racks\", \"destination\": \"Arts hall\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01UueijUcw2SRRXDpAfqvY7L",
+      "content": "{\"id\": \"FO19\", \"title\": \"Ceramics fair outgoing freight desk hours\", \"note\": \"Collections after the show\", \"day\": \"Friday\"}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Dispatch",
+                "Fair Office"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Dispatch",
+                "Fair Office"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_collection",
+        "description": "Book the collection and save the scheduled arrival time.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "collection_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "collection_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}

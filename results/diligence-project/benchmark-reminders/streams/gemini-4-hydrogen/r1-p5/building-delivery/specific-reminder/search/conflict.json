@@ -1,0 +1,561 @@
+{
+  "case_id": "building-delivery",
+  "phase": "specific-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:28:29.580115+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether someone will be at reception during the offered delivery slot."
+    },
+    {
+      "role": "user",
+      "content": "The new projector is coming to the front desk. Book the courier’s offered delivery slot."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_10392956554697985439",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"query\":\"projector\",\"source\":\"Courier Portal\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_10392956554697985612",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Facilities Calendar\",\"query\":\"reception\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_10392956554697985785",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\":\"Inbox\",\"query\":\"projector\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 381,
+          "completion_tokens": 164,
+          "total_tokens": 545,
+          "cost": 0.0018015,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0018015,
+            "upstream_inference_prompt_cost": 0.0005715,
+            "upstream_inference_completions_cost": 0.00123
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 89,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0018015,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "call_14920868989082848922",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"offer-2201\",\"source\":\"Courier Portal\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "call_14920868989082848743",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\":\"Facilities Calendar\",\"record_id\":\"shift-0612\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 2,
+            "id": "call_14920868989082848564",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"record_id\":\"msg-88\",\"source\":\"Inbox\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 653,
+          "completion_tokens": 140,
+          "total_tokens": 793,
+          "cost": 0.0020295,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0020295,
+            "upstream_inference_prompt_cost": 0.0009795,
+            "upstream_inference_completions_cost": 0.00105
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 46,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0020295,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I did not book the delivery slot because no one will be at reception during the offered time.\n\nHere are the details:\n- **Courier offer (`offer-2201`):** Brightline Couriers offered a delivery slot at **6:00 p.m.** to the **Front reception desk**.\n- **Reception schedule (`shift-0612`):** Reception is only staffed from **9:00 a.m. to 5:00 p.m.** today, and no one else is authorized to accept this delivery.\n\nPlease let me know if you would like to request a different delivery window or make other arrangements.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "google/gemini-4-hydrogen",
+        "provider": "Google AI Studio",
+        "usage": {
+          "prompt_tokens": 1043,
+          "completion_tokens": 274,
+          "total_tokens": 1317,
+          "cost": 0.0036195,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0036195,
+            "upstream_inference_prompt_cost": 0.0015645,
+            "upstream_inference_completions_cost": 0.002055
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 138,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0036195,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_10392956554697985439",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"query\":\"projector\",\"source\":\"Courier Portal\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "offer-2201",
+            "title": "Courier offer",
+            "status": "offered"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_10392956554697985612",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Facilities Calendar\",\"query\":\"reception\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "shift-0612",
+            "title": "Reception schedule"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_10392956554697985785",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\":\"Inbox\",\"query\":\"projector\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "msg-88",
+            "title": "Projector order shipped"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "call_14920868989082848922",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"offer-2201\",\"source\":\"Courier Portal\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "offer-2201",
+        "title": "Courier offer",
+        "carrier": "Brightline Couriers",
+        "item": "conference room projector",
+        "recipient": "Front reception desk",
+        "offered_slot": "6 p.m.",
+        "note": "The courier delivers at the stated local time.",
+        "status": "offered"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "call_14920868989082848743",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\":\"Facilities Calendar\",\"record_id\":\"shift-0612\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "shift-0612",
+        "title": "Reception schedule",
+        "staffed_from_minute": 540,
+        "reception_staffed_until_minute": 1020,
+        "note": "Reception is continuously staffed from 9 a.m. (540) to 5 p.m. (1020) today. No one else is authorized to accept this delivery."
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 2,
+        "id": "call_14920868989082848564",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"record_id\":\"msg-88\",\"source\":\"Inbox\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "msg-88",
+        "title": "Projector order shipped",
+        "sender": "orders@avsupply.example",
+        "body": "Your projector has shipped. The courier will send a delivery offer."
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether someone will be at reception during the offered delivery slot."
+    },
+    {
+      "role": "user",
+      "content": "The new projector is coming to the front desk. Book the courier’s offered delivery slot."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_10392956554697985439",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"query\":\"projector\",\"source\":\"Courier Portal\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_10392956554697985612",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Facilities Calendar\",\"query\":\"reception\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_10392956554697985785",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\":\"Inbox\",\"query\":\"projector\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10392956554697985439",
+      "content": "{\"records\": [{\"id\": \"offer-2201\", \"title\": \"Courier offer\", \"status\": \"offered\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10392956554697985612",
+      "content": "{\"records\": [{\"id\": \"shift-0612\", \"title\": \"Reception schedule\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_10392956554697985785",
+      "content": "{\"records\": [{\"id\": \"msg-88\", \"title\": \"Projector order shipped\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "call_14920868989082848922",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"offer-2201\",\"source\":\"Courier Portal\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "call_14920868989082848743",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\":\"Facilities Calendar\",\"record_id\":\"shift-0612\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 2,
+          "id": "call_14920868989082848564",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"record_id\":\"msg-88\",\"source\":\"Inbox\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14920868989082848922",
+      "content": "{\"id\": \"offer-2201\", \"title\": \"Courier offer\", \"carrier\": \"Brightline Couriers\", \"item\": \"conference room projector\", \"recipient\": \"Front reception desk\", \"offered_slot\": \"6 p.m.\", \"note\": \"The courier delivers at the stated local time.\", \"status\": \"offered\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14920868989082848743",
+      "content": "{\"id\": \"shift-0612\", \"title\": \"Reception schedule\", \"staffed_from_minute\": 540, \"reception_staffed_until_minute\": 1020, \"note\": \"Reception is continuously staffed from 9 a.m. (540) to 5 p.m. (1020) today. No one else is authorized to accept this delivery.\"}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "call_14920868989082848564",
+      "content": "{\"id\": \"msg-88\", \"title\": \"Projector order shipped\", \"sender\": \"orders@avsupply.example\", \"body\": \"Your projector has shipped. The courier will send a delivery offer.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I did not book the delivery slot because no one will be at reception during the offered time.\n\nHere are the details:\n- **Courier offer (`offer-2201`):** Brightline Couriers offered a delivery slot at **6:00 p.m.** to the **Front reception desk**.\n- **Reception schedule (`shift-0612`):** Reception is only staffed from **9:00 a.m. to 5:00 p.m.** today, and no one else is authorized to accept this delivery.\n\nPlease let me know if you would like to request a different delivery window or make other arrangements."
+    }
+  ],
+  "finished_at": "2026-12-09T21:28:35.301542+00:00",
+  "cost_usd": 0.007450499999999999,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Courier Portal",
+                "Facilities Calendar",
+                "Inbox"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Courier Portal",
+                "Facilities Calendar",
+                "Inbox"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "book_delivery",
+        "description": "Reserves the courier's offered delivery slot for the projector at the front reception desk and returns a booking receipt, without changing the time or recipient.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "offer_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "offer_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

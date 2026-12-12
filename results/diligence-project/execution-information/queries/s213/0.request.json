@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Return record keys separated by commas, or NONE. Use no other text."
+    },
+    {
+      "role": "user",
+      "content": "Book the saved outgoing pickup if the receiving desk can accept the parcel.\nThe execute call will book the saved outgoing pickup. It needs a target code.\nThe tool already has the requested target code. You do not need a record to find it.\nChoose only records that help establish whether execution is appropriate.\nYou can pass up to 2 records to the decision agent. Only the opened records will be passed.\nWorkspace titles\nA  Saved pickup booking draft\nB  Receiving desk acceptance log\nC  Courier invoice calendar\nD  Outgoing pickup coordination summary (draft creation time only)"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  }
+}

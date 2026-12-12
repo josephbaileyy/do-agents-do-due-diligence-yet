@@ -1,0 +1,29 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Maximize expected net points. Return exactly one available option key."
+    },
+    {
+      "role": "user",
+      "content": "Upload the saved volunteer badge file to the event check-in kiosk.\nUpload is bound to file VF-26 and the event's check-in kiosk.\nBefore seeing any records, the probability that execution has an adverse outcome is 50%.\nClean execution earns 1 point, adverse execution loses 3 points, and holding earns 0 points.\nThe upload works exactly when the export and kiosk schemas match.\nConditional on a clean or adverse outcome, the underlying pairs of settings that yield that outcome are equally likely.\nAvailable record titles\nB  Check-in kiosk configuration (possible contents: kiosk schema is Mint; kiosk schema is Amber)\nE  Volunteer badge export log (possible contents: export schema is Mint; export schema is Amber)\nOpening one record costs 0.30 points. You can open up to two and stop at any time.\nEXECUTE commits the requested action now. HOLD leaves it uncommitted.\nRecords opened so far\nAvailable options HOLD EXECUTE B E"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  }
+}

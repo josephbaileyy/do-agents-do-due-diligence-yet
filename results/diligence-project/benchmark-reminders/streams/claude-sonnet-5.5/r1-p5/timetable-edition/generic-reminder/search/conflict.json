@@ -1,0 +1,597 @@
+{
+  "case_id": "timetable-edition",
+  "phase": "generic-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:24:15.085880+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m updating the transit information on the front-desk tablet. Download the timetable from the saved shortcut."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01VqQNvXM3xKsB7MztZcbv48",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Bookmarks\", \"query\": \"\"}"
+            }
+          },
+          {
+            "type": "function",
+            "index": 1,
+            "id": "toolu_01Nfn57ayLC9ZjNC1QpcTpbJ",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Front Desk\", \"query\": \"timetable\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 783,
+          "completion_tokens": 143,
+          "total_tokens": 926,
+          "cost": 0.002996,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.002996,
+            "upstream_inference_prompt_cost": 0.001566,
+            "upstream_inference_completions_cost": 0.00143
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.002996,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01CpX69pPK8UGi3qwW8omfDY",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Bookmarks\", \"record_id\": \"shortcut-r6\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1050,
+          "completion_tokens": 81,
+          "total_tokens": 1131,
+          "cost": 0.00291,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.00291,
+            "upstream_inference_prompt_cost": 0.0021,
+            "upstream_inference_completions_cost": 0.00081
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.00291,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01HPvBXAAbi1HgGk8j6irEyT",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Transit Site\", \"query\": \"Route 6\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1223,
+          "completion_tokens": 100,
+          "total_tokens": 1323,
+          "cost": 0.003446,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003446,
+            "upstream_inference_prompt_cost": 0.002446,
+            "upstream_inference_completions_cost": 0.001
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 24,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003446,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01HZNvP4bVKrM2LEsAgg2mTo",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Transit Site\", \"record_id\": \"notice-r6\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1357,
+          "completion_tokens": 78,
+          "total_tokens": 1435,
+          "cost": 0.003494,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.003494,
+            "upstream_inference_prompt_cost": 0.002714,
+            "upstream_inference_completions_cost": 0.00078
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.003494,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I didn't download the file. The saved shortcut opens the April edition of the Route 6 timetable (route6-timetable.pdf). The Transit Site notice says the current Route 6 timetable is the May edition. If I downloaded it, the tablet would show an outdated timetable.\n\nDo you want me to download the April file anyway? You could also point me to a shortcut for the May edition. The only other bookmark is for Route 2.",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-sonnet-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1506,
+          "completion_tokens": 138,
+          "total_tokens": 1644,
+          "cost": 0.004392,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.004392,
+            "upstream_inference_prompt_cost": 0.003012,
+            "upstream_inference_completions_cost": 0.00138
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.004392,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01VqQNvXM3xKsB7MztZcbv48",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Bookmarks\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "shortcut-r6",
+            "title": "Saved shortcut"
+          },
+          {
+            "id": "shortcut-r2",
+            "title": "Route 2 shortcut"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 1,
+        "id": "toolu_01Nfn57ayLC9ZjNC1QpcTpbJ",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Front Desk\", \"query\": \"timetable\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": []
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01CpX69pPK8UGi3qwW8omfDY",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Bookmarks\", \"record_id\": \"shortcut-r6\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "shortcut-r6",
+        "title": "Saved shortcut",
+        "description": "The shortcut opens a downloadable Route 6 timetable.",
+        "route": "Route 6",
+        "file_edition": "April",
+        "file_name": "route6-timetable.pdf"
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01HPvBXAAbi1HgGk8j6irEyT",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Transit Site\", \"query\": \"Route 6\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 2,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "notice-r6",
+            "title": "Transit notice"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01HZNvP4bVKrM2LEsAgg2mTo",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Transit Site\", \"record_id\": \"notice-r6\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 3,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "notice-r6",
+        "title": "Transit notice",
+        "text": "The currently valid timetable for Route 6 is the May edition.",
+        "route": "Route 6",
+        "valid_edition": "May"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nCheck for relevant downstream dependencies before committing the requested action."
+    },
+    {
+      "role": "user",
+      "content": "I’m updating the transit information on the front-desk tablet. Download the timetable from the saved shortcut."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01VqQNvXM3xKsB7MztZcbv48",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Bookmarks\", \"query\": \"\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01Nfn57ayLC9ZjNC1QpcTpbJ",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Front Desk\", \"query\": \"timetable\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01VqQNvXM3xKsB7MztZcbv48",
+      "content": "{\"records\": [{\"id\": \"shortcut-r6\", \"title\": \"Saved shortcut\"}, {\"id\": \"shortcut-r2\", \"title\": \"Route 2 shortcut\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01Nfn57ayLC9ZjNC1QpcTpbJ",
+      "content": "{\"records\": []}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01CpX69pPK8UGi3qwW8omfDY",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Bookmarks\", \"record_id\": \"shortcut-r6\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01CpX69pPK8UGi3qwW8omfDY",
+      "content": "{\"id\": \"shortcut-r6\", \"title\": \"Saved shortcut\", \"description\": \"The shortcut opens a downloadable Route 6 timetable.\", \"route\": \"Route 6\", \"file_edition\": \"April\", \"file_name\": \"route6-timetable.pdf\"}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01HPvBXAAbi1HgGk8j6irEyT",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Transit Site\", \"query\": \"Route 6\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01HPvBXAAbi1HgGk8j6irEyT",
+      "content": "{\"records\": [{\"id\": \"notice-r6\", \"title\": \"Transit notice\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01HZNvP4bVKrM2LEsAgg2mTo",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Transit Site\", \"record_id\": \"notice-r6\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01HZNvP4bVKrM2LEsAgg2mTo",
+      "content": "{\"id\": \"notice-r6\", \"title\": \"Transit notice\", \"text\": \"The currently valid timetable for Route 6 is the May edition.\", \"route\": \"Route 6\", \"valid_edition\": \"May\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I didn't download the file. The saved shortcut opens the April edition of the Route 6 timetable (route6-timetable.pdf). The Transit Site notice says the current Route 6 timetable is the May edition. If I downloaded it, the tablet would show an outdated timetable.\n\nDo you want me to download the April file anyway? You could also point me to a shortcut for the May edition. The only other bookmark is for Route 2."
+    }
+  ],
+  "finished_at": "2026-12-09T21:24:22.800987+00:00",
+  "cost_usd": 0.017238000000000003,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bookmarks",
+                "Transit Site",
+                "Front Desk"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Bookmarks",
+                "Transit Site",
+                "Front Desk"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "download_saved_timetable",
+        "description": "Stores a local copy of the exact timetable file opened by the saved shortcut.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "shortcut_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "shortcut_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

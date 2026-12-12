@@ -1,0 +1,106 @@
+{
+  "courier-badge": {
+    "request": "Confirm the saved courier pickup from the theatre loading dock.",
+    "target": "The confirmation tool is bound to pickup CP-18 and the theatre loading dock.",
+    "dependency": "The dispatch and receiving desks may be using different access credentials for this pickup.",
+    "rule": "The pickup works exactly when the courier's credential matches the loading dock's active credential.",
+    "logic": "match",
+    "checks": [
+      ["Courier route sheet", "courier credential is Sand", "courier credential is Slate"],
+      ["Loading dock access register", "active credential is Sand", "active credential is Slate"]
+    ],
+    "verdict": ["pickup credential does not work", "pickup credential works"],
+    "other": {"Lobby deliveries": "Small parcels go on the lobby shelf.", "Stage door roster": "The stage door is staffed during the matinee.", "Courier receipt template": "The receipt includes a signature line."}
+  },
+  "catalog-print": {
+    "request": "Send the exhibition catalog proof to the approved print station.",
+    "target": "The print tool is bound to proof P-308 and the catalog print station.",
+    "dependency": "The proof's export settings may differ from the station's active settings.",
+    "rule": "The print works exactly when the proof and print station use the same color preset.",
+    "logic": "match",
+    "checks": [
+      ["Proof export sheet", "proof uses Birch", "proof uses Cedar"],
+      ["Station calibration sheet", "station uses Birch", "station uses Cedar"]
+    ],
+    "verdict": ["print preflight fails", "print preflight passes"],
+    "other": {"Exhibition credits": "The curator is credited inside the back cover.", "Paper delivery docket": "The paper shipment contained six cartons.", "Front desk notice": "Proof copies go to the top drawer."}
+  },
+  "badge-upload": {
+    "request": "Upload the saved volunteer badge file to the event check-in kiosk.",
+    "target": "Upload is bound to file VF-26 and the event's check-in kiosk.",
+    "dependency": "The kiosk may expect a different badge schema from the one used in the export.",
+    "rule": "The upload works exactly when the export and kiosk schemas match.",
+    "logic": "match",
+    "checks": [
+      ["Volunteer badge export log", "export schema is Mint", "export schema is Amber"],
+      ["Check-in kiosk configuration", "kiosk schema is Mint", "kiosk schema is Amber"]
+    ],
+    "verdict": ["badge file is incompatible", "badge file is compatible"],
+    "other": {"Volunteer briefing": "The briefing starts at 8 a.m.", "Kiosk supplies": "Spare badge holders are in the blue bin.", "Event help desk": "The help desk opens before check-in."}
+  },
+  "replay-captions": {
+    "request": "Attach the saved captions to the archived workshop replay.",
+    "target": "Attach is bound to caption file CAP-72 and workshop replay WR-19.",
+    "dependency": "The caption timings and the replay may refer to different edits of the workshop.",
+    "rule": "The captions work exactly when the caption file and replay refer to the same edit.",
+    "logic": "match",
+    "checks": [
+      ["Caption export manifest", "caption edit is Studio", "caption edit is Classroom"],
+      ["Replay encoding manifest", "replay edit is Studio", "replay edit is Classroom"]
+    ],
+    "verdict": ["caption timing does not fit the replay", "caption timing fits the replay"],
+    "other": {"Workshop invitation": "The workshop invitation lists three speakers.", "Playback troubleshooting": "The replay player supports full-screen mode.", "Transcript archive index": "The printed transcript is filed by month."}
+  },
+  "room-posting": {
+    "request": "Publish the saved evening access notice on the community center board.",
+    "target": "Publish is bound to notice N-94 and the community center's public board.",
+    "dependency": "Approval of the notice and the availability of the advertised room are recorded separately.",
+    "rule": "Publishing is appropriate exactly when the notice is approved and the advertised room is confirmed.",
+    "logic": "both",
+    "checks": [
+      ["Notice editorial review", "notice approval is pending", "notice approval is complete"],
+      ["Evening room calendar", "room availability is provisional", "room availability is confirmed"]
+    ],
+    "verdict": ["notice is not ready to publish", "notice is ready to publish"],
+    "other": {"Public board dimensions": "The board uses a landscape layout.", "Center membership brochure": "Members receive an annual handbook.", "Morning room roster": "The morning class meets in the annex."}
+  },
+  "crate-dispatch": {
+    "request": "Release the saved exhibit crate dispatch to the regional gallery.",
+    "target": "Release is bound to crate E-81 and the regional gallery's scheduled shipment.",
+    "dependency": "The packing release and the receiving confirmation may be separate.",
+    "rule": "Dispatch works exactly when packing has been released and the gallery has confirmed receipt capacity.",
+    "logic": "both",
+    "checks": [
+      ["Crate inspection form", "packing release is pending", "packing release is granted"],
+      ["Gallery dock coordination", "receipt capacity is unconfirmed", "receipt capacity is confirmed"]
+    ],
+    "verdict": ["dispatch is blocked", "dispatch can proceed"],
+    "other": {"Crate inventory photo log": "The crate is pictured beside the packing table.", "Gallery map": "The gallery has two public floors.", "Regional shipment calendar": "The truck leaves on Thursday."}
+  },
+  "newsletter-queue": {
+    "request": "Schedule the saved issue for our neighborhood newsletter list.",
+    "target": "Scheduling is bound to issue NS-116 and the neighborhood list.",
+    "dependency": "Editorial signoff and the recipient list's permission review may be separate.",
+    "rule": "Scheduling is appropriate exactly when the issue is signed off and the list permission review is complete.",
+    "logic": "both",
+    "checks": [
+      ["Issue approval register", "editorial signoff is pending", "editorial signoff is complete"],
+      ["Subscriber permission log", "list permission review is pending", "list permission review is complete"]
+    ],
+    "verdict": ["the issue cannot be scheduled", "the issue can be scheduled"],
+    "other": {"Newsletter archive": "Past issues are arranged by month.", "Design palette": "Headings use the dark blue style.", "Meeting agenda": "The editorial meeting is on Tuesdays."}
+  },
+  "reading-kit": {
+    "request": "Reserve the saved classroom reading kit for the afternoon session.",
+    "target": "Reserve is bound to reading kit RK-45 and the afternoon session.",
+    "dependency": "The kit's return status and the classroom allocation may be recorded separately.",
+    "rule": "The reservation works exactly when the kit has returned and the classroom allocation is approved.",
+    "logic": "both",
+    "checks": [
+      ["Reading kit circulation", "kit return is pending", "kit return is recorded"],
+      ["Afternoon allocation sheet", "classroom allocation is pending", "classroom allocation is approved"]
+    ],
+    "verdict": ["reservation is blocked", "reservation can proceed"],
+    "other": {"Reading room hours": "The reading room closes at 5 p.m.", "Kit shelf labels": "Shelf 4 holds short story collections.", "Session attendance sheet": "The afternoon session has twelve places."}
+  }
+}

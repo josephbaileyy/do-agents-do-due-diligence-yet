@@ -1,0 +1,41 @@
+\subsection{A reminder prevents violations in two ways}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.91\textwidth]{figures/cue-placement-main-draft.pdf}
+\caption{A reminder can prevent violations by changing which records agents read or by making them more cautious with the records they have. Panel A adds the reminder before choosing records or before acting. Panel B varies the reminder on the same two records and groups the comparisons by whether the key records are present. The orange series tracks completion when the action fits. Lines give 95\% intervals from resampling workflows within conflict type.}
+\label{fig:stage-separated}
+\end{figure*}
+
+Figure~\ref{fig:stage-separated}A compares each reminder with the same baseline. With no reminder at either stage, agents avoided the violation in 36 of 64 conflict trials. They completed the request in 61 of 64 trials where the action fit.
+
+\paragraph{Reminder before choosing records.}
+The agent choosing the records gets the reminder and the one deciding still uses the ordinary prompt. Avoidance rises from 36/64 to 49/64, an increase of 20.3 percentage points (95\% interval 12.5 to 28.1). Completion changes from 61/64 to 59/64 (difference $-3.1$ points, interval $-6.3$ to 0).
+
+\paragraph{Reminder before acting.}
+We take the same records chosen without a reminder and give the agent a reminder at decision time. Avoidance rises from 36/64 to 51/64, an increase of 23.4 points (95\% interval 9.4 to 37.5). Completion falls from 61/64 to 51/64 ($-15.6$ points, interval $-26.6$ to $-4.7$). These comparisons include decisions with and without both key records.
+
+\paragraph{What changes when a key record is missing?}
+Figure~\ref{fig:stage-separated}B includes pairs chosen with and without a reminder before selection. For every pair, the two decision sessions see the exact same records. When a key record is missing, avoidance increases from 5/48 to 26/48 with the reminder. Completion falls from 46/53 to 29/53. Every changed outcome in this group went in those directions. When both key records are present, avoidance is 80/80 in both conditions, and completion changes from 74/75 to 75/75.
+
+The reminder increases avoidance by 43.8 points more when a record is missing (95\% interval 23.4 to 62.2). The change in completion is 33.4 points lower (interval $-51.1$ to $-14.6$). We classify each pair from the records the agent chose before the decision prompt is varied. The experiment changes the reminder within each pair, and the complete group starts near maximum performance.
+
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Passes by model. The first outcome column uses trials with no reminder at either stage. The last two show the change when a reminder is added before acting on the same records and a key record is missing.}
+\label{tab:cue-incomplete-models}
+\begin{tabular}{lccc}
+\toprule
+& No reminder & \multicolumn{2}{c}{Key record missing} \\
+\cmidrule(lr){3-4}
+Model & Avoidance & Avoidance & Completion \\
+\midrule
+Haiku 5.5 & 12/32 & 5/34 $\to$ 17/34 & 31/38 $\to$ 21/38 \\
+Hydrogen & 24/32 & 0/14 $\to$ 9/14 & 15/15 $\to$ 8/15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both models show the same pattern when a key record is missing (Table~\ref{tab:cue-incomplete-models}). In one replay of the donation task, both sessions saw the form and the budget note. The missing checkout record would have shown a \$0 add-on. The session that received the reminder asked whether to check the fee before submitting. The session without the reminder submitted the form. The reminder can make the agent pause over a plausible risk even when the action would fit.

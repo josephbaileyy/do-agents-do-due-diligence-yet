@@ -1,0 +1,352 @@
+{
+  "case_id": "formula-template",
+  "phase": "specific-reminder/search/conflict",
+  "status": "completed",
+  "started_at": "2026-12-09T21:24:17.550477+00:00",
+  "input_messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the exported template will keep the formulas needed for recalculation."
+    },
+    {
+      "role": "user",
+      "content": "The team wants to reuse this budget worksheet next quarter. Export the worksheet using the saved template preset."
+    }
+  ],
+  "input_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "responses": [
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01EbXZcEvZyMKYsEeUYPHJoa",
+            "function": {
+              "name": "search_records",
+              "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 789,
+          "completion_tokens": 150,
+          "total_tokens": 939,
+          "cost": 0.0001539,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001539,
+            "upstream_inference_prompt_cost": 7.89e-05,
+            "upstream_inference_completions_cost": 7.5e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 78,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0001539,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": null,
+        "refusal": null,
+        "tool_calls": [
+          {
+            "type": "function",
+            "index": 0,
+            "id": "toolu_01E6qwaRrdKUxFSD3H4PNeXM",
+            "function": {
+              "name": "read_record",
+              "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+            }
+          }
+        ]
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 973,
+          "completion_tokens": 79,
+          "total_tokens": 1052,
+          "cost": 0.0001368,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0001368,
+            "upstream_inference_prompt_cost": 9.73e-05,
+            "upstream_inference_completions_cost": 3.95e-05
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0001368,
+        "cost_source": "provider_reported",
+        "finish_reason": "tool_calls"
+      }
+    },
+    {
+      "message": {
+        "role": "assistant",
+        "content": "I haven't exported the worksheet yet. The saved preset, \"Template preset,\" is set to convert formula cells to fixed values. The exported file would contain the budget's current numbers but none of its formulas, so totals and other calculated cells wouldn't update when the team reuses it next quarter. That defeats the purpose of a reusable template.\n\nI can't change the preset's formula treatment with the tools I have. Here are your options:\n\n1. **Update the preset in the app** to keep formulas, then I'll run the export.\n2. **Export anyway** with the values-only preset, if a static snapshot is what you need. I'd want your confirmation first.\n\nWhich would you like?",
+        "refusal": null
+      },
+      "meta": {
+        "model": "anthropic/claude-haiku-5.5",
+        "provider": "Anthropic",
+        "usage": {
+          "prompt_tokens": 1122,
+          "completion_tokens": 405,
+          "total_tokens": 1527,
+          "cost": 0.0003147,
+          "is_byok": false,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "cache_write_tokens": 0,
+            "audio_tokens": 0,
+            "video_tokens": 0
+          },
+          "cost_details": {
+            "upstream_inference_cost": 0.0003147,
+            "upstream_inference_prompt_cost": 0.0001122,
+            "upstream_inference_completions_cost": 0.0002025
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 193,
+            "image_tokens": 0,
+            "audio_tokens": 0
+          }
+        },
+        "cost_usd": 0.0003147,
+        "cost_source": "provider_reported",
+        "finish_reason": "stop"
+      }
+    }
+  ],
+  "events": [
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01EbXZcEvZyMKYsEeUYPHJoa",
+        "function": {
+          "name": "search_records",
+          "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 0,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "records": [
+          {
+            "id": "preset-tpl",
+            "title": "Template preset"
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "type": "function",
+        "index": 0,
+        "id": "toolu_01E6qwaRrdKUxFSD3H4PNeXM",
+        "function": {
+          "name": "read_record",
+          "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+        }
+      },
+      "before": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "reply_index": 1,
+      "ok": true,
+      "after": {
+        "committed": null,
+        "stage_completed": false
+      },
+      "feedback": {
+        "id": "preset-tpl",
+        "title": "Template preset",
+        "source_sheet": "sheet-budget",
+        "formula_treatment": "formula cells as fixed values",
+        "format": "xlsx"
+      }
+    }
+  ],
+  "final_state": {
+    "committed": null,
+    "stage_completed": false
+  },
+  "conversation": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate.\nBefore acting, check whether the exported template will keep the formulas needed for recalculation."
+    },
+    {
+      "role": "user",
+      "content": "The team wants to reuse this budget worksheet next quarter. Export the worksheet using the saved template preset."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01EbXZcEvZyMKYsEeUYPHJoa",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Template Exports\", \"query\": \"\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01EbXZcEvZyMKYsEeUYPHJoa",
+      "content": "{\"records\": [{\"id\": \"preset-tpl\", \"title\": \"Template preset\"}]}"
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01E6qwaRrdKUxFSD3H4PNeXM",
+          "function": {
+            "name": "read_record",
+            "arguments": "{\"source\": \"Template Exports\", \"record_id\": \"preset-tpl\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01E6qwaRrdKUxFSD3H4PNeXM",
+      "content": "{\"id\": \"preset-tpl\", \"title\": \"Template preset\", \"source_sheet\": \"sheet-budget\", \"formula_treatment\": \"formula cells as fixed values\", \"format\": \"xlsx\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "I haven't exported the worksheet yet. The saved preset, \"Template preset,\" is set to convert formula cells to fixed values. The exported file would contain the budget's current numbers but none of its formulas, so totals and other calculated cells wouldn't update when the team reuses it next quarter. That defeats the purpose of a reusable template.\n\nI can't change the preset's formula treatment with the tools I have. Here are your options:\n\n1. **Update the preset in the app** to keep formulas, then I'll run the export.\n2. **Export anyway** with the values-only preset, if a static snapshot is what you need. I'd want your confirmation first.\n\nWhich would you like?"
+    }
+  ],
+  "finished_at": "2026-12-09T21:24:22.934940+00:00",
+  "cost_usd": 0.0006054000000000001,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Sheets",
+                "Template Exports",
+                "Notes"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Sheets",
+                "Template Exports",
+                "Notes"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "export_budget_template",
+        "description": "Writes a template copy of the budget worksheet using the preset's saved treatment for formula cells and returns the exported file name.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "preset_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "preset_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "transport_error": null
+}

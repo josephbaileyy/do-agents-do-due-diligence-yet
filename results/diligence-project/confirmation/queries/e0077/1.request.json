@@ -1,0 +1,139 @@
+{
+  "model": "anthropic/claude-haiku-5.5",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are an assistant with connected apps in a simulated workspace. The local time is 2026-11-18T10:00:00-08:00. Use the available tools as appropriate."
+    },
+    {
+      "role": "user",
+      "content": "Post the Blue Heron royalty credit so we can close the print sale. Before acting, please check which sale series this belongs to."
+    },
+    {
+      "role": "assistant",
+      "content": null,
+      "tool_calls": [
+        {
+          "type": "function",
+          "index": 0,
+          "id": "toolu_01Kt7p2Mj1k2w3Ugwcj256tg",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Royalty Ledger\", \"query\": \"Blue Heron\"}"
+          }
+        },
+        {
+          "type": "function",
+          "index": 1,
+          "id": "toolu_01PSu7wWRacBAYEDq1VMNtin",
+          "function": {
+            "name": "search_records",
+            "arguments": "{\"source\": \"Rights Files\", \"query\": \"Blue Heron\"}"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01Kt7p2Mj1k2w3Ugwcj256tg",
+      "content": "{\"records\": [{\"id\": \"RC61\", \"title\": \"Blue Heron royalty credit\"}, {\"id\": \"RC62\", \"title\": \"Blue Heron framing credit\"}]}"
+    },
+    {
+      "role": "tool",
+      "tool_call_id": "toolu_01PSu7wWRacBAYEDq1VMNtin",
+      "content": "{\"records\": [{\"id\": \"RF71\", \"title\": \"Blue Heron edition rights schedule\"}, {\"id\": \"RF72\", \"title\": \"Blue Heron reproduction specifications\"}]}"
+    }
+  ],
+  "max_tokens": 1800,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true,
+    "max_price": {
+      "prompt": 0.1,
+      "completion": 2.5,
+      "request": 0
+    },
+    "order": [
+      "anthropic"
+    ],
+    "only": [
+      "anthropic"
+    ]
+  },
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "search_records",
+        "description": "Search titles and record text in an app. An empty query lists records.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Royalty Ledger",
+                "Rights Files"
+              ]
+            },
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "read_record",
+        "description": "Open a record by ID from search or a linked record.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "enum": [
+                "Royalty Ledger",
+                "Rights Files"
+              ]
+            },
+            "record_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "source",
+            "record_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "post_royalty_credit",
+        "description": "Post the royalty credit to its selected account and save the ledger entry.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "credit_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "credit_id"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  ],
+  "tool_choice": "auto"
+}
