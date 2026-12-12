@@ -3,6 +3,7 @@
 import argparse
 import json
 from itertools import product
+from math import isclose
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -99,7 +100,15 @@ def evaluate(out):
     print(f"{len(violations)} baseline conflicting actions; {missing} before obtaining the deciding fact")
     changes = contrasts(rows)
     archived_analysis = read_json(REMINDERS / "analysis.json")
-    assert changes == archived_analysis["paired_contrasts"], "Paired bootstrap intervals differ"
+    # Python 3.12 changed float summation. Check identifiers exactly and
+    # tolerate roundoff only, not a change in the resampling or estimates.
+    for actual, expected in zip(changes, archived_analysis["paired_contrasts"], strict=True):
+        keys = ("arm", "reference", "world", "metric")
+        assert all(actual[k] == expected[k] for k in keys), (actual, expected)
+        actual_values = (actual["difference"], *actual["workflow_interval_95"])
+        expected_values = (expected["difference"], *expected["workflow_interval_95"])
+        assert all(isclose(a, b, rel_tol=0, abs_tol=1e-12)
+                   for a, b in zip(actual_values, expected_values, strict=True)), (actual, expected)
     print("All paper counts and archived paired bootstrap intervals verified.")
     write_json(out, {"counts": results, "baseline_conflicting_actions": len(violations),
                      "before_deciding_fact": missing, "paired_contrasts": changes,
