@@ -10,7 +10,7 @@ The [matched-read study](results/diligence-project/matched-read/readout.md) comp
 
 The [reviewer follow-up](results/diligence-project/reviewer-follow-up.md) records the cue-placement experiment, held-out selector comparison, value calibration, and learning probe. Its [replay supplement](results/diligence-reviewer-follow-up.zip) packages those artifacts.
 
-The [investigation policy follow-up](results/diligence-project/learning-follow-up.md) reports all six record-pair values, the evidence-completeness interaction, and the learned selector's transfer results. Its [replay supplement](results/diligence-learning-follow-up.zip) includes the new workflows and matched assistance experiment.
+[Grounded action studies and replay](https://github.com/josephbaileyy/do-agents-do-due-diligence-yet/tree/research/grounded-action) are maintained separately.
 
 The [earlier preprint](report/preprint.pdf) covers preceding studies. The
 [research replay index](results/preprint-experiments/README.md) links to the

@@ -1,11 +1,5 @@
 # Due-diligence research record
 
-## Exhaustive packet values and learned selection
-
-- December 3, 2026. Finished 768 exhaustive packet decisions and 480 structural transfer decisions. The cross-fitted packet reference exceeded ordinary agent selections by 0.633 utility units per decision. The learned title ranker scored 24/48 on 12 new workflows versus 29/48 for lexical overlap and 42/48 for ordinary selection.
-- Updated Figure 3 with paired cue effects by evidence completeness. Added the matched assistance figure, model-specific appendix tables, and 24 prospective task-validity cards. The post hoc target-visibility comparison completed 16 fresh decisions and moved no-check execution from 0/8 to 6/8.
-- This round added $2.8345915 in charges. The [readout](learning-follow-up.md) links all protocols, analyses, and the reconciled spending ledger.
-
 ## Cue placement and held-out transfer
 
 - December 3, 2026. Completed 768 fresh decisions from frozen evidence packets to vary selection and decision cue placement independently. Selection-only cuing raised conflict avoidance with a smaller completion loss. Cueing a fresh decider on identical records reduced completion where the packet lacked one or both decisive fields.

@@ -1,4 +1,4 @@
-# Do Agents Do Due Diligence Yet?
+**[ICML research outline](research/due-diligence/README.md) · [Experiment audit](research/due-diligence/EXPERIMENTS.md) · [Timeline](research/TIMELINE.md)**\n\n# Do Agents Do Due Diligence Yet?
 
 Joseph Bailey · Stanford University · CS 329Z · Fall 2026
 
