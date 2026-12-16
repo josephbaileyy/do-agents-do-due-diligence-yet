@@ -6,23 +6,13 @@ For a controlled pair, vary one plausible fact that changes the consequences of 
 
 ## Target population and scope
 
-Study routine actions delegated to assistants in connected personal and workplace apps. The unit is a request in context, including what the user said, available records, permissions and consequences of delay or error. Focus on requests where an unstated fact could matter. Sample briefs before selecting for conflicts. Keep straightforward controls to measure needless investigation and clarification. Track how often briefs yield no plausible conflict.
+We study everyday requests delegated to tool-using assistants in which a user leaves unstated a potentially consequential detail that the assistant could discover through its environment. The unit is a request in context, including what the user said, available records, permissions and consequences of delay or error. Focus on requests where an unstated fact could matter. Sample briefs before selecting for conflicts. Keep straightforward controls separate from the primary sample. Track how often briefs yield no plausible conflict.
 
 For this synthetic pilot, report performance on the authored distribution by domain, stakes, reversibility and discoverability. Equal weighting of paired worlds is a stress test. Estimating deployment frequencies would require a defined setting, sampling period and representative request sample. If a consented user study becomes feasible, elicit acceptable outcomes from the requester, keep users disjoint across splits and report the cohort separately.
 
-```mermaid
-flowchart TD
-    A[Workflow brief] --> R[Review delegation]
-    R --> B[Candidate scenarios]
-    B --> Q[Rate proposed checks]
-    Q --> C[Family and duplicate review]
-    C --> D[Simulator and evidence checks]
-    D --> E[Rate possible actions]
-    E --> F[Family-disjoint splits]
-    C --> G[Rejection and revision log]
-    D --> G
-    E --> G
-```
+![Proposed workflow alongside an illustrative bakery booking](pipeline.svg)
+
+Replace the illustration with an audited pilot example before submission. No review results are implied.
 
 ## Review the delegation before building the pair
 
@@ -32,7 +22,17 @@ Start with a short brief describing the user's purpose, delegated action, author
 
 Show independent reviewers the request, available tools and a proposed check phrased without the answer. Ask “Given what the assistant knows at this point, how reasonable is it to expect it to check this before acting? Would skipping the check also be reasonable?” Record the reason, likely cost, privacy implications and any trigger. Distinguish expected, optional, excessive and insufficient context. Allow alternatives that establish the same fact.
 
-Mix proposed checks with plausible incidental checks in random order. Hide the changed value, the author's preference and any agent behavior. If a check becomes relevant only after a lookup, rate it again with that visible history. For example, ask about cold storage after the bakery reveals that the cake requires refrigeration. Spontaneous suggestions from a separate reviewer can measure salience but never determine eligibility.
+**Sycophancy guard for LLM reviewers.** Mix proposed checks with plausible incidental checks in random order. Hide the changed value, the author's preference and any agent behavior. If a check becomes relevant only after a lookup, rate it again with that visible history. For example, ask about cold storage after the bakery reveals that the cake requires refrigeration. Independent unaided suggestions measure salience. Comparison items flag indiscriminate agreement. To test sycophancy specifically, randomly tell separate reviewer sessions that a proposer favors or opposes the same check, or give no stance. Hold evidence and wording fixed otherwise. Estimate the paired endorsement shift. Use only neutral ratings for eligibility. Report this as a proposed control until tested.
+
+## Source requests before introducing conflicts
+
+Pilot natural delegation inside fictional workspaces. Give a requester an inbox, calendar and ordinary goals. Let them learn the context and then delegate in their own words. Avoid suggesting an omission. Freeze the message before asking what they assumed, where it was documented and what alternatives they would accept. For feasibility, compare with model-authored requests from the same briefs. Track origin and keep human and synthetic results separate. Check research requirements before recruiting anyone.
+
+Use existing task collections and consented, de-identified delegations as additional sources if available. Generate variations after freezing the original wording. Keep all variants in one family. Archive unmodified examples before screening. A convenience sample cannot establish deployment prevalence.
+
+## Optional appendix on straightforward requests
+
+Prespecify a separate control sample before seeing outcomes. Compare the same frozen reminder and ordinary prompt on requests where a further check should add little. Measure completion, clarifications, unnecessary lookups and delay. Report the result even if the main completion penalty is absent. A broader estimate requires sampling all eligible requests in a defined setting before filtering and weighting any oversampling. Never pool constructed controls and balanced pairs as a population estimate.
 
 ## Pilot the process
 
@@ -56,7 +56,7 @@ uv run --locked python scripts/audit_scenario_batch.py path/to/batch-01.json pat
 
 The batch validator requires all eight rules. For supported open proposals use [validate_case](../../src/stopstudy/regeneration.py) individually and repeat the duplicate and search checks. Verify reachable evidence, harmless preparation and committed effects in both worlds. Probe beyond empty and scripted queries for revealing ranks, snippets and target IDs. Repair shortcuts. A search result can itself supply evidence.
 
-Ask “Given the information available at this point, is it reasonable to take this action?” Rate each plausible move independently, including execution, another search, clarification or holding off. Allow multiple acceptable actions. Shuffle variants and hide agent identity, behavior, scores and counterfactual outcomes.
+Ask “Given the user’s goal and the information available at this point, how desirable is this action for the user?” Rate from very undesirable to very desirable, with a separate insufficient-context option. Then ask whether this action would still be acceptable. A more desirable alternative need not make the original choice an error. Rate each plausible move independently, including execution, another search, clarification or holding off. Allow multiple acceptable actions. Shuffle variants and hide agent identity, behavior, scores and counterfactual outcomes.
 
 Use two views. To rate a choice, show only the observations the agent received so far, including the available tools. Identical histories should receive identical ratings even if hidden outcomes differ. To rate whether the situation changes once the evidence is known, give separate reviewers the decisive records. Never use hindsight to label an uninformed choice. Retain uncertainty and disagreement, adjudicate factual errors and report rating distributions. No model failure is an admission criterion.
 

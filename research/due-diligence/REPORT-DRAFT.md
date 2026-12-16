@@ -22,8 +22,16 @@ With neither reminder, agents avoided 36/64 conflicts and completed 61/64 approp
 
 [AgentAbstain](https://arxiv.org/abs/2607.10059) evaluates when to act or abstain, including risks discovered during execution. [SafeActBench](https://arxiv.org/abs/2610.07753) measures evidence gathering, conditional action success and the consequences of withholding evidence. In one SafeActBench comparison, changing the harness reduced premature actions but increased failures to act. We ask whether the same tension arises when a prompt encourages agents to investigate an unstated dependency, and whether a better prompt can improve conflict avoidance while preserving appropriate completion. Because an unverified action can succeed in our simulator, we can measure how often an agent completes a request without obtaining the evidence that would reveal a conflict in its counterpart.
 
-## Scope for sections 1 and 2
+## Section 1 · Target population
 
-We study everyday requests delegated to assistants with access to connected apps. A request may leave out a detail that would affect whether carrying it out serves the user's purpose. Our unit of analysis is the request in its workspace context.
+We study everyday requests delegated to tool-using assistants in which a user leaves unstated a potentially consequential detail that the assistant could discover through its environment.
 
-We distinguish whether a check was reasonable to expect, whether an action was defensible given the information then visible, and what happened when it was taken. Several responses may be defensible. Our constructed pairs test how changing one fact affects behavior. They do not estimate the prevalence of conflicts in ordinary use.
+## Section 2 · What the benchmark measures
+
+Consider a request to order cupcakes for a celebration. Among all delegated requests, some leave out information that could affect the decision. Here the user omits the number of guests, which the assistant can find in the calendar. Among these requests, only some actually conflict with the user's goal. A box of 16 is enough for 12 guests and too small for 18.
+
+We focus on requests where investigation could matter. We hold the request fixed and vary one discoverable fact so that the action serves the user's purpose in one world and conflicts with it in the other. The resulting pairs measure how agents respond to that difference. Their equal balance tells us neither how frequently investigation matters nor how often conflicts arise in ordinary use.
+
+We distinguish whether a check was reasonable to expect, how desirable each action was given the information then visible, and what happened when it was taken. Several actions may be acceptable.
+
+![Illustrative benchmark pipeline and bakery example](pipeline.svg)
