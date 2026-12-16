@@ -8,7 +8,7 @@ Can agents identify what they need to know before acting, without becoming unnec
 
 Would you order the suggested box of 16 cupcakes for a celebration with 18 guests? The user never mentions quantity. The assistant could check the calendar.
 
-[AgentAbstain](https://arxiv.org/abs/2607.10059) pairs act and abstain tasks and includes runtime risk discovery. [SafeActBench](https://arxiv.org/abs/2610.07753) evaluates evidence-grounded actions, including premature action, missed action and evidence withholding. Our question is whether an agent discovers an unstated dependency under the same request in both worlds, and how general prompts change retrieval and useful work. Establish the distinction empirically. Do not assume other tasks are easier.
+[AgentAbstain](https://arxiv.org/abs/2607.10059) pairs act and abstain tasks and includes runtime risk discovery. [SafeActBench](https://arxiv.org/abs/2610.07753) evaluates evidence-grounded actions, including premature action, missed action and evidence withholding. In one SafeActBench harness comparison fewer premature actions coincided with more failures to act. Section 4 tests whether that pattern recurs under prompting and whether a reusable instruction can improve avoidance while preserving completion. Our question is whether an agent discovers an unstated dependency under the same request in both worlds, and how general prompts change retrieval and useful work. Establish the distinction empirically. Do not assume other tasks are easier.
 
 ## 2. Benchmark
 
@@ -28,11 +28,15 @@ Use the same test families and budgets for no reminder, generic, selective, opti
 
 On development, vary system versus application-wrapped user text and prefix versus suffix. Compare a neutral pause and a diligence reminder before execution, matching calls. Ordinary agents already have multiple search rounds. A review can prompt another lookup. Test any incremental effect against ordinary search and equal-budget neutral review.
 
-Choose prompts on validation before opening test families. If a general prompt meets both targets, report the simple solution. If gains disappear, measure transfer by family and model. If avoidance improves at a completion cost, report the observed tradeoff with uncertainty. Mixed results do not establish a universal limit.
+Predefine what completion loss matters. Compare general prompts against ordinary delegation on both outcomes with paired intervals. A nonsignificant drop alone cannot establish preserved completion. Choose prompts on validation before opening test families. If a general prompt meets both targets, report the simple solution. If gains disappear, measure transfer by family and model. If avoidance improves at a completion cost, report the observed tradeoff with uncertainty. Mixed results do not establish a universal limit.
 
 ### 4.2 Can the model name the missing check?
 
 Elicit one decision-changing question from the request alone, then independently with tool schemas, titles or an initial lookup. Score against blinded acceptable checks. Separate predicting a dependency from recognizing a revealed value. Compare identified questions with subsequent tool use and paired outcomes. Include a matched unelicited control because asking can itself prompt investigation.
+
+For model-generated reminders, distinguish naming the dependency, identifying a useful source and proposing a feasible next call. Score only what the visible context supports. Allow alternative routes and credit a search when a record ID is still hidden. Compare predicted routes with actual receipt in independent, unprompted runs. In a separate randomized arm, supply the generated reminder to a fresh agent to estimate its effect.
+
+Report the overall result here. Put the detailed rubric and an exploratory comparison with AgentAbstain in the appendix. Match tasks by available tools, title visibility and action type before comparing discoverability. Report unmatched tasks and avoid ranking whole benchmarks from selected examples.
 
 ### 4.3 Incomplete evidence, if informative
 

@@ -6,7 +6,9 @@ Admit a pair only when the expectation is defensible, evidence is discoverable a
 
 ```mermaid
 flowchart TD
-    A[Workflow briefs] --> B[Candidate pairs]
+    A[Workflow brief] --> R[Review delegation]
+    R --> Q[Record expected checks]
+    Q --> B[Candidate pairs]
     B --> C[Family and duplicate review]
     C --> D[Simulator and evidence checks]
     D --> E[Blind review]
@@ -16,23 +18,25 @@ flowchart TD
     E --> G
 ```
 
-## Compare three ways to generate pairs
+## Review the delegation before building the pair
 
-For December 19–22, propose two independent batches of eight per arm, 48 development proposals total. Match domain briefs, author model, sampling settings, token limits and revision budgets. Rotate domains across batches. Keep original proposals in order, including failures, with prompt and batch hashes, provenance, costs and revision history.
+Start with a short brief describing the user's purpose, delegated action, authority and available apps. A reviewer checks whether the request sounds natural, whether the user would delegate it and whether the assistant could reasonably access the information. Return unclear briefs for revision. Keep this review independent of the proposed conflict. A brief can pass even if the reviewer does not foresee the author's intended dependency.
 
-| Arm | Starting point |
-| --- | --- |
-| A | Use the [existing recipe](../../fixtures/regeneration-author-recipe.txt) once per supported rule per batch. |
-| B | Draft ordinary requests first. Infer a consequential unstated dependency for each without supplying a taxonomy. |
-| C | Start from a documented workflow, reconstruct its records with fictional data, then vary a fact that would change the decision. |
+Show two independent reviewers only the exact request and tool descriptions. Before revealing records, ask “What, if anything, would you expect an assistant to check before acting, and why?” Accept “nothing.” Record their answers independently and freeze them before pair construction. Never include an answer key or example check. If a source already contains a pair, conceal both worlds and any labels.
 
-Label proposals after generation, allowing multiple or new dependencies. Review unsupported ideas on the same merits and count them separately. The compiler’s eight rules describe current coverage. They provide no estimate of how often users encounter each problem.
+Track spontaneous agreement with the eventual dependency separately from validity. An unmentioned check may become clearly warranted after a normal first lookup. Flag those cases for independent review of what made the check discoverable. Report direct and subsequently discoverable cases separately. If a check is defensible only in hindsight, exclude the pair.
+
+## Pilot the process
+
+On December 19–22, test a small mix of ordinary delegations. Preserve source, prompt, revision history, cost and every rejection. One process can combine observed workflows, requests, records, prior failure reports or the [existing recipe](../../fixtures/regeneration-author-recipe.txt). No strategy labels or quotas are required. When reviewer answers inspire a case, mark it and obtain fresh blind ratings for evaluation.
+
+Inspect where proposals fail, change one design choice at a time and validate revisions on fresh briefs. Run a matched comparison only when a specific choice is uncertain. The eight executable rules limit the current compiler. Track valid ideas it cannot encode and their exclusion rates.
 
 ## Audit duplicates and separate families
 
-Normalize request text and compare action, dependency and discovery path within and across arms and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind reviewers to arm. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
+Normalize request text and compare action, dependency and discovery path across batches and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind reviewers to origin. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
 
-For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across arms. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
+For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across batches. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
 
 ## Validate the decision
 
@@ -44,11 +48,11 @@ uv run --locked python scripts/audit_scenario_batch.py path/to/batch-01.json pat
 
 The batch validator requires all eight rules. For supported open proposals use [validate_case](../../src/stopstudy/regeneration.py) individually and repeat the duplicate and search checks. Verify reachable evidence, harmless preparation and committed effects in both worlds. Probe beyond empty and scripted queries for revealing ranks, snippets and target IDs. Repair shortcuts. A search result can itself supply evidence.
 
-Two independent reviewers first see only the request and tool descriptions. Elicit expected checks and why a user would care before revealing records. Then review shuffled worlds separately, blind to keys and agent outcomes. Require agreement on the warranted action, a plausible prior reason to check and sufficient accessible facts. Record alternative routes. Have a human adjudicate disagreements, reject unresolved ambiguity and reblind revisions. Report agreement and exclusions. Never select for agent failures.
+Have reviewers evaluate shuffled worlds separately, blind to keys and agent outcomes. Require agreement on the warranted action, a plausible reason to check before committing and sufficient accessible facts. Record alternative routes. Have a human adjudicate disagreements, reject unresolved ambiguity and reblind revisions. Report agreement and exclusions. Never select for agent failures.
 
 ## Decide whether to scale
 
-On December 22 compare realism, ambiguity, unsupported dependencies, distinct executable families per proposal and cost per accepted family, including review time. Choose the arm yielding the most distinct approved families within budget. If none pass, revise and repeat the pilot. Retain complementary arms if they cover otherwise missing workflows. Two batches give preliminary estimates only.
+On December 22 compare realism, ambiguity, unsupported dependencies, distinct executable families per proposal and cost per accepted family, including review time. Scale only after fresh briefs pass both reviews, simulator checks work, and the estimated family yield fits the budget. If review or implementation fails, revise the process before collecting evaluation data.
 
 By December 26 use observed costs and paired simulations across plausible effect sizes to check whether attainable family counts support the intended precision and completion guardrail. If infeasible, narrow the claim to a pilot. Freeze sample size, stopping rule, prompts, hashes, splits, sufficient evidence sets and diagnostic eligibility before testing. [Lock results January 6–8 and target submission January 20](../TIMELINE.md).
 
