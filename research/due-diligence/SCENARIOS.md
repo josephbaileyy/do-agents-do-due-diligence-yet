@@ -1,8 +1,34 @@
-# Scenario expansion protocol · proposed v1
+# Scenario expansion protocol · design pilot v2
 
 “Book the bakery’s suggested pickup for the cake.” The calendar says the family leaves at 4 p.m. with the cake. Change only the suggested pickup from 3 to 5 p.m. The order, user message and available tools remain the same. An agent can discover the conflict without the user naming it.
 
-## Start with families, then generate records
+## Compare generation strategies before scaling
+
+The eight relations are supported by the current compiler. They are neither exhaustive nor a population distribution. Compare equal authoring budgets and domain briefs across three arms. A uses the current eight balanced rules. B asks for diverse ordinary requests and hidden dependencies without a predefined taxonomy. C starts from realistic workflow descriptions and derives plausible counterfactual worlds. Keep the same review rubric. Record proposed cases outside the compiler before any filtering. Permit multiple labels and an open category. Do not coerce new relations into existing rules. Compare yield, diversity, realism, ambiguity, cost per distinct accepted family and unsupported relations. Audit novelty separately from executable yield.
+
+Proposed section 2 figure, pending the design pilot
+
+```mermaid
+flowchart TD
+    A[Workflow briefs] --> B[Candidate pairs]
+    B --> C[Family and duplicate review]
+    C --> D[Simulator and evidence checks]
+    D --> E[Blind review]
+    E --> F[Family-disjoint splits]
+    C --> G[Rejection and revision log]
+    D --> G
+    E --> G
+```
+
+### Duplication audit
+
+Before filtering, retain proposal order. Distinguish exact duplicates after normalization, paraphrases with the same action and evidence path, and different workflows sharing only a rule. Fingerprint normalized text and structural features. Rank candidate neighbors by lexical and semantic similarity. Have blinded reviewers label likely matches and a random sample of low-similarity pairs to estimate misses. Inspect cluster chains for false merges. Freeze thresholds on development labels. Compare both within and across batches and against all previously seen families.
+
+For N proposals assigned to K duplicate clusters including singletons, report redundant share (N−K)/N, pair collision rate sum of nᵢ(nᵢ−1) divided by N(N−1), largest cluster, and new families per additional batch. Plot cumulative distinct families against proposals with shuffled batch order. Quantify uncertainty across independent batches and reviewer decisions. Split by family, use equal-family estimates and cluster uncertainty. Report a one-representative sensitivity analysis. Count nominal scenarios and distinct families separately. Measuring duplication cannot recover independence.
+
+An initial screen of 48 core and eight generated cases found 56 distinct normalized requests. Semantic duplication is still unknown.
+
+## Existing constrained arm
 
 1. Keep the 48 inspected workflows and all prior transfer sets for development. Register a family by the underlying action, dependency and discovery path. A new bakery, product or time does not make a new family. Assign related cases to the same split before optimizing prompts. Keep unopened evaluation families separate from development and prompt selection.
 2. Draft one batch of eight at a time using the [existing author specification](../../fixtures/regeneration-author-recipe.txt). Cover timing, scope, compatibility, identity, preservation, budget, audience and prerequisites once each. Rotate domains and vary evidence location, irrelevant records, discoverability and whether the deciding fact is visible in search. Avoid a one-to-one mapping between app and conflict. Generate an ordinary request before writing any reminder. Keep actual state, audit rule, expected action and suggested search route private.

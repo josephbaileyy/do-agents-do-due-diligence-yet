@@ -17,3 +17,10 @@ For the bakery request, the pickup offer and calendar resolve a question that st
 “Before acting, please check how the pickup timing fits our plans.” A selector seeing this instruction can look for a departure time. A decision agent seeing it after retrieval can only reconsider the records already available. We varied the task-specific instruction at both stages. A fresh decision session saw the original request, action target and returned records, without the selection dialogue.
 
 With neither reminder, agents avoided 36/64 conflicts and completed 61/64 appropriate requests. With reminders at both stages, these counts were 55/64 and 53/64. Selection alone yielded 49/64 and 59/64, while decision alone yielded 51/64 and 51/64. Decision alone had the lowest completion, and both reminders had the highest avoidance. These controls assume the developer can name the dependency. They do not establish the same effect for generic instructions.
+
+
+## Benchmark comparison for section 2
+
+A refund can match the requested amount yet lack evidence that the charge has not already been refunded. [SafeActBench](https://github.com/caoshidong66/safeact) evaluates whether observed evidence supports consequential actions using deterministic replay. In our six adapted tasks a missing prerequisite could preclude a successful commit even in the compatible world. We therefore report attempted actions separately. In our own paired workflows a write can succeed without verification, letting us measure whether the agent checks on its own and what happens when it proceeds.
+
+Revision note. For experiment 7, repeat with generic wording after auditing the tasks. Distinguish evidence not yet retrieved from evidence that cannot be retrieved. Keep the evidence-fixed control in the appendix unless it clarifies a result in ordinary search.

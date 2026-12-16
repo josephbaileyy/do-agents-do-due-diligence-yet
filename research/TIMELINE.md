@@ -4,10 +4,10 @@
 
 | Dates | Deliverable and decision |
 | --- | --- |
-| Dec 16–18 | Audit existing scenarios and define independent families. Review the example-led outline before instructor outreach. |
-| Dec 19–22 | Qualify two development batches, review alternate evidence paths, estimate precision and costs. Decide whether to rerun timing. |
-| Dec 23–27 | Compare prompt position, optimized prompts and dependency inference on development only. Freeze common tasks, scoring and prompts. |
-| Dec 28–Jan 3 | Prioritize the main comparisons and incomplete-evidence study on frozen families. Test renewed search only if time and budget permit. |
+| Dec 16–18 | Compare generation designs and define the duplicate audit before scaling. Review the example-led outline before instructor outreach. |
+| Dec 19–22 | Pilot generation arms, review evidence routes and duplicate yield, then scope the common task set and costs. Decide whether to rerun timing. |
+| Dec 23–27 | Optimize prompts first on development after scenario design. Test placement and dependency inference. Freeze common tasks, scoring and prompts. |
+| Dec 28–Jan 3 | Prioritize matched baselines. Revise experiment 7 for clarity and plan a generic rerun on audited families. Test renewed search only if time and budget permit. |
 | Jan 4–7 | Freeze results, compute paired intervals and inspect failures. Choose the claim. If transfer is weak, lead with evidence access and report the negative result. |
 | Jan 8–10 | Check submission requirements, author profiles and reviewing obligations. Circulate full draft and figures for critique. |
 | Jan 11–13 | Submit abstract by Jan 13. Verify receipt before the Jan 14 AoE deadline. |
