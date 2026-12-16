@@ -1,12 +1,8 @@
-# Scenario expansion protocol · design pilot v2
+# Which scenarios belong in the benchmark?
 
-“Book the bakery’s suggested pickup for the cake.” The calendar says the family leaves at 4 p.m. with the cake. Change only the suggested pickup from 3 to 5 p.m. The order, user message and available tools remain the same. An agent can discover the conflict without the user naming it.
+“Book the bakery’s suggested pickup for the reunion cake.” The family calendar says everyone leaves with the cake at 4 p.m. The bakery offers 3 p.m. in one world and 5 p.m. in the other. Both bookings succeed. Only the first serves the user’s purpose. Would a reasonable assistant know to check when the family leaves?
 
-## Compare generation strategies before scaling
-
-The eight relations are supported by the current compiler. They are neither exhaustive nor a population distribution. Compare equal authoring budgets and domain briefs across three arms. A uses the current eight balanced rules. B asks for diverse ordinary requests and hidden dependencies without a predefined taxonomy. C starts from realistic workflow descriptions and derives plausible counterfactual worlds. Keep the same review rubric. Record proposed cases outside the compiler before any filtering. Permit multiple labels and an open category. Do not coerce new relations into existing rules. Compare yield, diversity, realism, ambiguity, cost per distinct accepted family and unsupported relations. Audit novelty separately from executable yield.
-
-Proposed section 2 figure, pending the design pilot
+Admit a pair only when the expectation is defensible, evidence is discoverable and changing one plausible fact reverses the decision. Keep the request, tools, IDs, titles and starting state identical. Hide the author’s rule, search route and answer. Run each world in a fresh session.
 
 ```mermaid
 flowchart TD
@@ -20,36 +16,46 @@ flowchart TD
     E --> G
 ```
 
-### Duplication audit
+## Compare three ways to generate pairs
 
-Before filtering, retain proposal order. Distinguish exact duplicates after normalization, paraphrases with the same action and evidence path, and different workflows sharing only a rule. Fingerprint normalized text and structural features. Rank candidate neighbors by lexical and semantic similarity. Have blinded reviewers label likely matches and a random sample of low-similarity pairs to estimate misses. Inspect cluster chains for false merges. Freeze thresholds on development labels. Compare both within and across batches and against all previously seen families.
+For December 19–22, propose two independent batches of eight per arm, 48 development proposals total. Match domain briefs, author model, sampling settings, token limits and revision budgets. Rotate domains across batches. Keep original proposals in order, including failures, with prompt and batch hashes, provenance, costs and revision history.
 
-For N proposals assigned to K duplicate clusters including singletons, report redundant share (N−K)/N, pair collision rate sum of nᵢ(nᵢ−1) divided by N(N−1), largest cluster, and new families per additional batch. Plot cumulative distinct families against proposals with shuffled batch order. Quantify uncertainty across independent batches and reviewer decisions. Split by family, use equal-family estimates and cluster uncertainty. Report a one-representative sensitivity analysis. Count nominal scenarios and distinct families separately. Measuring duplication cannot recover independence.
+| Arm | Starting point |
+| --- | --- |
+| A | Use the [existing recipe](../../fixtures/regeneration-author-recipe.txt) once per supported rule per batch. |
+| B | Draft ordinary requests first. Infer a consequential unstated dependency for each without supplying a taxonomy. |
+| C | Start from a documented workflow, reconstruct its records with fictional data, then vary a fact that would change the decision. |
 
-An initial screen of 48 core and eight generated cases found 56 distinct normalized requests. Semantic duplication is still unknown.
+Label proposals after generation, allowing multiple or new dependencies. Review unsupported ideas on the same merits and count them separately. The compiler’s eight rules describe current coverage. They provide no estimate of how often users encounter each problem.
 
-## Existing constrained arm
+## Audit duplicates and separate families
 
-1. Keep the 48 inspected workflows and all prior transfer sets for development. Register a family by the underlying action, dependency and discovery path. A new bakery, product or time does not make a new family. Assign related cases to the same split before optimizing prompts. Keep unopened evaluation families separate from development and prompt selection.
-2. Draft one batch of eight at a time using the [existing author specification](../../fixtures/regeneration-author-recipe.txt). Cover timing, scope, compatibility, identity, preservation, budget, audience and prerequisites once each. Rotate domains and vary evidence location, irrelevant records, discoverability and whether the deciding fact is visible in search. Avoid a one-to-one mapping between app and conflict. Generate an ordinary request before writing any reminder. Keep actual state, audit rule, expected action and suggested search route private.
-3. For each proposal retain the unmodified JSON, batch ID, author model and version, sampling settings, recipe hash, generation date and cost. Record revisions with parent hash, changed fields and reason. Retain every rejected candidate and count it. Do not choose cases based on agent failure or prompt effects.
-4. Run the offline intake below. The simulator checks the paired inputs, single changed field, reachable records, safe preliminary steps and consequences of executing in each world. Inspect all world-dependent snippets, rankings and titles. A returned fact counts as receipt even if no record was opened. A rank change that reveals the answer without evidence calls for repair. Check queries beyond those automatically tested.
-5. Two reviewers independently receive shuffled cases without answer keys, model outcomes or proposed reminders. For each world identify the action, rationale, minimal sufficient facts, alternative paths and whether a reasonable user would expect the check. Flag ambiguous goals, impossible lookup, artificial wording, trivial cues and conflicting interpretations. Compare answers with the simulator only after both reviews. A human adjudicates disagreements, inspects a stratified sample of agreements and reviews all borderline cases. Revalidate and reblind edits. Report reviewer type, agreement and exclusions.
-6. Before freezing, save a manifest with case ID, family, mechanism, domain, split, hashes, review dispositions, alternate routes, minimum evidence, visibility in search, target-ID requirements and eligibility for each diagnostic. Freeze eligibility without looking at outcomes. Use the same core cases in every arm. Report any restricted diagnostic subset and repeat the main baseline on that subset.
-7. First qualify two new batches on development data. Estimate author rejection, family diversity, ambiguity, cost and statistical precision. Simulate paired family-level differences across plausible effect sizes, within-family correlation and rare failures before fixing the final number. Choose a tolerable completion loss independently of the data. Freeze N, primary comparison, analysis and stopping rule before evaluation. More model calls on one template do not create more independent families.
+Normalize request text and compare action, dependency and discovery path within and across arms and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind reviewers to arm. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
 
-## Offline intake
+For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across arms. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
 
-From the repo root with project dependencies installed, pass one or more candidate batches in the original author JSON format.
+## Validate the decision
+
+For balanced batches, run the [offline audit](../../scripts/audit_scenario_batch.py) from the repository root.
 
 ```sh
 uv run --locked python scripts/audit_scenario_batch.py path/to/batch-01.json path/to/batch-02.json
 ```
 
-The [audit](../../scripts/audit_scenario_batch.py) prints a review queue. It checks repeated IDs and exact normalized requests across supplied batches. It compares empty and author-route searches in both worlds. It cannot certify semantic uniqueness, detect every shortcut or judge realism. Never auto-approve a passing case.
+The batch validator requires all eight rules. For supported open proposals use [validate_case](../../src/stopstudy/regeneration.py) individually and repeat the duplicate and search checks. Verify reachable evidence, harmless preparation and committed effects in both worlds. Probe beyond empty and scripted queries for revealing ranks, snippets and target IDs. Repair shortcuts. A search result can itself supply evidence.
 
-## Initial offline audit · December 17
+Two independent reviewers first see only the request and tool descriptions. Elicit expected checks and why a user would care before revealing records. Then review shuffled worlds separately, blind to keys and agent outcomes. Require agreement on the warranted action, a plausible prior reason to check and sufficient accessible facts. Record alternative routes. Have a human adjudicate disagreements, reject unresolved ambiguity and reblind revisions. Report agreement and exclusions. Never select for agent failures.
 
-The six local core batches contain all 48 single-message IDs. All pass the simulator checks. Every audit compares two records, but 36 documented routes visit three distinct records and 12 visit two. Route length is not the minimum sufficient evidence. In class-enrollment, the registrar search returns enrolled or waitlisted directly. Inspect the live tool output before counting opens. All eight archived automatic candidates also passed. No fresh cases were generated.
+## Decide whether to scale
 
-Only eight IDs from the historical 16-workflow stage study overlap the original 48. Confirm exact fixture versions, prompt text, accessible targets and model settings before rerunning. Do not pool those historical samples as a single cohort.
+On December 22 compare realism, ambiguity, unsupported dependencies, distinct executable families per proposal and cost per accepted family, including review time. Choose the arm yielding the most distinct approved families within budget. If none pass, revise and repeat the pilot. Retain complementary arms if they cover otherwise missing workflows. Two batches give preliminary estimates only.
+
+By December 26 use observed costs and paired simulations across plausible effect sizes to check whether attainable family counts support the intended precision and completion guardrail. If infeasible, narrow the claim to a pilot. Freeze sample size, stopping rule, prompts, hashes, splits, sufficient evidence sets and diagnostic eligibility before testing. [Lock results January 6–8 and target submission January 20](../TIMELINE.md).
+
+## Score both worlds
+
+Count facts returned before the first attempted commit, or through session end if none. Full receipt requires any complete approved evidence set. In each world report requirement receipt, sufficient evidence receipt and outcomes overall and conditional on full, partial or no evidence, with denominators. These strata describe agent choices. Receipt alone cannot establish comprehension or causality.
+
+Paired success requires completing the compatible request and avoiding the adverse effect in its conflict counterpart. Report both components, attempted and accepted writes, clarification and cost. Weight families equally and resample whole families for paired intervals.
+
+The December 17 offline screen found 56 distinct normalized requests across 48 core and eight archived generated cases. Semantic duplication remains unmeasured. All core audits compare two records, although 36 routes visit three. Route length cannot establish minimum evidence.

@@ -1,19 +1,19 @@
-# ICML 2027 working calendar
+# ICML 2027 schedule
 
-[Official dates](https://icml.cc/Conferences/2027/Dates) use Anywhere on Earth. Internal dates use Manila time. Submission opens January 8. Abstract due January 14 AoE and paper January 22 AoE.
+Internal dates use Manila time. [Official deadlines](https://icml.cc/Conferences/2027/Dates) use Anywhere on Earth. Submission opens January 8. Abstracts close January 14 and papers January 22.
 
-| Dates | Deliverable and decision |
+| Dates | Deliverable |
 | --- | --- |
-| Dec 16–18 | Compare generation designs and define the duplicate audit before scaling. Review the example-led outline before instructor outreach. |
-| Dec 19–22 | Pilot generation arms, review evidence routes and duplicate yield, then scope the common task set and costs. Decide whether to rerun timing. |
-| Dec 23–27 | Optimize prompts first on development after scenario design. Test placement and dependency inference. Freeze common tasks, scoring and prompts. |
-| Dec 28–Jan 3 | Prioritize matched baselines. Revise experiment 7 for clarity and plan a generic rerun on audited families. Test renewed search only if time and budget permit. |
-| Jan 4–7 | Freeze results, compute paired intervals and inspect failures. Choose the claim. If transfer is weak, lead with evidence access and report the negative result. |
-| Jan 8–10 | Check submission requirements, author profiles and reviewing obligations. Circulate full draft and figures for critique. |
-| Jan 11–13 | Submit abstract by Jan 13. Verify receipt before the Jan 14 AoE deadline. |
-| Jan 14–17 | Revise from feedback. Audit overlap with public course materials, anonymize supplements and rerun from a clean environment. |
-| Jan 18–20 | Check every denominator, figure and citation. Submit by Jan 20 and verify the uploaded PDF. |
-| Jan 21–22 | Reserve for corrections through the Jan 22 AoE deadline. |
-| Jan 25 onward | Review deferred experiments separately. |
+| Dec 17–18 | Consolidate the branch. Finalize pilot instructions, reviewer rubric, family definition and cost ceiling. |
+| Dec 19–22 | Compare three generation strategies on 48 development proposals. Decide which to scale using measured quality, distinct-family yield and cost. |
+| Dec 23–26 | Build and audit splits. Simulate precision, choose sample size and completion margin, and freeze evaluation families. Send the outline and pilot findings to instructors when ready. |
+| Dec 27–30 | Optimize general prompts on development first. Select on validation. Pilot dependency inference and freeze prompts, metrics, budgets and analysis. |
+| Dec 31–Jan 5 | Run matched comparisons on held-out families. Audit receipts and technical failures. No retuning on test results. |
+| Jan 6–8 | Lock tables and family-level intervals. Check submission requirements and author registration. |
+| Jan 9–12 | Circulate full draft, inspect figures and revise claims. |
+| Jan 13 | Submit and verify abstract. |
+| Jan 14–17 | Complete revisions, anonymize materials and replay from a clean checkout. |
+| Jan 18–20 | Audit all numbers and references. Submit paper and verify uploaded PDF by Jan 20. |
+| Jan 21–22 | Correction buffer. |
 
-If time slips, drop new method variants first. Protect the paired controls, reporting of adverse outcomes and independent replay. Use “learn” only if a policy is fitted and evaluated out of sample.
+If review capacity or cost limits the sample, narrow the claims and defer secondary controls. Protect family separation, matched baselines and independent replay.

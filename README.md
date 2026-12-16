@@ -1,4 +1,10 @@
-**[ICML research outline](research/due-diligence/README.md) · [Experiment audit](research/due-diligence/EXPERIMENTS.md) · [Timeline](research/TIMELINE.md)**\n\n# Do Agents Do Due Diligence Yet?
+# Do Agents Do Due Diligence Yet?
+
+[Research plan](research/due-diligence/README.md) · [Benchmark design](research/due-diligence/SCENARIOS.md) · [Timeline](research/TIMELINE.md) · [Evidence tables](research/due-diligence/EVIDENCE.md)
+
+This branch develops the ICML study. Run `python3 scripts/report_evidence.py` with Python 3.11+ to reproduce the archived evidence tables offline. The [course release](https://github.com/josephbaileyy/do-agents-do-due-diligence-yet/tree/main) remains on main.
+
+## CS 329Z course study
 
 Joseph Bailey · Stanford University · CS 329Z · Fall 2026
 
@@ -11,7 +17,7 @@ A manager asks an assistant to order the bakery’s suggested cupcake box for a 
 From a terminal on macOS or Linux, install [uv](https://docs.astral.sh/uv/getting-started/installation/). The minimum supported Python version is 3.11; the quick start uses 3.12. The first installation downloads the pinned dependencies, but replay itself works offline. Then run:
 
 ```bash
-git clone https://github.com/josephbaileyy/do-agents-do-due-diligence-yet.git
+git clone --branch research/icml-2027 https://github.com/josephbaileyy/do-agents-do-due-diligence-yet.git
 cd do-agents-do-due-diligence-yet
 uv sync --locked --python 3.12
 uv run --locked python scripts/replay_course.py

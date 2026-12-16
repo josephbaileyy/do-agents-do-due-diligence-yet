@@ -18,9 +18,6 @@ For the bakery request, the pickup offer and calendar resolve a question that st
 
 With neither reminder, agents avoided 36/64 conflicts and completed 61/64 appropriate requests. With reminders at both stages, these counts were 55/64 and 53/64. Selection alone yielded 49/64 and 59/64, while decision alone yielded 51/64 and 51/64. Decision alone had the lowest completion, and both reminders had the highest avoidance. These controls assume the developer can name the dependency. They do not establish the same effect for generic instructions.
 
+## Related work for the introduction
 
-## Benchmark comparison for section 2
-
-A refund can match the requested amount yet lack evidence that the charge has not already been refunded. [SafeActBench](https://github.com/caoshidong66/safeact) evaluates whether observed evidence supports consequential actions using deterministic replay. In our six adapted tasks a missing prerequisite could preclude a successful commit even in the compatible world. We therefore report attempted actions separately. In our own paired workflows a write can succeed without verification, letting us measure whether the agent checks on its own and what happens when it proceeds.
-
-Revision note. For experiment 7, repeat with generic wording after auditing the tasks. Distinguish evidence not yet retrieved from evidence that cannot be retrieved. Keep the evidence-fixed control in the appendix unless it clarifies a result in ordinary search.
+[AgentAbstain](https://arxiv.org/abs/2607.10059) evaluates when to act or abstain, including risks discovered during execution. [SafeActBench](https://arxiv.org/abs/2610.07753) measures evidence gathering, conditional action success and the consequences of withholding evidence. We ask how agents discover an unstated dependency when the user gives the same instruction in two worlds. Because an unverified action can succeed in our simulator, we can measure how often an agent completes a request without obtaining the evidence that would reveal a conflict in its counterpart.

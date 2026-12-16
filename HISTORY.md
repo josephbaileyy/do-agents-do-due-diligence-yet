@@ -2,9 +2,7 @@
 
 The course submission is [Do Agents Do Due Diligence Yet?](README.md). The following are separate experiments and earlier drafts, not its main evaluation.
 
-
-
-The [earlier one-message draft](report/icml2027.pdf) and [research roadmap](report/icml2027-research-roadmap.md) cover the broader project. The [project record](results/diligence-project/PROGRESS.md) documents the new experiments, and the [offline replay bundle](results/diligence-replay.zip) includes the receipts, figures and replay commands.
+The [earlier one-message draft](report/icml2027.pdf) and [archived planning notes](https://github.com/josephbaileyy/do-agents-do-due-diligence-yet/tree/9dcb741ee4e9c98e267bbc0e0353380900e0262a/report) cover the broader project. The [project record](results/diligence-project/PROGRESS.md) documents the new experiments, and the [offline replay bundle](results/diligence-replay.zip) includes the receipts, figures and replay commands.
 
 The [matched-read study](results/diligence-project/matched-read/readout.md) compares agent-selected and preselected record pairs. Its [replay bundle](results/diligence-matched-read-replay.zip) covers the two-record preview experiment.
 
