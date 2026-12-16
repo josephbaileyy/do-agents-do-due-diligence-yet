@@ -1,4 +1,4 @@
-# Do Agents Do Due Diligence Yet?
+**[Beyond Verification · research outline](research/grounded-action/README.md)**\n\n# Do Agents Do Due Diligence Yet?
 
 Joseph Bailey · Stanford University · CS 329Z · Fall 2026
 
