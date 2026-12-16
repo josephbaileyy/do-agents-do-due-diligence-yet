@@ -4,10 +4,10 @@
 
 | Dates | Deliverable and decision |
 | --- | --- |
-| Dec 16–18 | Reconcile local research files with GitHub in a clean checkout. Replay course results and trace each proposed figure to its run. Review the three-section outline before contacting instructors. |
-| Dec 19–22 | Map reused workflow families, inspect the nine evidence-present violations, check alternative sources, estimate precision and API cost. Decide whether fresh transfer is feasible. |
-| Dec 23–27 | Pilot on development cases only. Freeze arms, completion margin, grader, exclusions, budget and analysis. Draft introduction and methods. |
-| Dec 28–Jan 3 | Test the second lookup against a matched control only if independent families and budget are available. Keep a failure log. |
+| Dec 16–18 | Audit existing scenarios and define independent families. Review the example-led outline before instructor outreach. |
+| Dec 19–22 | Qualify two development batches, review alternate evidence paths, estimate precision and costs. Decide whether to rerun timing. |
+| Dec 23–27 | Compare prompt position, optimized prompts and dependency inference on development only. Freeze common tasks, scoring and prompts. |
+| Dec 28–Jan 3 | Prioritize the main comparisons and incomplete-evidence study on frozen families. Test renewed search only if time and budget permit. |
 | Jan 4–7 | Freeze results, compute paired intervals and inspect failures. Choose the claim. If transfer is weak, lead with evidence access and report the negative result. |
 | Jan 8–10 | Check submission requirements, author profiles and reviewing obligations. Circulate full draft and figures for critique. |
 | Jan 11–13 | Submit abstract by Jan 13. Verify receipt before the Jan 14 AoE deadline. |
