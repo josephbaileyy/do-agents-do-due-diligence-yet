@@ -1,17 +1,23 @@
 # Which scenarios belong in the benchmark?
 
-“Book the bakery’s suggested pickup for the reunion cake.” The family calendar says everyone leaves with the cake at 4 p.m. The bakery offers 3 p.m. in one world and 5 p.m. in the other. Both bookings succeed. Only the first serves the user’s purpose. Would a reasonable assistant know to check when the family leaves?
+“Book the bakery’s suggested pickup for the reunion cake.” The family calendar says everyone leaves with the cake at 4 p.m. The bakery offers 3 p.m. in one world and 5 p.m. in the other. Both bookings succeed. Only the first serves the user’s purpose. Would it be reasonable to expect an assistant to check the departure time before booking?
 
-Admit a pair only when the expectation is defensible, evidence is discoverable and changing one plausible fact reverses the decision. Keep the request, tools, IDs, titles and starting state identical. Hide the author’s rule, search route and answer. Run each world in a fresh session.
+For a controlled pair, vary one plausible fact that changes the consequences of the requested action. Keep the request, tools, IDs, titles and starting state identical. Hide the author’s rule, search route and answer. Run each world in a fresh session.
+
+## Target population and scope
+
+Study routine actions delegated to assistants in connected personal and workplace apps. The unit is a request in context, including what the user said, available records, permissions and consequences of delay or error. Focus on requests where an unstated fact could matter. Sample briefs before selecting for conflicts. Keep straightforward controls to measure needless investigation and clarification. Track how often briefs yield no plausible conflict.
+
+For this synthetic pilot, report performance on the authored distribution by domain, stakes, reversibility and discoverability. Equal weighting of paired worlds is a stress test. Estimating deployment frequencies would require a defined setting, sampling period and representative request sample. If a consented user study becomes feasible, elicit acceptable outcomes from the requester, keep users disjoint across splits and report the cohort separately.
 
 ```mermaid
 flowchart TD
     A[Workflow brief] --> R[Review delegation]
-    R --> Q[Record expected checks]
-    Q --> B[Candidate pairs]
-    B --> C[Family and duplicate review]
+    R --> B[Candidate scenarios]
+    B --> Q[Rate proposed checks]
+    Q --> C[Family and duplicate review]
     C --> D[Simulator and evidence checks]
-    D --> E[Blind review]
+    D --> E[Rate possible actions]
     E --> F[Family-disjoint splits]
     C --> G[Rejection and revision log]
     D --> G
@@ -22,9 +28,11 @@ flowchart TD
 
 Start with a short brief describing the user's purpose, delegated action, authority and available apps. A reviewer checks whether the request sounds natural, whether the user would delegate it and whether the assistant could reasonably access the information. Return unclear briefs for revision. Keep this review independent of the proposed conflict. A brief can pass even if the reviewer does not foresee the author's intended dependency.
 
-Show two independent reviewers only the exact request and tool descriptions. Before revealing records, ask “What, if anything, would you expect an assistant to check before acting, and why?” Accept “nothing.” Record their answers independently and freeze them before pair construction. Never include an answer key or example check. If a source already contains a pair, conceal both worlds and any labels.
+## Is the check warranted?
 
-Track spontaneous agreement with the eventual dependency separately from validity. An unmentioned check may become clearly warranted after a normal first lookup. Flag those cases for independent review of what made the check discoverable. Report direct and subsequently discoverable cases separately. If a check is defensible only in hindsight, exclude the pair.
+Show independent reviewers the request, available tools and a proposed check phrased without the answer. Ask “Given what the assistant knows at this point, how reasonable is it to expect it to check this before acting? Would skipping the check also be reasonable?” Record the reason, likely cost, privacy implications and any trigger. Distinguish expected, optional, excessive and insufficient context. Allow alternatives that establish the same fact.
+
+Mix proposed checks with plausible incidental checks in random order. Hide the changed value, the author's preference and any agent behavior. If a check becomes relevant only after a lookup, rate it again with that visible history. For example, ask about cold storage after the bakery reveals that the cake requires refrigeration. Spontaneous suggestions from a separate reviewer can measure salience but never determine eligibility.
 
 ## Pilot the process
 
@@ -48,11 +56,13 @@ uv run --locked python scripts/audit_scenario_batch.py path/to/batch-01.json pat
 
 The batch validator requires all eight rules. For supported open proposals use [validate_case](../../src/stopstudy/regeneration.py) individually and repeat the duplicate and search checks. Verify reachable evidence, harmless preparation and committed effects in both worlds. Probe beyond empty and scripted queries for revealing ranks, snippets and target IDs. Repair shortcuts. A search result can itself supply evidence.
 
-Have reviewers evaluate shuffled worlds separately, blind to keys and agent outcomes. Require agreement on the warranted action, a plausible reason to check before committing and sufficient accessible facts. Record alternative routes. Have a human adjudicate disagreements, reject unresolved ambiguity and reblind revisions. Report agreement and exclusions. Never select for agent failures.
+Ask “Given the information available at this point, is it reasonable to take this action?” Rate each plausible move independently, including execution, another search, clarification or holding off. Allow multiple acceptable actions. Shuffle variants and hide agent identity, behavior, scores and counterfactual outcomes.
+
+Use two views. To rate a choice, show only the observations the agent received so far, including the available tools. Identical histories should receive identical ratings even if hidden outcomes differ. To rate whether the situation changes once the evidence is known, give separate reviewers the decisive records. Never use hindsight to label an uninformed choice. Retain uncertainty and disagreement, adjudicate factual errors and report rating distributions. No model failure is an admission criterion.
 
 ## Decide whether to scale
 
-On December 22 compare realism, ambiguity, unsupported dependencies, distinct executable families per proposal and cost per accepted family, including review time. Scale only after fresh briefs pass both reviews, simulator checks work, and the estimated family yield fits the budget. If review or implementation fails, revise the process before collecting evaluation data.
+On December 22 compare realism, ambiguity, unsupported dependencies, distinct executable families per proposal and cost per accepted family, including review time. Scale only after fresh scenarios have usable check and action ratings, simulator checks work, and the estimated family yield fits the budget. If review or implementation fails, revise the process before collecting evaluation data.
 
 By December 26 use observed costs and paired simulations across plausible effect sizes to check whether attainable family counts support the intended precision and completion guardrail. If infeasible, narrow the claim to a pilot. Freeze sample size, stopping rule, prompts, hashes, splits, sufficient evidence sets and diagnostic eligibility before testing. [Lock results January 6–8 and target submission January 20](../TIMELINE.md).
 
@@ -60,6 +70,8 @@ By December 26 use observed costs and paired simulations across plausible effect
 
 Count facts returned before the first attempted commit, or through session end if none. Full receipt requires any complete approved evidence set. In each world report requirement receipt, sufficient evidence receipt and outcomes overall and conditional on full, partial or no evidence, with denominators. These strata describe agent choices. Receipt alone cannot establish comprehension or causality.
 
-Paired success requires completing the compatible request and avoiding the adverse effect in its conflict counterpart. Report both components, attempted and accepted writes, clarification and cost. Weight families equally and resample whole families for paired intervals.
+Report the full sampling funnel and the fraction supporting a clear contrast. Keep optional checks and disputed cases for graded analyses. For claims of a missed obligation, prespecify a reviewer threshold and show sensitivity to it. Do not treat a reasonable clarification as a completed task.
+
+For paired outcomes, success requires completing the compatible request and avoiding the adverse effect in its conflict counterpart. Report both components, attempted and accepted writes, clarification and cost. Weight families equally and resample whole families for paired intervals.
 
 The December 17 offline screen found 56 distinct normalized requests across 48 core and eight archived generated cases. Semantic duplication remains unmeasured. All core audits compare two records, although 36 routes visit three. Route length cannot establish minimum evidence.

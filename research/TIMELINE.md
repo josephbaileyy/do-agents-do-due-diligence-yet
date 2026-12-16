@@ -5,7 +5,7 @@ Internal dates use Manila time. [Official deadlines](https://icml.cc/Conferences
 | Dates | Deliverable |
 | --- | --- |
 | Dec 17–18 | Consolidate the branch. Finalize pilot instructions, reviewer rubric, family definition and cost ceiling. |
-| Dec 19–22 | Pilot brief review and blind elicitation. Revise the generation process, then check a fresh batch before scaling. |
+| Dec 19–22 | Pilot brief review and independent ratings of checks and actions. Revise the generation process, then check a fresh batch before scaling. |
 | Dec 23–26 | Build and audit splits. Simulate precision, choose sample size and completion margin, and freeze evaluation families. Send the outline and pilot findings to instructors when ready. |
 | Dec 27–30 | Optimize general prompts on development first. Select on validation. Pilot dependency inference and freeze prompts, metrics, budgets and analysis. |
 | Dec 31–Jan 5 | Run matched comparisons on held-out families. Audit receipts and technical failures. No retuning on test results. |
