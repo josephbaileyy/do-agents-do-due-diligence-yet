@@ -4,9 +4,15 @@
 
 ## Proposed appendix · Does workspace context help?
 
-Compare direct and workspace-first generation under a common total budget. Only step 1 changes. Reuse the same review, duplication, simulation and split rules. Count authoring, context, validation, revision and human time. Report cost per distinct accepted family, with workspace-clustered uncertainty. Separately isolate context by generating goals once, then randomizing access to extra records with the same requester prompt. This answers a different question from comparing end-to-end cost.
+Compare direct and workspace-first generation under a common total budget. Only step 1 changes. Reuse the same review, duplication, simulation and split rules. Count authoring, context, validation and revision costs. Report cost per distinct accepted family, with workspace-clustered uncertainty. Separately isolate context by generating goals once, then randomizing access to extra records with the same requester prompt. This answers a different question from comparing end-to-end cost.
 
-## What would establish resemblance?
+## Possible appendix · External references
+
+- **Request distributions.** [MyPCBench](https://github.com/ljang0/MyPCBench) adapts 184 personal requests to one simulated persona. [RealClawBench](https://realclawbench.github.io/) reconstructs 281 developer-agent tasks. Compare topic, action and context characteristics within matched domains. Neither release supplies an unbiased sample of everyday delegation. Wording may reflect rewriting.
+- **Behavioral transfer.** Screen both suites for sandboxed writes, pre-action observations, resettable state and an independently verifiable outcome. Repeat frozen prompt arms on eligible tasks. Native task success can support a completion comparison. Paired avoidance requires constructing and validating a conflicting counterpart. Report the adaptation and selection fraction.
+- **Future work.** Independent human review and a representative deployment sample fall outside the present study. No external transfer has been measured.
+
+## Future work · Population-level resemblance
 
 1. Define a concrete reference population, for example eligible first-turn delegation requests in one calendar and email product over a specified month. Sample users and then requests before screening for omissions. For an external check, use an independent consented sample with context and requester expectations where available. Hold it out from generation and prompt selection.
 2. Show anonymized requests in randomized order to blinded reviewers under matched information. Compare naturalness, authority, action type, stakes, reversibility, and spontaneous checks. Report raw and accepted synthetic sets separately. With text alone, limit the claim to wording and apparent tasks.

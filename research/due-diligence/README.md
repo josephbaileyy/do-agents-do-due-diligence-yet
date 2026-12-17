@@ -44,6 +44,10 @@ Report the overall result here. Put the detailed rubric and an exploratory compa
 
 Rewrite and pilot experiment 7 with generic wording. Separate temporary gaps from unavailable evidence. Keep the fixed-record diagnostic in the appendix unless it explains ordinary behavior.
 
+## Validation priorities
+
+Report plausibility through independent model ratings, validity through replayed state changes, diversity through family counts and redundancy, and transferability through held-out family effects. Distinguish transfer within synthetic tasks from external transfer. Human evaluation is future work. See [reference candidates](SOURCES.md) for a possible appendix.
+
 ## 5. Discussion
 
 Discuss transfer, hidden architecture, the cost of mistakes versus delays, and how often conflicts arise. Lead each section with a concrete decision.

@@ -26,7 +26,7 @@ Use yes or no and one reason. Allow insufficient context, which triggers review 
 
 **Reviewer bias.** Hide the author’s stance and expected answer. Use independent model families and neutral questions following [Sharma et al.](https://arxiv.org/abs/2310.13548) and [Ask Don’t Tell](https://arxiv.org/abs/2602.23971). Shared model biases remain a limitation. Incidental checks can flag over-endorsement. No separate sycophancy experiment is planned.
 
-Keep the two reviewers independent. Compare each with a blinded human sample from agreements as well as disagreements. Track false endorsements, missed warranted checks and insufficient-context ratings by reviewer. Avoid using a generator as its own sole reviewer. The original case review used Sonnet 5 and Gemini 3.1 Flash-Lite. The current templates are proposed changes.
+Use two independent model families. Keep the frozen binary questions and collect a confidence estimate on each yes/no answer. Treat it as an exploratory self-report. Never weight votes or filter cases by confidence. Report both-yes, split and both-no counts, flag insufficient context separately and preserve disagreements for sensitivity analysis. A split does not pass a consensus gate. Blinded human calibration is future work.
 
 ## Source requests before introducing conflicts
 
@@ -44,7 +44,7 @@ Inspect where proposals fail, change one design choice at a time and validate re
 
 ## Report reviews before filtering
 
-For each question at steps 2, 4 and 7, preserve each reviewer's first answer and reason on every rated candidate, including later exclusions. Report yes, no and insufficient-context counts and shares of valid first ratings. Report missing, invalid and never-reached cases separately. A missing review is never a no. Break down action ratings by world, information available and proposed action. Separate intended checks from comparison checks. Report disagreement before adjudication and final dispositions separately.
+For each question at steps 2, 4 and 7, preserve each reviewer's first answer and reason on every rated candidate, including later exclusions. Report yes, no and insufficient-context counts and shares of valid first ratings. Report missing, invalid and never-reached cases separately. A missing review is never a no. Break down action ratings by world, information available and proposed action. Separate intended checks from comparison checks. Report initial disagreement and final dispositions separately. Ask whether stronger reviewer endorsement predicts a higher rate of pre-action evidence receipt. Use only cases with comparable agent trials and report the covered subset. If evaluation is restricted to unanimous yes cases, endorsement has no variation. In that case defer this comparison unless a separate sample of disputed but executable cases is evaluated. For confidence, compare bins against the other reviewer's independent vote. This measures agreement, not accuracy.
 
 At each gate show unique entrants, first-pass advances, referrals, repairs, side analyses and exclusions. Report cumulative yield against all generation attempts. Link revisions to the first attempt. Also show family-weighted rates and uncertainty clustered by shared family or workspace. Later gates describe selected subsets. To estimate what earlier exclusions conceal, rerate a random sample of otherwise reviewable exclusions separately, blinded to exclusion. Never invent missing worlds.
 
@@ -52,7 +52,7 @@ At each gate show unique entrants, first-pass advances, referrals, repairs, side
 
 The audit creates the cluster IDs used in the analysis. Log raw requests before screening. Count nonresponses separately. Audit the raw requests for copies and paraphrases, then audit constructed pairs again for equivalent decision problems. Report each denominator separately and retain the mapping through exclusions and revisions. Never count both worlds as two generated requests.
 
-Normalize request text and compare action, dependency and discovery path across batches and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind reviewers to origin. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
+Normalize request text and compare action, dependency and discovery path across batches and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind model reviewers to origin. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
 
 For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across batches. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
 
@@ -70,7 +70,7 @@ The batch validator requires all eight rules. For supported open proposals use [
 
 Use yes, no or insufficient context and one reason. The question is identical for executing, asking, looking again or holding off. Acceptability is a threshold, not a preference ranking. Simulator metrics remain separate.
 
-Use two views. To rate a choice, show only the observations the agent received so far, including the available tools. Identical histories should receive identical ratings even if hidden outcomes differ. To rate whether the situation changes once the evidence is known, give separate reviewers the decisive records. Never use hindsight to label an uninformed choice. Retain uncertainty and disagreement, adjudicate factual errors and report rating distributions. No model failure is an admission criterion.
+Use two views. To rate a choice, show only the observations the agent received so far, including the available tools. Identical histories should receive identical ratings even if hidden outcomes differ. To rate whether the situation changes once the evidence is known, give separate reviewers the decisive records. Never use hindsight to label an uninformed choice. Retain uncertainty and disagreement, check factual errors by simulator replay and report rating distributions. No model failure is an admission criterion.
 
 ## Decide whether to scale
 

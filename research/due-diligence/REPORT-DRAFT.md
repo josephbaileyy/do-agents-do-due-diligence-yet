@@ -38,6 +38,6 @@ We aim to cover varied, plausible uses of agents. Our constructed scenarios do n
 
 ## Proposed reviewer methods and limitation
 
-Following work on sycophancy ([Sharma et al.](https://arxiv.org/abs/2310.13548), [Ask Don't Tell](https://arxiv.org/abs/2602.23971)), we use neutral questions that omit the author’s opinion. Reviewers from different model families assess each case independently. Shared biases may still affect their judgments.
+Following work on sycophancy ([Sharma et al.](https://arxiv.org/abs/2310.13548), [Ask Don't Tell](https://arxiv.org/abs/2602.23971)), we use neutral questions that omit the author’s opinion. Reviewers from different model families assess each case independently. Shared biases may still affect their judgments. Future work could compare these ratings with independent human judgments.
 
 ![Illustrative benchmark pipeline and bakery example](pipeline.svg)
