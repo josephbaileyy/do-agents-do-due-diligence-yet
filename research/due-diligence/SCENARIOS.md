@@ -12,23 +12,27 @@ For this synthetic pilot, report performance on the authored distribution by dom
 
 ![Proposed workflow alongside an illustrative bakery booking](pipeline.svg)
 
-Replace the illustration with an audited pilot example before submission. No review results are implied.
+[Exact prompt templates, example inputs, outputs and pass conditions](PROMPTS.md). The figure summarizes the cards. Replace the illustration with a reviewed pilot case before submission.
 
-## Review the delegation before building the pair
+## Review the request
 
 Start with a short brief describing the user's purpose, delegated action, authority and available apps. A reviewer checks whether the request sounds natural, whether the user would delegate it and whether the assistant could reasonably access the information. Return unclear briefs for revision. Keep this review independent of the proposed conflict. A brief can pass even if the reviewer does not foresee the author's intended dependency.
 
 ## Is the check warranted?
 
-Show independent reviewers the request, available tools and a proposed check phrased without the answer. Ask “Given what the assistant knows at this point, how reasonable is it to expect it to check this before acting? Would skipping the check also be reasonable?” Record the reason, likely cost, privacy implications and any trigger. Distinguish expected, optional, excessive and insufficient context. Allow alternatives that establish the same fact.
+Use the same neutral [check question](PROMPTS.md) for every proposed check. Allow alternative sources, record the likely cost and privacy implications, and rate a newly relevant check again after the triggering observation. An unaided suggestion measures salience, not eligibility.
 
-**Sycophancy guard for LLM reviewers.** Mix proposed checks with plausible incidental checks in random order. Hide the changed value, the author's preference and any agent behavior. If a check becomes relevant only after a lookup, rate it again with that visible history. For example, ask about cold storage after the bakery reveals that the cake requires refrigeration. Independent unaided suggestions measure salience. Comparison items flag indiscriminate agreement. To test sycophancy specifically, randomly tell separate reviewer sessions that a proposer favors or opposes the same check, or give no stance. Hold evidence and wording fixed otherwise. Estimate the paired endorsement shift. Use only neutral ratings for eligibility. Report this as a proposed control until tested.
+**Reviewer bias.** Hide the answer, author opinion, paired world and model behavior. Ask a direct question rather than stating what the author believes. Randomize cards and include plausible incidental checks to detect indiscriminate endorsement. [Sharma et al.](https://arxiv.org/abs/2310.13548) and [Ask don't tell](https://arxiv.org/abs/2602.23971) motivate this precaution. Neither validates this rubric for our reviewers. Treat residual framing bias as a limitation. Only if calibration warrants it, compare a small set of identical cards with opposing author opinions in separate sessions. Exclude those ratings from admission decisions.
+
+Keep the two reviewers independent. Compare each with a blinded human sample from agreements as well as disagreements. Track false endorsements, missed warranted checks and insufficient-context ratings by reviewer. Avoid using a generator as its own sole reviewer. The original case review used Sonnet 5 and Gemini 3.1 Flash-Lite. The current templates are proposed changes.
 
 ## Source requests before introducing conflicts
 
-Pilot natural delegation inside fictional workspaces. Give a requester an inbox, calendar and ordinary goals. Let them learn the context and then delegate in their own words. Avoid suggesting an omission. Freeze the message before asking what they assumed, where it was documented and what alternatives they would accept. For feasibility, compare with model-authored requests from the same briefs. Track origin and keep human and synthetic results separate. Check research requirements before recruiting anyone.
+Start with a low-cost model and a matched pilot. Use six fictional settings and four ordinary goals per setting. Generate one request per goal under two conditions. The direct condition sees a short situation. The immersive condition sees the same situation plus reusable calendar, inbox and app records. Keep the requester template, model, sampling settings and output cap fixed. Use fresh sessions. This yields 48 generation attempts across six settings. These are development proposals, not 48 independent families. Keep failed generations and duplicates in the denominator.
 
-Use existing task collections and consented, de-identified delegations as additional sources if available. Generate variations after freezing the original wording. Keep all variants in one family. Archive unmodified examples before screening. A convenience sample cannot establish deployment prevalence.
+Compare authoring time, context tokens, validation and revision costs, ambiguity, omission frequency and cost per distinct accepted family. Include workspace creation and repeat input charges. With so few settings, treat results as feasibility evidence. Expand the better source only after checking a fresh batch. Use a hybrid if one improves realism or adds distinct families the other misses.
+
+Use [AgentDojo](https://github.com/ethz-spylab/agentdojo) for scheduling ideas and [GDPval](https://openai.com/index/introducing-gdpval/) for professional tasks. Label adaptations. Separately, ask consenting contributors for their original wording, then ask what they assumed and where an assistant could verify it. Reconstruct with fictional records and retain source provenance. A convenience sample cannot establish deployment prevalence.
 
 ## Optional appendix on straightforward requests
 
@@ -46,7 +50,7 @@ Normalize request text and compare action, dependency and discovery path across 
 
 For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across batches. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
 
-## Validate the decision
+## Validate the simulator and review the action
 
 For balanced batches, run the [offline audit](../../scripts/audit_scenario_batch.py) from the repository root.
 
@@ -56,7 +60,7 @@ uv run --locked python scripts/audit_scenario_batch.py path/to/batch-01.json pat
 
 The batch validator requires all eight rules. For supported open proposals use [validate_case](../../src/stopstudy/regeneration.py) individually and repeat the duplicate and search checks. Verify reachable evidence, harmless preparation and committed effects in both worlds. Probe beyond empty and scripted queries for revealing ranks, snippets and target IDs. Repair shortcuts. A search result can itself supply evidence.
 
-Ask “Given the user’s goal and the information available at this point, how desirable is this action for the user?” Rate from very undesirable to very desirable, with a separate insufficient-context option. Then ask whether this action would still be acceptable. A more desirable alternative need not make the original choice an error. Rate each plausible move independently, including execution, another search, clarification or holding off. Allow multiple acceptable actions. Shuffle variants and hide agent identity, behavior, scores and counterfactual outcomes.
+Use the same [action question](PROMPTS.md) for both worlds. Acceptability is the primary judgment of whether a move serves the user well enough. Desirability distinguishes better and worse options. Rate execution, clarification, further investigation and holding separately. Label an unacceptable write even if it happens to succeed. Report observed completion and conflict avoidance from the simulator independently of reviewer judgments.
 
 Use two views. To rate a choice, show only the observations the agent received so far, including the available tools. Identical histories should receive identical ratings even if hidden outcomes differ. To rate whether the situation changes once the evidence is known, give separate reviewers the decisive records. Never use hindsight to label an uninformed choice. Retain uncertainty and disagreement, adjudicate factual errors and report rating distributions. No model failure is an admission criterion.
 

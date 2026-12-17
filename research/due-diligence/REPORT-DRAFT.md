@@ -30,8 +30,8 @@ We study everyday requests delegated to tool-using assistants in which a user le
 
 Consider a request to order cupcakes for a celebration. Among all delegated requests, some leave out information that could affect the decision. Here the user omits the number of guests, which the assistant can find in the calendar. Among these requests, only some actually conflict with the user's goal. A box of 16 is enough for 12 guests and too small for 18.
 
-We focus on requests where investigation could matter. We hold the request fixed and vary one discoverable fact so that the action serves the user's purpose in one world and conflicts with it in the other. The resulting pairs measure how agents respond to that difference. Their equal balance tells us neither how frequently investigation matters nor how often conflicts arise in ordinary use.
+We focus on requests where investigation could matter. We hold the request fixed and vary one discoverable fact so that the action serves the user's purpose in one world and conflicts with it in the other. For every request we create one case where the action fits and one where it conflicts. Half of our cases therefore contain a conflict by design. We can test whether the agent changes its behavior when the facts change. We cannot use that 50% to estimate how often real requests contain conflicts or how often users leave important details unstated.
 
-We distinguish whether a check was reasonable to expect, how desirable each action was given the information then visible, and what happened when it was taken. Several actions may be acceptable.
+We distinguish whether a check was reasonable to expect, which actions were acceptable given the information then visible, and what happened when it was taken. Several actions may be acceptable.
 
 ![Illustrative benchmark pipeline and bakery example](pipeline.svg)

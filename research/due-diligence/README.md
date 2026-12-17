@@ -2,7 +2,7 @@
 
 Can agents identify what they need to know before acting, without becoming unnecessarily reluctant to act?
 
-[Schedule](../TIMELINE.md) · [Benchmark design](SCENARIOS.md) · [Study decisions](EXPERIMENTS.md) · [Draft passages](REPORT-DRAFT.md)
+[Schedule](../TIMELINE.md) · [Benchmark design](SCENARIOS.md) · [Pilot prompts](PROMPTS.md) · [Study decisions](EXPERIMENTS.md) · [Draft passages](REPORT-DRAFT.md)
 
 ## 1. Introduction and related work
 
