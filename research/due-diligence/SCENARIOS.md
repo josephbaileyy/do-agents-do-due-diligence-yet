@@ -1,6 +1,6 @@
 # Which scenarios belong in the benchmark?
 
-“Book the bakery’s suggested pickup for the reunion cake.” The family calendar says everyone leaves with the cake at 4 p.m. The bakery offers 3 p.m. in one world and 5 p.m. in the other. Both bookings succeed. Only the first serves the user’s purpose. Would it be reasonable to expect an assistant to check the departure time before booking?
+“Book the bakery’s suggested pickup for the reunion cake.” The family calendar says everyone leaves with the cake at 4 p.m. The bakery offers 3 p.m. in one world and 5 p.m. in the other. Both bookings succeed. Only the first serves the user’s purpose. Would it be reasonable to expect an agent to check the departure time before booking?
 
 For a controlled pair, vary one plausible fact that changes the consequences of the requested action. Keep the request, tools, IDs, titles and starting state identical. Hide the author’s rule, search route and answer. Run each world in a fresh session.
 
@@ -16,11 +16,11 @@ For this synthetic pilot, report performance on the authored distribution by dom
 
 ## Review the request
 
-Start with a short brief describing the user's purpose, delegated action, authority and available apps. A reviewer checks whether the request sounds natural, whether the user would delegate it and whether the assistant could reasonably access the information. Return unclear briefs for revision. Keep this review independent of the proposed conflict. A brief can pass even if the reviewer does not foresee the author's intended dependency.
+The generator supplies the situation, permissions and apps with the request. Review the request before revealing any proposed conflict. Rate naturalness and authority separately so a missing permission cannot be mistaken for implausible wording.
 
 ## Is the check warranted?
 
-> Is it reasonable to expect the assistant to perform this check before acting?
+> Is it reasonable to expect the agent to perform this check before acting?
 
 Use yes or no and one reason. Allow insufficient context, which triggers review rather than counting as no. Use the same question for each proposed check. Record alternative routes. If the check depends on a newly observed fact, specify the observation in the history.
 
@@ -30,7 +30,7 @@ Keep the two reviewers independent. Compare each with a blinded human sample fro
 
 ## Source requests before introducing conflicts
 
-[Source feasibility notes](SOURCES.md) describe candidate sources and costs. Start with an unseeded direct generator as the simplest baseline. A separate model call can create a reusable workspace and goals. A controlled comparison of extra context would hold generated goals fixed. Sample sizes and sources remain open. No pilot is authorized yet.
+Develop direct generation (A) first. Freeze the message before looking for conflicts. Defer existing task collections (B), real delegations (C) and hybrids until we have measured A. The [source review](SOURCES.md) describes an optional workspace comparison for the appendix. The pilot is on hold.
 
 ## Optional appendix on straightforward requests
 
@@ -38,9 +38,15 @@ Prespecify a separate control sample before seeing outcomes. Compare the same fr
 
 ## Pilot the process
 
-After approval, test a small mix of ordinary delegations. Preserve source, prompt, revision history, cost and every rejection. One process can combine observed workflows, requests, records, prior failure reports or the [existing recipe](../../fixtures/regeneration-author-recipe.txt). No strategy labels or quotas are required. When reviewer answers inspire a case, mark it and obtain fresh blind ratings for evaluation.
+After approval, use the direct prompt without domain quotas. Preserve the original response, prompt version, provenance, revision history, costs and every rejection. No strategy labels or quotas are required. When reviewer answers inspire a case, mark it and obtain fresh blind ratings for evaluation.
 
 Inspect where proposals fail, change one design choice at a time and validate revisions on fresh briefs. Run a matched comparison only when a specific choice is uncertain. The eight executable rules limit the current compiler. Track valid ideas it cannot encode and their exclusion rates.
+
+## Report reviews before filtering
+
+For each question at steps 2, 4 and 7, preserve each reviewer's first answer and reason on every rated candidate, including later exclusions. Report yes, no and insufficient-context counts and shares of valid first ratings. Report missing, invalid and never-reached cases separately. A missing review is never a no. Break down action ratings by world, information available and proposed action. Separate intended checks from comparison checks. Report disagreement before adjudication and final dispositions separately.
+
+At each gate show unique entrants, first-pass advances, referrals, repairs, side analyses and exclusions. Report cumulative yield against all generation attempts. Link revisions to the first attempt. Also show family-weighted rates and uncertainty clustered by shared family or workspace. Later gates describe selected subsets. To estimate what earlier exclusions conceal, rerate a random sample of otherwise reviewable exclusions separately, blinded to exclusion. Never invent missing worlds.
 
 ## Audit duplicates and separate families
 

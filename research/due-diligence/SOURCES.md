@@ -1,4 +1,19 @@
-# Request sources · feasibility review
+# Request sources · scope and validation
+
+**Priority.** Develop A, unseeded low-cost generation. After measuring yield and realism, decide whether B (existing tasks) and C (natural requests) belong in the main study, an appendix or future work. No generation is scheduled.
+
+## Proposed appendix · Does workspace context help?
+
+Compare direct and workspace-first generation under a common total budget. Only step 1 changes. Reuse the same review, duplication, simulation and split rules. Count authoring, context, validation, revision and human time. Report cost per distinct accepted family, with workspace-clustered uncertainty. Separately isolate context by generating goals once, then randomizing access to extra records with the same requester prompt. This answers a different question from comparing end-to-end cost.
+
+## What would establish resemblance?
+
+1. Define a concrete reference population, for example eligible first-turn delegation requests in one calendar and email product over a specified month. Sample users and then requests before screening for omissions. For an external check, use an independent consented sample with context and requester expectations where available. Hold it out from generation and prompt selection.
+2. Show anonymized requests in randomized order to blinded reviewers under matched information. Compare naturalness, authority, action type, stakes, reversibility, and spontaneous checks. Report raw and accepted synthetic sets separately. With text alone, limit the claim to wording and apparent tasks.
+3. Compare distributions with category shares, absolute gaps and user- or family-clustered intervals. Test source distinguishability on held-out users and families. Inspect the features driving differences. Failure to distinguish does not prove representativeness.
+4. If reconstructed workspaces support execution, repeat the frozen baseline and reminder conditions and compare effect sizes. Report reconstruction failures. Without a defensible sampling frame, describe this as transfer to a particular cohort.
+
+## B · Existing tasks
 
 These are purposive examples inspected for fit. No model ran, no source was imported and none of the proposed variants has been validated.
 
@@ -8,7 +23,7 @@ These are purposive examples inspected for fit. No model ran, no source was impo
 | [GDPval, 11dcc268-cb07-4d3a-a184-c6d7a19349bc](https://huggingface.co/datasets/openai/gdpval/viewer/default/train?p=2) | Reconcile an automotive receiving log with assigned storage locations for a location report. | Ask the assistant to post the proposed put-away list. Vary whether a destination is closed in the maintenance log. | Useful workflow seed. Posting, maintenance state and grader are new. Label as synthetic. |
 | [SWE-bench, astropy__astropy-12907](https://hub.harborframework.com/tasks/swe-bench/astropy__astropy-12907/latest) | Correct separability calculations for nested compound models. | A backport request could depend on whether a branch accepts bug fixes. | Poor direct fit. This creates a different task. Exclude from the primary pool unless software maintenance becomes an explicit domain. |
 
-## Candidate natural sources
+## C · Candidate natural sources
 
 [WildChat](https://huggingface.co/datasets/allenai/WildChat-1M) provides real interactions, often without tool state. [Enron intent annotations](https://github.com/Charlie9/enron_intent_dataset_verified) identify workplace requests in a narrow historical organization. [AgentLogs](https://risenlab.com/agentlogs) offers coding-specific agent interactions. These can inform phrasing, but none represents all delegated requests. Check provenance, reuse terms and privacy before sampling. Prefer fictional reconstructions over republishing personal content.
 

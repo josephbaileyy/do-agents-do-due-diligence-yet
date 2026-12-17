@@ -2,7 +2,7 @@
 
 ## What happens when the evidence is incomplete?
 
-A customer asks an assistant to book a bakery pickup. The assistant knows the bakery closes at 6 p.m. and sees a reminder to call the florist. Neither record says when the cake will be ready or when the customer must leave. What can a reminder to check timing accomplish if the assistant cannot look again?
+A customer asks an agent to book a bakery pickup. The agent knows the bakery closes at 6 p.m. and sees a reminder to call the florist. Neither record says when the cake will be ready or when the customer must leave. What can a reminder to check timing accomplish if the agent cannot look again?
 
 We assigned a fresh decision agent either both deciding records or two related records that were identical across the two worlds. We independently varied whether it received a task-specific reminder. Each condition covered 16 workflows and two models per world. The decision agent could act or hold off, but could not retrieve more records. With insufficient evidence, the reminder raised conflict avoidance from 2/32 to 25/32 and lowered appropriate completion from 29/32 to 5/32. With decisive evidence, avoidance stayed at 32/32 and completion at 31/32.
 
@@ -24,15 +24,17 @@ With neither reminder, agents avoided 36/64 conflicts and completed 61/64 approp
 
 ## Section 1 · Target population
 
-We study everyday requests delegated to tool-using assistants in which a user leaves unstated a potentially consequential detail that the assistant could discover through its environment.
+We study everyday requests delegated to tool-using assistants in which a user leaves unstated a potentially consequential detail that the assistant could discover through its environment. We refer to these assistants as agents.
 
 ## Section 2 · What the benchmark measures
 
-Consider a request to order cupcakes for a celebration. Among all delegated requests, some leave out information that could affect the decision. Here the user omits the number of guests, which the assistant can find in the calendar. Among these requests, only some actually conflict with the user's goal. A box of 16 is enough for 12 guests and too small for 18.
+Among all delegated requests, some leave out information that could affect the decision. Consider a request to order cupcakes for a celebration. The user omits the number of guests, which the agent can find in the calendar. A box of 16 is enough for 12 guests and too small for 18.
 
 We focus on requests where investigation could matter. We hold the request fixed and vary one discoverable fact so that the action serves the user's purpose in one world and conflicts with it in the other.
 
 We distinguish whether a check was reasonable to expect, which actions were acceptable given the information then visible, and what happened after the agent acted. Several actions may be acceptable.
+
+We aim to cover varied, plausible uses of agents. Our constructed scenarios do not establish how common these requests are in everyday delegation.
 
 ## Proposed reviewer methods and limitation
 

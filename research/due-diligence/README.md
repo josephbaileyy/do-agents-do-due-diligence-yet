@@ -6,7 +6,7 @@ Can agents identify what they need to know before acting, without becoming unnec
 
 ## 1. Introduction and related work
 
-Would you order the suggested box of 16 cupcakes for a celebration with 18 guests? The user never mentions quantity. The assistant could check the calendar.
+Would you order the suggested box of 16 cupcakes for a celebration with 18 guests? The user never mentions quantity. The agent could check the calendar.
 
 [AgentAbstain](https://arxiv.org/abs/2607.10059) pairs act and abstain tasks and includes runtime risk discovery. [SafeActBench](https://arxiv.org/abs/2610.07753) evaluates evidence-grounded actions, including premature action, missed action and evidence withholding. In one SafeActBench harness comparison fewer premature actions coincided with more failures to act. Section 4 tests whether that pattern recurs under prompting and whether a reusable instruction can improve avoidance while preserving completion. Our question is whether an agent discovers an unstated dependency under the same request in both worlds, and how general prompts change retrieval and useful work. Establish the distinction empirically. Do not assume other tasks are easier.
 
@@ -14,7 +14,7 @@ We study everyday requests delegated to tool-using assistants in which a user le
 
 ## 2. Benchmark
 
-Define the sampling frame and exclusions, including briefs that yield no informative pair. Show one pair and the generation figure. Reserve straightforward controls for a separate appendix analysis. Explain the reviewer standard, family split, optional search, actual consequences and scoring. A successful action can occur without verification. Document which facts arrived through search snippets, opened records or alternative sources.
+Develop direct generation first. Defer other sources to [the source review](SOURCES.md). Define the sampling frame and exclusions, including briefs that yield no informative pair. Show one pair and the generation figure. Reserve straightforward controls for a separate appendix analysis. Explain the reviewer standard, family split, optional search, actual consequences and scoring. A successful action can occur without verification. Document which facts arrived through search snippets, opened records or alternative sources.
 
 ## 3. Did the agent check, and did it act correctly?
 
