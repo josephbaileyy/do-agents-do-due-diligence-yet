@@ -38,7 +38,7 @@ Prespecify a separate control sample before seeing outcomes. Compare the same fr
 
 ## Design models and prompt choices
 
-See the [proposed generation pilot](PILOT.md). Cross two request generators with batch size and situation inclusion. Hold sampling settings fixed within model. Balance paired-world authors independently of request source, then use two blind reviewers. This tests a generator mixture without confounding it with the prompt comparison. Keep the matched reconstruction study and temperature sweep in reserve.
+See the [proposed generation pilot](PILOT.md). Cross six proposed request generators with batch size and situation inclusion. Hold sampling settings fixed within model. Balance paired-world authors independently of request source, then use two blind reviewers. Compare unique family yield at equal proposal counts. Report source overlap and the extra families contributed by each generator. Test whether diversity survives review. A diverse author list alone cannot establish diverse tasks. Keep the matched reconstruction study and temperature sweep in reserve.
 
 ## Pilot the process
 

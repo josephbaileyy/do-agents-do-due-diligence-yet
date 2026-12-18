@@ -22,7 +22,7 @@ Hold out families and shared workspaces before prompt selection. Report within-b
 
 ### Proposed model panel
 
-Proposed capability comparison: GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. If measured costs threaten family coverage, substitute Sonnet 5.5 for Opus before evaluation and describe the panel as a lower-cost comparison. Keep historical Haiku and Hydrogen results separate. Freeze routes, versions, effort and budgets before testing. See the [pilot and cost plan](PILOT.md).
+Prefer GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. After construction and development, measure per-session costs and forecast paired family-level precision. Compare the cost of additional independent families with the remaining verified funds before changing the panel. If the priority comparison is unaffordable, document the gap and consider additional funding, a narrower claim or a lower-cost panel before opening test outcomes. Freeze routes, versions, effort and budgets. See the [pilot and cost plan](PILOT.md).
 
 ## 3. Did the agent check, and did it act correctly?
 
