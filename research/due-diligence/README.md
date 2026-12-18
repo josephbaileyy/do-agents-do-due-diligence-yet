@@ -14,7 +14,7 @@ We study everyday requests delegated to tool-using assistants in which a user le
 
 ## 2. Benchmark
 
-Develop direct generation first. Defer other sources to [the source review](SOURCES.md). Define the sampling frame and exclusions, including briefs that yield no informative pair. Show one pair and the generation figure. Reserve straightforward controls for a separate appendix analysis. Explain the reviewer standard, family split, optional search, actual consequences and scoring. A successful action can occur without verification. Document which facts arrived through search snippets, opened records or alternative sources.
+Develop direct generation first. Defer other sources to [the source review](SOURCES.md). Use multiple generators to reduce dependence on any one model’s defaults. Describe observed overlap without inferring differences in training data. Define the sampling frame and exclusions, including briefs that yield no informative pair. Show one pair and the generation figure. Reserve straightforward controls for a separate appendix analysis. Explain the reviewer standard, family split, optional search, actual consequences and scoring. A successful action can occur without verification. Document which facts arrived through search snippets, opened records or alternative sources.
 
 ### Transferability
 

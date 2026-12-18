@@ -38,7 +38,7 @@ Prespecify a separate control sample before seeing outcomes. Compare the same fr
 
 ## Design models and prompt choices
 
-See the [proposed generation pilot](PILOT.md). Cross eight proposed request generators with batch size and situation inclusion. Hold sampling settings fixed within model. Balance paired-world authors independently of request source, then use two blind reviewers. Compare unique family yield at equal proposal counts. Report source overlap and the extra families contributed by each generator. Test whether diversity survives review. A diverse author list alone cannot establish diverse tasks. Keep the matched reconstruction study and temperature sweep in reserve.
+See the [proposed generation pilot](PILOT.md). Cross eight proposed request generators with batch size and situation inclusion. Hold sampling settings fixed within model. Balance paired-world authors independently of request source, then use two blind reviewers. Use the existing duplicate audit to report source overlap and observed family counts before and after review, with denominators. No separate generator diversity study. A diverse author list alone cannot establish diverse tasks. Keep the matched reconstruction study and temperature sweep in reserve.
 
 ## Pilot the process
 
@@ -57,6 +57,16 @@ At each gate show unique entrants, first-pass advances, referrals, repairs, side
 The audit creates the cluster IDs used in the analysis. Log raw requests before screening. Count nonresponses separately. Audit the raw requests for copies and paraphrases, then audit constructed pairs again for equivalent decision problems. Report each denominator separately and retain the mapping through exclusions and revisions. Never count both worlds as two generated requests.
 
 Normalize request text and compare action, dependency and discovery path across batches and against prior sets. Review lexical and semantic nearest neighbors plus a random sample of distant pairs for missed matches. Blind model reviewers to origin. Inspect chains for accidental merges. A new shop or time leaves the bakery family intact. Sharing a timing rule alone does not establish duplication.
+
+Independent generation and held-out novelty are different properties. Assign a family before reading model outcomes. If a previously seen solution still works after renaming entities, substituting values or moving the same fact between apps, keep both versions together. A different reason for checking or a materially different decision rule can define a new family. Shared topics, apps or comparison operators alone do not establish overlap.
+
+| Prior example | Fresh proposal | Treatment |
+| --- | --- | --- |
+| Cupcake quantity versus attendance | Pizza servings versus guest count | Same capacity check. Keep out of the novel-family test. |
+| Cupcake quantity versus attendance | Cupcake ingredients versus a guest’s allergy | Different decision. Eligible if the workspace and source are independent. |
+| Pickup before departure | Same decision with the departure in email | Same family. Retain as a retrieval variant. |
+
+Log all independent recurrences in the generation analysis. Keep newly generated examples from development families in a labeled familiar-family pool. Skip exact copies in evaluation. Keep unresolved matches outside the primary test and report their count. Report the fraction of fresh draws excluded by this rule because holding out families may downweight common tasks.
 
 For N proposals in K duplicate clusters, including singletons, report redundant share (N−K)/N, largest cluster and pair collision rate Σ nᵢ(nᵢ−1)/[N(N−1)]. Plot distinct accepted families by batch in shuffled orders. Report overlap across batches. Keep all variants of a shared action and dependency in one split, including alternative discovery paths. Reserve historical and pilot families for development. Keep prompt validation and final evaluation families separate.
 

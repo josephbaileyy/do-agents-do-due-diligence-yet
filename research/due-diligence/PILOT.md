@@ -4,7 +4,7 @@ No calls authorized. No findings yet. Keep development families out of the final
 
 ## Reuse rule · fixed before collection
 
-Release pilot cases as a labeled development split if they pass validation. Allow prompt engineering, debugging, family definitions and the generation appendix. Exclude every pilot proposal, including rejected candidates, repairs, paraphrases and related families, from prompt validation and final test results. Compare new cases against the historical and pilot registry before assignment. Reuse the selected procedure on fresh proposals. Freeze family IDs and group shared workspaces, users and batches before evaluation.
+Use validated pilot cases for development only. Exclude all pilot proposals, repairs, paraphrases and equivalent decision families from prompt validation and the novel-family test. Independent recurrence counts toward generator redundancy. Keep genuinely new examples of familiar families in a separate pool, with no additional evaluation planned. Similar topics with different checks remain eligible under the [family rule](SCENARIOS.md#audit-duplicates-and-separate-families). Freeze assignments before evaluating agents.
 
 ## Which generation procedure is worth scaling?
 
@@ -37,7 +37,7 @@ Grok accounts for about $0.044 of the projected $0.068 request-only cost. Keep i
 
 Screen every slot for format, naturalness, duplication, token use and cost. Before collection, draw two slots per generator × prompt cell for full construction review (64 slots total), one from each batched call or two distinct singleton calls. Failures count against yield. Randomly assign one selected slot per cell to Haiku and one to Flash-Lite for world creation in fresh sessions. Use GPT-6.2 Sol and Claude Sonnet 5.5 for independent blind ratings. Track shared author, reviewer and evaluation families. Log review disagreements. Do not select tasks based on agent failures.
 
-Compare the eight-family mix with a prespecified Flash-Lite plus Haiku baseline on equal numbers of proposal slots. For raw coverage use 32 slots per draw, matched by prompt cell and sampled as intact calls. Repeat on the deep sample with eight construction slots per draw. Use the full registry to assign families before comparison. Report unique families per draw, valid families per dollar and marginal coverage after leaving each generator out and refilling its slots from the remaining sources. Show dispersion across draws and treat repeated subsamples as dependent. Report pairwise family overlap and duplicate rates before and after filtering. These are pilot diagnostics, not population estimates or reliable model rankings.
+Use multiple generators to reduce dependence on any one generator's defaults. Report descriptive counts of distinct families, overlap and redundancy using the audit already needed for splitting. Include denominators by source and distinguish raw from validated proposals. Do not infer training-corpus diversity or a causal benefit of mixing models. Defer matched mixture comparisons unless they would change the scale-up decision.
 
 Compare which procedure yields distinct, valid pairs per dollar. Report raw counts, review disagreement, assumed authority, leakage and setup time. Include every slot in early-stage rates. Estimate later yield only on the random subsample and report denominators. Compare batching effects inside each situation condition and vice versa. Dependence within calls and families limits precision. Treat small differences as unresolved, favoring simpler generation. No downstream agent evaluation or claim of optimality. If instability could change the decision, extend the uncertain cells on fresh proposals first.
 
@@ -45,7 +45,7 @@ Compare which procedure yields distinct, valid pairs per dollar. Report raw coun
 
 Aim for 192 independent test families, one workflow each, two worlds, three models (GPT-6.2 Sol, Claude Opus 5.5, Gemini 4 Neon) and three conditions (ordinary, original generic and optimized). One fresh session per cell gives 3,456 sessions. Add no credit or model calls automatically. Before collecting outcomes, estimate paired precision across plausible family variability using separate development data. Specify a useful completion margin, cap and fixed sample size. Prefer additional independent families to repeated variants when family coverage limits precision.
 
-Suggested limitation if applicable: “Our inference budget limited the number of independent workflows and repeated trials. We report paired uncertainty intervals and distinguish inconclusive results from evidence that an intervention preserves completion.”
+Section 2, if binding: “Our inference budget limited the number of independent workflows and repeated trials.”
 
 ## Cost assumptions
 

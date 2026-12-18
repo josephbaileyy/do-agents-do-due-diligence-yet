@@ -36,6 +36,8 @@ We distinguish whether a check was reasonable to expect, which actions were acce
 
 We aim to cover varied, plausible uses of agents. Our constructed scenarios do not establish how common these requests are in everyday delegation.
 
+**Budget sentence, if binding.** Our inference budget limited the number of independent workflows and repeated trials.
+
 ## Section 2 · Transferability
 
 We separate two questions. Does a prompt work on unfamiliar task families from the same generator? Does it also work on tasks drawn from another source? We reserve entire families and shared workspaces for the first comparison. The second requires an external task with comparable tools, an opportunity to investigate and an observable outcome in both worlds.
