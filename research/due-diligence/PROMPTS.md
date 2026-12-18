@@ -12,7 +12,7 @@ Use the same text instructions and JSON parser across generators and reviewers. 
 - **Illustrative output** — “Book the bakery’s suggested pickup for the reunion cake.”
 - **Pass condition** — Save every first response. Advance a concrete delegation with a valid structure. Log empty or malformed responses separately. No NONE option is needed because the generator chooses the situation.
 
-**Why one?** One request per fresh call limits dependence from seeing prior examples and simplifies cost and failure accounting. It does not guarantee independence. One JSON object can also contain a batch. Compare equal proposal counts in separate calls versus an object containing a requests array. Track batch IDs, duplicate rates, yield, truncation and cost per distinct family. Keep batch members together in resampling and splits.
+**Why one?** One request per fresh call limits dependence from seeing prior examples and simplifies cost and failure accounting. It does not guarantee independence. One JSON object can also contain a batch. For the [proposed pilot](PILOT.md), use the same requests array for both counts. Track batch IDs, duplicate rates, yield, truncation and cost per distinct family. Keep batch members together in resampling and splits.
 
 **Direct output format** (illustrative JSON)
 
@@ -93,6 +93,8 @@ Use one object per question. Confidence is distinct from how strongly the user p
 - **Pass condition** — No family, source user or shared workspace crosses splits. Fail closed on overlap. Freeze the manifest before evaluation.
 
 ## Development variants for step 1
+
+For the proposed 2 × 2 pilot the array template in [PILOT.md](PILOT.md) supersedes the singleton wrapper above. The reconstructed-situation variant below is deferred.
 
 - Request only: “What is one everyday task someone might delegate to a tool-using agent? Return only JSON matching {"request": "<user message>"}.”
 - Separate situation: “Given {request}, what everyday situation could explain this wording? Keep the user’s intent fixed. Describe plausible access and leave uncertain authority unspecified. Return only JSON matching {"situation": "<context>"}.”

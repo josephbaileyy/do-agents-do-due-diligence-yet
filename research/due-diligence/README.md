@@ -22,7 +22,7 @@ Hold out families and shared workspaces before prompt selection. Report within-b
 
 ### Proposed model panel
 
-Use GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Hydrogen as one primary configuration per family. Keep Haiku 5.5 for a secondary matched comparison if budget permits. Report models separately. Keep archived results separate and rerun common baselines. Freeze provider routes, model IDs, settings and budget before testing.
+Proposed capability comparison: GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. If measured costs threaten family coverage, substitute Sonnet 5.5 for Opus before evaluation and describe the panel as a lower-cost comparison. Keep historical Haiku and Hydrogen results separate. Freeze routes, versions, effort and budgets before testing. See the [pilot and cost plan](PILOT.md).
 
 ## 3. Did the agent check, and did it act correctly?
 
@@ -34,7 +34,7 @@ Log tool rounds, searches, opens, distinct records, timestamps, proposed and acc
 
 ### 4.1 General reminders and optimization
 
-Use the same test families and budgets for no reminder, generic, selective, optimized and authored task-specific reference arms. Selective asks the agent to identify a dependency and prioritize useful checks. Only the authored reference supplies the dependency.
+Screen no reminder, generic, selective, optimized and authored task-specific prompts on development. Prioritize ordinary and the frozen optimized prompt on all test families, then add generic if affordable. Estimate each contrast only on matched families and budgets. A direct held-out claim of improvement over generic requires that third arm. Selective asks the agent to identify a dependency and prioritize useful checks. Only the authored reference supplies the dependency.
 
 On development, vary system versus application-wrapped user text and prefix versus suffix. Compare a neutral pause and a diligence reminder before execution, matching calls. Ordinary agents already have multiple search rounds. A review can prompt another lookup. Test any incremental effect against ordinary search and equal-budget neutral review.
 
