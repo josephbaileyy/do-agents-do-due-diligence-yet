@@ -12,6 +12,14 @@ Compare direct and workspace-first generation under a common total budget. Only 
 - **Behavioral transfer.** Screen both suites for sandboxed writes, pre-action observations, resettable state and an independently verifiable outcome. Repeat frozen prompt arms on eligible tasks. Native task success can support a completion comparison. Paired avoidance requires constructing and validating a conflicting counterpart. Report the adaptation and selection fraction.
 - **Future work.** Independent human review and a representative deployment sample fall outside the present study. No external transfer has been measured.
 
+### Feasibility screen · December 18
+
+[RealClawBench](https://arxiv.org/pdf/2606.03889) draws seeds before final quality screening. It compares 281 released cases with 76,155 source tool-use sessions. Table 3 reports Jensen–Shannon divergence in bits for task type (0.0294), user turns (0.0232), tools defined (0.0448) and tool calls (0.0233). The [release manifest](https://github.com/side-angle-side/real-claw-bench/tree/main/data/benchmark) covers 88 queries, 63 code fixes, 57 file creations, 49 project builds and 24 command tasks. The cleanup case 9ed179429d4026c1 explicitly prescribes retention rules. A hidden exception would change that task. Use the sampling method rather than its developer workload for our primary reference.
+
+[MyPCBench](https://arxiv.org/pdf/2606.16748) has 72 analysis and 112 action tasks including 64 bounded actions. Start with bounded actions if external evaluation proceeds. The payment example names a required contact lookup. The [check-in sample](https://github.com/ljang0/MyPCBench/blob/main/tasks/smoke_one/one.json) requires a rendered, downloaded boarding pass. Adding a conflicting cancellation needs new state and scoring. Neither example supplies a native matched pair. The runner needs Linux/KVM and uses an offline model judge. Defer full runs. This screen does not establish an eligibility rate.
+
+Compare raw and accepted synthetic requests on observables available at both stages. Report category shares, length, duplication and retention by stratum. Do not compare downstream agent calls with source-session calls as if both measured task difficulty. Within-generator fidelity cannot establish population representativeness.
+
 ## Future work · Population-level resemblance
 
 1. Define a concrete reference population, for example eligible first-turn delegation requests in one calendar and email product over a specified month. Sample users and then requests before screening for omissions. For an external check, use an independent consented sample with context and requester expectations where available. Hold it out from generation and prompt selection.

@@ -36,6 +36,18 @@ Develop direct generation (A) first. Freeze the message before looking for confl
 
 Prespecify a separate control sample before seeing outcomes. Compare the same frozen reminder and ordinary prompt on requests where a further check should add little. Measure completion, clarifications, unnecessary lookups and delay. Report the result even if the main completion penalty is absent. A broader estimate requires sampling all eligible requests in a defined setting before filtering and weighting any oversampling. Never pool constructed controls and balanced pairs as a population estimate.
 
+## Proposed design models
+
+Try Gemini 3.1 Flash-Lite for requests and Claude Haiku 5.5 for paired worlds in separate sessions. Use GPT-6.2 Sol and Claude Sonnet 5.5 for independent blind review. This avoids exact self-review but shares the Claude family with the pair author and overlaps the evaluation panel. Report role assignments and check sensitivity to generator family if feasible. No models have been run under this proposal.
+
+## Does the situation field help?
+
+Compare two generation routes. A produces a request and situation together. B produces only a request, freezes it, then asks a fresh session to reconstruct a setting. Match generator, settings, first-attempt counts and review protocol. Interleave assignments and retain failures. This contrast includes any differences in request wording.
+
+For a matched test, take each A request and randomly order three versions for independent pair authors. Supply the original situation, an independently reconstructed situation or no situation. Hide the original context from the reconstructor. Keep the user message identical. The last route tests whether a separate field is necessary. Require all authors to identify assumed access and authority before validating the pair. Review the visible request independently of these assumptions.
+
+Compare first-pass yield, reviewer disagreement, unsupported assumptions, duplicates, context leakage and total cost per distinct accepted family. Blind reviewers to route. Keep all variants in the same family and use paired uncertainty intervals. Prespecify tolerable quality losses before collection. Prefer the simplest route that clears quality and cost targets. Wide intervals are inconclusive. Synthetic examples can establish coherence but cannot recover a real user's intent.
+
 ## Pilot the process
 
 After approval, use the direct prompt without domain quotas. Preserve the original response, prompt version, provenance, revision history, costs and every rejection. No strategy labels or quotas are required. When reviewer answers inspire a case, mark it and obtain fresh blind ratings for evaluation.

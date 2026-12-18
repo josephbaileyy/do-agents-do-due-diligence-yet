@@ -36,6 +36,10 @@ We distinguish whether a check was reasonable to expect, which actions were acce
 
 We aim to cover varied, plausible uses of agents. Our constructed scenarios do not establish how common these requests are in everyday delegation.
 
+## Section 2 · Transferability
+
+We separate two questions. Does a prompt work on unfamiliar task families from the same generator? Does it also work on tasks drawn from another source? We reserve entire families and shared workspaces for the first comparison. The second requires an external task with comparable tools, an opportunity to investigate and an observable outcome in both worlds.
+
 ## Proposed reviewer methods and limitation
 
 Following work on sycophancy ([Sharma et al.](https://arxiv.org/abs/2310.13548), [Ask Don't Tell](https://arxiv.org/abs/2602.23971)), we use neutral questions that omit the author’s opinion. Reviewers from different model families assess each case independently. Shared biases may still affect their judgments. Future work could compare these ratings with independent human judgments.

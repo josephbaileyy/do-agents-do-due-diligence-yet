@@ -16,6 +16,14 @@ We study everyday requests delegated to tool-using assistants in which a user le
 
 Develop direct generation first. Defer other sources to [the source review](SOURCES.md). Define the sampling frame and exclusions, including briefs that yield no informative pair. Show one pair and the generation figure. Reserve straightforward controls for a separate appendix analysis. Explain the reviewer standard, family split, optional search, actual consequences and scoring. A successful action can occur without verification. Document which facts arrived through search snippets, opened records or alternative sources.
 
+### Transferability
+
+Hold out families and shared workspaces before prompt selection. Report within-benchmark transfer first. Cross-source tests require an optional lookup, an executable action and a measurable consequence in both worlds. Native completion alone cannot establish conflict avoidance. See the [external feasibility screen](SOURCES.md).
+
+### Proposed model panel
+
+Use GPT-6.2 Sol, Claude Sonnet 5.5 and Gemini 4 Hydrogen as one primary configuration per family. Keep Haiku 5.5 for a secondary matched comparison if budget permits. Report models separately. Keep archived results separate and rerun common baselines. Freeze provider routes, model IDs, settings and budget before testing.
+
 ## 3. Did the agent check, and did it act correctly?
 
 Lead with the [archived cross-tabulation](EVIDENCE.md). Measure requirement receipt and sufficient evidence separately in each world before the first attempted write, or by termination without one. Report completion and avoidance overall and within receipt strata. Pair the two worlds and report success on both. Conditioning on retrieval selects different cases and agents across prompts. Use randomized evidence assignment for causal claims.
