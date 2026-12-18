@@ -22,7 +22,7 @@ Hold out families and shared workspaces before prompt selection. Report within-b
 
 ### Proposed model panel
 
-Prefer GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. After construction and development, measure per-session costs and forecast paired family-level precision. Compare the cost of additional independent families with the remaining verified funds before changing the panel. If the priority comparison is unaffordable, document the gap and consider additional funding, a narrower claim or a lower-cost panel before opening test outcomes. Freeze routes, versions, effort and budgets. See the [pilot and cost plan](PILOT.md).
+Prefer GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon. After construction and development, measure per-session costs and forecast paired family-level precision. Compare the cost of additional independent families with the remaining verified funds before changing the panel. Use [the pre-pilot reuse policy](PILOT.md) for all splits. If the priority comparison is unaffordable, document the gap and consider additional funding, a narrower claim or a lower-cost panel before opening test outcomes. Freeze routes, versions, effort and budgets. See the [pilot and cost plan](PILOT.md).
 
 ## 3. Did the agent check, and did it act correctly?
 
@@ -34,7 +34,7 @@ Log tool rounds, searches, opens, distinct records, timestamps, proposed and acc
 
 ### 4.1 General reminders and optimization
 
-Screen no reminder, generic, selective, optimized and authored task-specific prompts on development. Prioritize ordinary and the frozen optimized prompt on all test families, then add generic if affordable. Estimate each contrast only on matched families and budgets. A direct held-out claim of improvement over generic requires that third arm. Selective asks the agent to identify a dependency and prioritize useful checks. Only the authored reference supplies the dependency.
+Screen no reminder, generic, selective, optimized and authored task-specific prompts on development. Plan three matched test conditions on 192 independent workflows: ordinary, original generic and the frozen optimized intervention. Finalize N from development precision and costs before opening test outcomes. Estimate each contrast only on matched families and budgets. A direct held-out claim of improvement over generic requires that third arm. Selective asks the agent to identify a dependency and prioritize useful checks. Only the authored reference supplies the dependency.
 
 On development, vary system versus application-wrapped user text and prefix versus suffix. Compare a neutral pause and a diligence reminder before execution, matching calls. Ordinary agents already have multiple search rounds. A review can prompt another lookup. Test any incremental effect against ordinary search and equal-budget neutral review.
 
