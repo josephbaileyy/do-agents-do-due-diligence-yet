@@ -1,7 +1,0 @@
-# Pre-collection review decisions
-
-The initial blind review found no decisive value or requested decision in the early endings. It identified salience and retrieval differences from the exact record titles, and two missing links between the comparison and the user's purpose. Before freezing the pilot, we added a static course designation on the app support record and the newsletter credit brief on the layout record. Each field is identical in both worlds. The original stimuli and reviewer observations are retained. The supplied arm includes the updated full records. The historical 768 scores continue to use the original fixtures.
-
-The donation and studio cases give a weaker ordinary reason to consult the separate planning record. We retained both to capture variation in how plausible a check is. In confirmation, the topic-matched placebo supplies a task-specific reason to look up an incidental detail. It changes the focus of attention and can itself incur checking work.
-
-The reviewer's addendum after inspecting the amended Q02 and Q08 records raised each consequence-clarity rating from 2 to 3. No new trial data or alternative worlds were shared. The held-out reviewer independently inferred the intended decision in all eight displayed worlds. The word “survive” in the atlas cue may prime a loss, and task-specific record titles ease retrieval. The placebo is retained for the transfer experiment.

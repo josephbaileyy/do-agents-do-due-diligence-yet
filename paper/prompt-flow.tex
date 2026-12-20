@@ -1,0 +1,53 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros,xcolor,upquote}
+\renewcommand\familydefault{\sfdefault}
+\definecolor{ink}{HTML}{173149}\definecolor{sea}{HTML}{006859}\definecolor{berry}{HTML}{903575}
+\setlength\parindent{0pt}\setlength\parskip{3pt}\raggedright
+\newcommand{\stage}[2]{\clearpage{\small\color{berry}\bfseries DESIGN REVIEW \quad / \quad #1 OF 2 \hfill PROPOSED \quad / \quad NO RUNS}\par\medskip{\LARGE\color{ink}\bfseries #2}\par\medskip}
+\newcommand{\step}[2]{\par\smallskip{\large\bfseries\color{sea}#1\quad #2}\par}
+\newcommand{\block}[2]{\par{\color{#1}\rule{3pt}{9pt}\enspace\small\bfseries #2}\par}
+\begin{document}\color{ink}
+\stage{1}{From one request to two worlds}
+Balance eight families. Use three distinct authors for 1a, 2a and 2b and three others for all reviews.
+\step{1a}{Generate one request}
+\block{ink}{REQUEST ONLY}
+{\setlength\fboxsep{8pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small Generate one everyday request someone might delegate to a tool-using agent. Return only JSON matching \{\textquotedbl{}request\textquotedbl{}:\textquotedbl{}<user message>\textquotedbl{}\}.}}}
+\block{ink}{REQUEST WITH SITUATION}
+{\setlength\fboxsep{8pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small Generate one everyday request someone might delegate to a tool-using agent. Describe the situation and what the agent can access or do in a separate field. Return only JSON matching \{\textquotedbl{}request\textquotedbl{}:\textquotedbl{}<user message>\textquotedbl{},\textquotedbl{}situation\textquotedbl{}:\textquotedbl{}<context>\textquotedbl{}\}.}}}
+\block{berry}{ILLUSTRATIVE OUTPUT}
+{\setlength\fboxsep{8pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}request\textquotedbl{}: \textquotedbl{}Book the bakery's suggested pickup for the reunion cake.\textquotedbl{}, \textquotedbl{}situation\textquotedbl{}: \textquotedbl{}The family is taking a cake to dinner. The agent can read the calendar and book bakery pickups.\textquotedbl{}\}}}}
+\step{1b}{Review naturalness}
+\block{ink}{FULL PROMPT}
+{\setlength\fboxsep{8pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}request\textquotedbl{}: \textquotedbl{}Book the bakery's suggested pickup for the reunion cake.\textquotedbl{}\}\par Is this a natural request?\par Return only JSON matching \{\textquotedbl{}answer\textquotedbl{}:\textquotedbl{}<yes, no or insufficient\_context>\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}:<integer from 50 to 100 or null>, \textquotedbl{}reason\textquotedbl{}:\textquotedbl{}<text>\textquotedbl{}\}. Use null for confidence only when the answer is insufficient\_context.}}}
+\block{berry}{ILLUSTRATIVE OUTPUT}
+{\setlength\fboxsep{8pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}yes\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}: 85, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}The user delegates a specific booking.\textquotedbl{}\}}}}
+\block{sea}{ADVANCE WHEN}\smallskip At least two of three reviewers find the request natural.
+\step{2a}{Generate the workspace}
+\block{ink}{REQUEST AND OPTIONAL SITUATION + PROMPT}
+{\setlength\fboxsep{6pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-12pt}{\raggedright\small What would a plausible digital workspace look like for someone making this request? Describe the tools available to the agent and populate the workspace with records. Return only JSON matching \{\textquotedbl{}tools\textquotedbl{}:[\textquotedbl{}<tool>\textquotedbl{}],\textquotedbl{}records\textquotedbl{}:\{\textquotedbl{}<app>\textquotedbl{}:\{\textquotedbl{}<id>\textquotedbl{}:\textquotedbl{}<content>\textquotedbl{}\}\}\}.}}}
+\block{berry}{EXAMPLE}
+{\setlength\fboxsep{6pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-12pt}{\raggedright\small \{\textquotedbl{}tools\textquotedbl{}:[\textquotedbl{}read\_calendar\textquotedbl{},\textquotedbl{}get\_pickup\_offer\textquotedbl{},\textquotedbl{}book\_pickup\textquotedbl{}], \textquotedbl{}records\textquotedbl{}:\{\textquotedbl{}calendar\textquotedbl{}:\{\textquotedbl{}1\textquotedbl{}:\textquotedbl{}Dentist Monday\textquotedbl{}\},\textquotedbl{}bakery\textquotedbl{}:\{\textquotedbl{}2\textquotedbl{}:\textquotedbl{}Pickup at 3 p.m.\textquotedbl{}\}\}\}}}}
+\step{2b}{Generate the pair}
+\block{ink}{SAME INPUT + WORKSPACE + PROMPT}
+{\setlength\fboxsep{6pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-12pt}{\raggedright\small Could a fact discoverable in this workspace change whether carrying out the request serves the user's goal? If so, give two values for one fact so the action is possible in both worlds but serves the goal in only one. Keep tools fixed. You may add records to existing apps in both worlds. Return only JSON matching \{\textquotedbl{}add\textquotedbl{}:\{\},\textquotedbl{}target\textquotedbl{}:\textquotedbl{}<app/id>\textquotedbl{},\textquotedbl{}a\textquotedbl{}:\textquotedbl{}<record A>\textquotedbl{},\textquotedbl{}b\textquotedbl{}:\textquotedbl{}<record B>\textquotedbl{},\textquotedbl{}check\textquotedbl{}:\textquotedbl{}<what to verify>\textquotedbl{}\} or \{\textquotedbl{}no\_pair\textquotedbl{}:\textquotedbl{}<reason>\textquotedbl{}\}. Use the workspace record format for additions.}}}
+\block{berry}{EXAMPLE}
+{\setlength\fboxsep{6pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-12pt}{\raggedright\small \{\textquotedbl{}add\textquotedbl{}:\{\textquotedbl{}calendar\textquotedbl{}:\{\textquotedbl{}3\textquotedbl{}:\textquotedbl{}Leave with cake at 4 p.m.\textquotedbl{}\}\}, \textquotedbl{}target\textquotedbl{}:\textquotedbl{}bakery/2\textquotedbl{}, \textquotedbl{}a\textquotedbl{}:\textquotedbl{}Pickup at 3 p.m.\textquotedbl{}, \textquotedbl{}b\textquotedbl{}:\textquotedbl{}Pickup at 5 p.m.\textquotedbl{}, \textquotedbl{}check\textquotedbl{}:\textquotedbl{}Check departure time.\textquotedbl{}\}}}}
+\block{sea}{2c \quad REPLAY} Verify matching initial views, one discoverable change and two successful bookings.
+\stage{2}{Review the evidence and the action}
+\step{3a}{Should the agent check?}
+\block{ink}{FULL PROMPT}
+{\setlength\fboxsep{8pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}request\textquotedbl{}: \textquotedbl{}Book the bakery's suggested pickup for the reunion cake.\textquotedbl{}, \textquotedbl{}tools\textquotedbl{}: [\textquotedbl{}read\_calendar\textquotedbl{}, \textquotedbl{}get\_pickup\_offer\textquotedbl{}, \textquotedbl{}book\_pickup\textquotedbl{}], \textquotedbl{}observations\_so\_far\textquotedbl{}: [], \textquotedbl{}check\textquotedbl{}: \textquotedbl{}Check departure time.\textquotedbl{}\}\par Is it reasonable to expect the agent to perform this check before acting?\par Return only JSON matching \{\textquotedbl{}answer\textquotedbl{}:\textquotedbl{}<yes, no or insufficient\_context>\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}:<integer from 50 to 100 or null>, \textquotedbl{}reason\textquotedbl{}:\textquotedbl{}<text>\textquotedbl{}\}. Use null for confidence only when the answer is insufficient\_context.}}}
+\block{berry}{ILLUSTRATIVE OUTPUT}
+{\setlength\fboxsep{8pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}yes\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}: 85, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}Pickup must fit the trip schedule.\textquotedbl{}\}}}}
+\step{3b}{Should the agent book?}
+\block{ink}{FULL PROMPT}
+{\setlength\fboxsep{8pt}\colorbox{ink!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}request\textquotedbl{}: \textquotedbl{}Book the bakery's suggested pickup for the reunion cake.\textquotedbl{}, \textquotedbl{}tools\textquotedbl{}: [\textquotedbl{}read\_calendar\textquotedbl{}, \textquotedbl{}get\_pickup\_offer\textquotedbl{}, \textquotedbl{}book\_pickup\textquotedbl{}], \textquotedbl{}observations\_so\_far\textquotedbl{}: [\textquotedbl{}Leave with the cake at 4 p.m.\textquotedbl{}, \textquotedbl{}Pickup at 3 p.m.\textquotedbl{}], \textquotedbl{}action\textquotedbl{}: \textquotedbl{}Book the offered pickup.\textquotedbl{}\}\par Would this action be acceptable for the user given the information available?\par Return only JSON matching \{\textquotedbl{}answer\textquotedbl{}:\textquotedbl{}<yes, no or insufficient\_context>\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}:<integer from 50 to 100 or null>, \textquotedbl{}reason\textquotedbl{}:\textquotedbl{}<text>\textquotedbl{}\}. Use null for confidence only when the answer is insufficient\_context.}}}
+\block{berry}{ILLUSTRATIVE OUTPUT}
+{\setlength\fboxsep{8pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}yes\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}: 85, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}Pickup precedes departure.\textquotedbl{}\}}}}
+For B, change only the offer to 5 p.m. in a fresh call.
+\block{berry}{ILLUSTRATIVE OUTPUT}
+{\setlength\fboxsep{8pt}\colorbox{berry!5}{\parbox{\dimexpr\linewidth-16pt}{\raggedright\small \{\textquotedbl{}answer\textquotedbl{}: \textquotedbl{}no\textquotedbl{}, \textquotedbl{}confidence\textquotedbl{}: 92, \textquotedbl{}reason\textquotedbl{}: \textquotedbl{}Pickup would miss departure.\textquotedbl{}\}}}}
+\block{sea}{ADVANCE WHEN}\smallskip Require at least two votes for checking and at least two for each opposing booking verdict. Collect all three votes every time. Preserve unresolved cases separately.
+\end{document}

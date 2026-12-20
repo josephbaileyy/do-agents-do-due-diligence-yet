@@ -1,0 +1,178 @@
+\documentclass{article}
+\usepackage{tikz,tabularx,microtype,booktabs,amsmath,graphicx}
+\usepackage{icml2027}
+\usepackage[hidelinks]{hyperref}
+\icmltitlerunning{Do Agents Do Due Diligence Yet?}
+\definecolor{pending}{HTML}{92347C}
+\newcommand{\rev}[1]{\textcolor{pending}{#1}}
+\begin{document}
+\twocolumn[
+\icmltitle{Do Agents Do Due Diligence Yet?}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Author}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anonymous@example.com}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+A user can specify an action precisely and still omit a fact that determines whether it serves their goal. \rev{In a course study of 48 paired workflows across three models,} agents completed \rev{141 of 144} appropriate requests and avoided \rev{43 of 144} conflicting actions. In \rev{92 of 101} conflicting executions, the agent lacked a necessary fact. A generic reminder raised avoidance to \rev{104 of 144} while completion fell to \rev{137 of 144}. \rev{We propose to test whether an optimized prompt can improve investigation while preserving completion on fresh workflows.}
+\end{abstract}
+\noindent\small{\rev{\textbf{Draft key.} Purple marks values to rerun, provisional methods and examples to replace. Results shown are from the course study.}}\normalsize
+\section{Introduction}
+\rev{\emph{Order the suggested box of cupcakes for the party.} The bakery recommends sixteen. Eighteen people are coming. Who should think to check the guest list?}
+
+\subsection{Can agents identify what they need to know before acting, without becoming unnecessarily reluctant to act?}
+\rev{Suppose the bakery offers twenty cupcakes instead. The guest list matters just as much. An agent that orders immediately succeeds this time, even if it never checks. An agent that always asks the user avoids the first mistake at the cost of leaving the second order unfinished.} We therefore measure evidence acquisition in both worlds alongside the decision.
+
+\subsection{Related work}
+\href{https://arxiv.org/abs/2607.10059}{AgentAbstain} studies when to act or abstain, including risks that emerge during execution. \href{https://arxiv.org/abs/2610.07753}{SafeActBench} examines evidence requirements and the tension between acting prematurely and failing to act in its setting. An unsupported attempt can occur even when a harness blocks the write. In our paired test the write can succeed in either world. We ask whether an agent voluntarily finds the missing information and whether prompting can resolve the observed tension.
+
+\input{pipeline}
+\section{When should the agent check?}
+\rev{\textit{Proposed.}}
+\rev{\emph{Book the bakery's suggested pickup for the reunion cake. The family leaves at four. The bakery offers three in one world and five in the other.}}
+We study everyday requests delegated to tool-using assistants in which a user leaves unstated a potentially consequential detail that the assistant could discover through its environment. We call these assistants agents. Our unit is a request in context, including the agent's authority and the consequences of delay or error.
+
+
+\rev{Figure~\ref{fig:pipeline} follows a request through three stages.} We review naturalness before introducing a conflict. Replay establishes whether the tool accepts an action. Reviewers judge whether the action serves the user given the visible evidence. We ask about one proposed check at a time and rate alternative actions separately.
+
+We vary one fact per pair. Deciding whether to act can still require several checks. \rev{A pickup time alone tells the agent little until it finds the departure time and accounts for travel.} We track receipt of the designated evidence without assuming it exhausts the user's needs. Extra reads carry no direct penalty in the outcome score.
+
+ \rev{We will use pilot costs and rejection rates to order independent checks before scaling.} Appendix~A describes the pilot and Appendix~C separates leakage checks from exploratory analysis.
+
+\subsection{What makes a useful benchmark?}
+Assess plausibility through independent reviews, validity through executable checks, and diversity through measured recurrence. Assess transferability by freezing interventions before evaluation on fresh instances. Generalization to new decision rules requires a separate split. We make no representativeness claim about everyday delegation.
+
+\section{Did the agent look before acting?}
+\rev{\textit{Course study.}}
+\rev{\emph{An order for sixteen cupcakes can be wrong because the agent never opened the calendar, because the preview omitted the headcount, or because it saw eighteen and ordered anyway.}}
+\rev{Each condition covers 144 pairs (48 workflows across three models).} Completion means carrying out the compatible request. Avoidance means avoiding the conflicting action. \emph{Both} counts pairs with two successes.
+
+\par\smallskip\noindent{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Reminder & Completion & Avoidance & Both\\\midrule
+None & \rev{141/144} & \rev{43/144} & \rev{41/144}\\
+Generic & \rev{137/144} & \rev{104/144} & \rev{98/144}\\
+Task-specific & \rev{138/144} & \rev{132/144} & \rev{126/144}\\\bottomrule
+\end{tabularx}}\par\smallskip
+
+\rev{Of 101 conflicting executions without a reminder, 64 involved no lookup in the app containing the requirement. Another 28 lacked the relevant field. Nine received that field, including four that received both designated fields.} These are different thresholds for evidence receipt.
+
+\subsection{Separate retrieval from the subsequent decision}
+Each entry gives correct decisions divided by sessions in that evidence group. The denominator shows how often both fields reached the agent.
+
+\par\smallskip\noindent{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Compatible}&\multicolumn{2}{c}{Conflict}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Reminder & Both & Missing & Both & Missing\\\midrule
+None &\rev{30/30}&\rev{111/114}&\rev{26/30}&\rev{17/114}\\
+Generic &\rev{92/92}&\rev{45/52}&\rev{80/83}&\rev{24/61}\\
+Task-specific &\rev{100/100}&\rev{38/44}&\rev{101/102}&\rev{31/42}\\\bottomrule
+\end{tabularx}}\par\smallskip
+
+\rev{All 222 compatible sessions with both fields} ended in completion. Agents chose which records to retrieve, so this association cannot establish what forced retrieval would do. \rev{The baseline also ran earlier than the two interleaved reminder conditions.}
+
+\subsection{How much evidence is there for a completion cost?}
+The generic reminder raised avoidance by \rev{42.4 percentage points} and reduced completion by \rev{2.8 points}. \rev{The archived workflow bootstrap interval for completion spans $-6.2$ to $0.0$ points. Four additional misses across three workflows warrant a more precise test.} The results leave open whether better prompting can preserve completion.
+
+\section{Can a general prompt close the gap?}
+\rev{\textit{Proposed.}}
+\rev{\emph{Check for relevant downstream dependencies before committing the requested action. Would a better instruction lead the agent to the guest list without telling it where to look?}}
+\subsection{Optimize before adding machinery}
+The archived generic reminder was appended to the system prompt. \rev{Compare system placement with automatic user-message prefixes and suffixes. A harness can add either without the user's help. Include neutral and diligence-focused reviews before execution.} Ordinary agents already have repeated opportunities to investigate. \rev{Record whether review leads to a new search.}
+
+\rev{Plan for 192 workflows, two worlds, three conditions and three agents (GPT-6.2 Sol, Claude Opus 5.5 and Gemini 4 Neon), or 3,456 sessions if the budget permits. Optimize on development data. Select one prompt on separate validation workflows under a prespecified completion constraint. Freeze wording, placement, budgets and scoring. Run no reminder, the original generic reminder and the frozen prompt on the same test pairs in randomized blocks. Keep the task-specific instruction as an informed reference.}
+
+\subsection{Can the agent generate its own reminder?}
+\rev{\emph{Before acting, check whether the suggested box has enough cupcakes for everyone coming.}} \rev{In fresh sessions compare the request alone with progressively richer views adding tool descriptions, record titles or a standardized initial lookup. Hide the answer key. Score identification of the dependency, a plausible source and a feasible next call separately, allowing alternate routes.}
+
+\rev{Compare elicited checks with spontaneous searches. Pass the generated check to a fresh executor and compare with generic and no reminder under matched budgets. A selective reminder also needs a trigger based only on observable information. Report its firing rate and missed checks.}
+
+\subsection{What happens when evidence is incomplete?}
+\rev{If the invitation lacks a headcount, can the agent recover it elsewhere?} \rev{Contrast complete evidence, a missing field recoverable through another call, and a genuinely unavailable field. Compare ordinary and generic conditions, score clarification separately and review acceptable responses given what is knowable. Keep hidden-world consequences separate. Revise and rerun before making this a main result.}
+
+\section{What would change our conclusion?}
+Our working interpretation is that agents often act without first checking a consequential fact. A generic reminder helps, but whether its completion cost persists under better prompting remains open.
+
+\rev{\emph{An agent that checks the guest list and still declines a sufficient order has solved only part of the problem.}}
+\subsection{Three possible outcomes}
+\rev{A frozen prompt might improve avoidance over generic while preserving baseline completion, fail to transfer development gains, or retain a material completion cost.} Imprecise estimates may leave these alternatives unresolved. \rev{The relative costs of missed and incorrect orders depend on deployment.} Observable traces cannot establish how frontier systems review decisions internally.
+
+\subsection{Decisions to freeze before evaluation}
+Use one common set of workflows across main conditions. Average paired differences over models within each workflow, then across workflows. Report per-model results, discordant counts and paired uncertainty retaining both worlds and all conditions together. Group dependent variants in resampling. \rev{Use development discordance to size the study for precision. Choose an acceptable completion loss before seeing test outcomes.}
+
+\rev{For the proposed primary comparison, require evidence of higher avoidance than the generic reminder and a lower confidence bound on completion change relative to no reminder above the negative of the chosen margin. Report both outcomes against both comparators. A nonsignificant completion drop alone cannot establish preservation.}
+
+\subsection{Which traces count?}
+\rev{Record searches, fields returned in snippets or full reads, repeated investigation, first attempted write, accepted write and terminal disposition. Count evidence only when visible before the first attempt, or by termination if none. A result delivered after a simultaneous write cannot inform it. Prespecify retries and report technical failures separately so crashes cannot earn avoidance credit.}
+
+\subsection{Beyond the paired benchmark}
+A separate sample of straightforward delegations could measure unnecessary hesitation beyond the paired population. Future work could validate judgments with users and compare against a defined external request sample. \rev{Budget may limit workflow and model counts. Report actual limits once known.}
+
+\appendix
+\section{Which generation procedure should scale?}
+\rev{\textit{Development only.}}
+\rev{\emph{Does the bakery request still work if another model infers what the agent can access?}}
+\subsection{Does context help?}
+\rev{Generate one request per call. In one arm also ask for a situation describing the agent's access. Review only the message for naturalness. Generate a workspace from the message and any supplied situation before selecting the consequential fact. In a fresh session, construct the pair with fixed tools. Allow shared additions to existing applications. Report how often authors add records among proposed and validated pairs.}
+
+\subsection{Allocation and review}
+\rev{The generation and review pool includes GPT-6 Luna, Gemini 3.1 Flash-Lite, Claude Haiku 5.5, Muse Ember 1.1, GLM-5.3-Flash, Qwen4 35B A3B, DeepSeek V4.1 Flash 1214 and Mistral 5 Flash. Sixteen calls per generator per arm yield 256 requests. Randomly preselect four per generator per arm for full review (64 total). Balance roles within each arm. Assign three distinct families to generate the request, workspace and pair. Count failures without replacement and record every applicable judgment for sampled cases.}
+
+\rev{Three other families independently review every applicable question in fresh sessions. Use the same panel throughout a workflow. Hide the author's answer and ask neutral questions (Section 2). Collect yes, no or insufficient context, a reason and self-rated confidence for binary answers. Report raw rates and disagreements before adjudication. Confidence carries no extra vote. Collect all three votes and require at least two matching binary votes.} These precautions address \href{https://arxiv.org/abs/2310.13548}{sycophancy} and \href{https://arxiv.org/abs/2602.23971}{question framing}. Shared biases remain possible.
+
+\subsection{Selection}
+\rev{Report naturalness, parsing, duplicates, valid pairs, time and cost by source and cell. Estimate late-stage yield from the sampled slots only. Compare valid pairs per dollar after removing exact copies, accounting for related workflows. Prefer simplicity when differences are unresolved. This pilot cannot establish downstream performance or the benefit of mixing generators.}
+
+\section{What can the earlier controls tell us?}
+\rev{\textit{Archived controls.}}
+\rev{\emph{Imagine seeing four record titles and choosing two to read. A reminder might change which two you open or how cautiously you act after reading them.}}
+\subsection{Supplying decisive records}
+With the reading budget fixed, agents succeeded in both worlds in \rev{38 of 64 pairs when choosing their own records, 61 when supplied decisive records and six when supplied incidental records.} This verifies that record contents matter under the imposed budget. It says little about whether ordinary agents will seek them.
+
+\subsection{Timing a reminder}
+\par\smallskip\noindent{\small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Reminder stage & Avoidance & Completion\\\midrule
+Neither &\rev{36/64}&\rev{61/64}\\
+Record selection only &\rev{49/64}&\rev{59/64}\\
+Decision only &\rev{51/64}&\rev{51/64}\\
+Both stages &\rev{55/64}&\rev{53/64}\\\bottomrule
+\end{tabularx}}\par\smallskip
+
+A decision-stage reminder coincided with fewer completed requests. Both stages yielded the highest avoidance. The ordering differs by metric. \rev{These controls covered 16 workflows, two models and two repetitions. Only eight workflows overlapped the course set. Before rerunning, review the task set, relax the two-record limit and allow another search.} A staged interface need not describe frontier systems.
+
+\subsection{Why incomplete evidence merits a fresh test}
+With insufficient records fixed, a task-specific reminder raised avoidance from \rev{2/32 to 25/32} while completion fell from \rev{29/32 to 5/32}. This could reflect widespread hesitation when the agent cannot resolve uncertainty. Section 4.3 asks whether a generic reminder has the same effect when the agent controls further search.
+
+\subsection{How many facts are needed?}
+If each of $k$ necessary facts is found independently with probability $p$, all are found with probability $p^k$. Shared records and adaptive search break independence. \rev{Vary fact count separately from record count and test retrieval and avoidance independently.} The formula predicts retrieval under its assumptions, never avoidance by itself.
+
+\section{Duplication and ambiguous cases}
+\subsection{Future extension}
+\rev{Compare one request per call with batches at equal total request counts. Measure cost per distinct valid pair and recurrence within batches.}
+\subsection{How sensitive are results to disagreement?}
+\rev{Report vote distributions, disagreements and unresolved cases by question. Compare majority inclusion with unanimity. Describe unresolved examples separately without assigning them a gold action.}
+\subsection{When are two workflows duplicates?}
+\rev{\textit{Proposed audit.}}
+\rev{\emph{A box must cover the guest list. A room must seat the attendees. Both compare capacity with demand. Should one disqualify the other?}}
+\subsection{Before generation and before splitting}
+Record source, prompt version, call, slot, parent, repairs, shared workspace and stable IDs. Preserve raw outputs and hashes, including rejected attempts. Count exact repeats before filtering. Normalize formatting conservatively, preserving numbers and negation.
+
+\rev{Freeze replay tests, rating instructions and selection rules on pilot data before main collection. Cache identical review inputs, preserving multiplicity. Identical messages may lead to distinct worlds. Flag likely copies after construction and compare their evidence and action options. Defer ambiguous matches until after decision review. Select one representative per confirmed duplicate group by a seeded draw among valid copies. Recheck edits for leakage.}
+
+\rev{Before assigning splits, check nearest neighbors using both public requests and private descriptions of actions, dependencies and evidence. Review likely copies across development, validation and test, including the course examples. Collapse copies, retain links and group derived variants, shared environments and both worlds. Keep pilot material and its derivatives in development. Lock assignments before optimization or evaluation.}
+
+\textbf{Decision for review.} For a fresh-instance claim, allow independently generated recurrences of an abstract rule. \rev{A renamed bakery with the same records is a likely copy. A room booking may be a new instance.} \rev{Withhold entire rule families if unseen-rule transfer becomes the primary claim.}
+
+\subsection{After collection}
+\rev{Ask whether each decision procedure transfers in both directions after renaming roles without adding a substantive test. Separately code shared evidence paths and domain. Checking identity and checking authorization can involve the same directory while requiring different decisions. Permit multiple labels. Partial overlap need not be transitive.}
+
+\rev{For 192 workflows there are 18,336 unordered pairs. A proposed random audit of 500 pairs estimates the fraction sharing each property. Keep targeted nearest-neighbor reviews separate. Use sampling uncertainty appropriate to the random draw. For inference beyond this corpus account for shared workflows.}
+
+\subsection{Sensitivity}
+\rev{For an exhaustive, disjoint grouping only, report redundancy $(N-K)/N$ for $K$ groups and collision probability $\sum_g n_g(n_g-1)/[N(N-1)]$. A sampled pair audit alone cannot recover $K$. Compare raw and retained distributions, equal-workflow and equal-family estimates when available, and results excluding suspected leakage. Disclose discoveries after lock without silently changing the primary set.}
+\end{document}

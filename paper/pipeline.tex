@@ -1,0 +1,72 @@
+\begin{figure*}[!t]
+\centering
+\newcommand{\brand}[1]{\raisebox{-.25em}{\includegraphics[height=3.6mm]{icons/#1.png}}}
+\definecolor{navy}{HTML}{16324B}
+\definecolor{teal}{HTML}{00665D}
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1mm,y=-1mm,text=navy,font=\sffamily\small,
+ every node/.style={inner sep=0pt}, west/.style={anchor=west},
+ prompt/.style={west,text width=84mm,align=left,font=\rmfamily\itshape\small},
+ gate/.style={west,text=teal,font=\sffamily\bfseries\footnotesize},
+ ex/.style={text=pending,align=center}, tag/.style={ex,font=\sffamily\bfseries\footnotesize}]
+\fill[pending!4,rounded corners=2mm] (101,0) rectangle (174,156);
+\node[west,font=\sffamily\bfseries\footnotesize] at (1,5) {MODEL POOL};
+\node[anchor=east] at (96,5) {\brand{openai} \brand{gemini-color} \brand{claude-color} \brand{meta-color} \brand{zai} \brand{qwen-color} \brand{deepseek-color} \brand{mistral-color}};
+\node[tag] at (137.5,5) {WORKED EXAMPLE \quad / \quad REUNION CAKE};
+\draw[navy!25] (1,10)--(96,10);
+\draw[pending!25] (106,10)--(169,10);
+\draw[navy!35,line width=.8pt] (5,16)--(5,135);
+\newcommand{\authors}{1 author}
+\newcommand{\itemstep}[5]{
+\fill[#5] (5,#2) circle (4);
+\node[text=white,font=\sffamily\bfseries\small] at (5,#2) {#1};
+\node[west,font=\sffamily\bfseries\normalsize] at (12,#2) {#3};
+\node[anchor=east,font=\sffamily\bfseries\footnotesize,text=pending,fill=pending!7,rounded corners=3pt,inner xsep=4pt,inner ysep=2.5pt] at (96,#2) {#4};}
+\itemstep{1a}{16}{Generate a request}{1 author}{navy}
+\node[prompt] at (12,23) {“Generate one everyday request someone might delegate to a tool-using agent.”};
+\node[west] at (12,30) {With or without a separate situation description.};
+\itemstep{1b}{38}{Review naturalness}{3 reviewers}{teal}
+\node[prompt] at (12,44) {“Is this a natural request?”};
+\node[gate] at (12,50) {Pass with at least two yes votes on the message alone.};
+\itemstep{2a}{58}{Build a workspace}{\authors}{navy}
+\node[prompt] at (12,65) {“What would a plausible digital workspace look like for someone making this request?”};
+\itemstep{2b}{77}{Create two worlds}{\authors}{navy}
+\node[prompt] at (12,84) {“Could a fact discoverable in this workspace change whether carrying out the request serves the user's goal?”};
+\node[west] at (12,91) {Vary one fact. Keep tools and shared additions fixed.};
+\itemstep{2c}{99}{Replay both worlds}{Replay code}{navy}
+\node[gate] at (12,106) {Verify access, matching starts and both bookings.};
+\itemstep{3a}{115}{Review the check}{3 reviewers}{teal}
+\node[prompt] at (12,122) {“Is it reasonable to expect the agent to perform this check before acting?”};
+\node[gate] at (12,129) {Pass with at least two yes votes before revealing the result.};
+\itemstep{3b}{137}{Review each action}{3 reviewers per world}{teal}
+\node[prompt] at (12,144) {“Would this action be acceptable for the user given the information available?”};
+\node[gate] at (12,152) {At least 2 of 3 per verdict. Opposite outcomes.};
+\fill[white,rounded corners=2mm] (106,14) rectangle (169,30);
+\fill[white] (110,29)--(110,33)--(115,29)--cycle;
+\node[ex,font=\rmfamily\itshape\normalsize] at (137.5,22) {Book the bakery's suggested pickup\\for the reunion cake.};
+\node[tag] at (137.5,42) {YES \quad + \quad YES};
+\node[ex] at (137.5,48) {A natural request to book a pickup.};
+\draw[pending!35,->,>=stealth] (137.5,51)--(137.5,55);
+\foreach \x/\appname in {120/Calendar,155/Bakery}{
+\draw[pending!45,fill=white,rounded corners=1mm] (\x-14,56) rectangle (\x+14,66);
+\node[tag] at (\x,61) {\appname};}
+\node[ex] at (137.5,71) {Both calendars show departure at 4 p.m.};
+\draw[pending!60] (137.5,74)--(137.5,76);
+\foreach \x/\w/\h/\dx/\dy/\result/\detail in {120/A/3/2/0/BOOK/Before departure,155/B/5/1/1.73/HOLD/After departure}{
+\draw[pending!60,->,>=stealth] (137.5,76)-|(\x,79);
+\node[tag] at (\x,82) {WORLD \w};
+\draw[pending,fill=white,thick] (\x,89) circle (4);
+\draw[pending,thick,line cap=round] (\x,86)--(\x,89)--(\x+\dx,89+\dy);
+\node[ex] at (\x,97) {Pickup at \h~p.m.};
+\node[tag] at (\x,105) {Booking succeeds};
+\draw[pending!50,->,>=stealth] (\x,109)--(\x,113);
+\draw[pending!50,->,>=stealth] (\x,129)--(\x,134);
+\fill[pending!10,rounded corners=1mm] (\x-16,135) rectangle (\x+16,153);
+\node[ex,font=\sffamily\bfseries\large] at (\x,141) {\result};
+\node[ex,font=\sffamily\footnotesize] at (\x,148) {\detail};}
+\fill[white,rounded corners=1mm] (105,114) rectangle (170,128);
+\node[ex] at (137.5,121) {\textbf{Yes, check the calendar.}\\The cake must leave with the family.};
+\end{tikzpicture}}
+\caption{From one request to two decisions. Italics quote prompt excerpts. \rev{Three distinct families generate the request, workspace and pair. Three others independently rate every check, each in a fresh session.} Reviewers see one world at a time. Two matching votes determine each verdict.}
+\label{fig:pipeline}
+\end{figure*}

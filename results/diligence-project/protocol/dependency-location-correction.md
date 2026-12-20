@@ -1,5 +1,0 @@
-# Accurate location cues for inline evidence
-
-During collection setup we found that the frozen location cue always named the precondition record. In the inline assignment the decisive observation is in the saved draft. The original name therefore directed the model to the wrong record on that path. The issue affects only the inline location arm. It leaves the primary named-dependency versus generic-reminder comparison and both partial-evidence conditions unchanged.
-
-Collect the 56 inline location assignments again with fresh sessions. Name the saved draft as the relevant source. Keep the exact original assignments, state, catalog, model configuration, budget, prompt apart from the title, and tools. Preserve the originally frozen run. In the combined secondary location comparisons replace the misdirected inline location cells with the corrected cells. Report the substitution and keep the original results available. This correction was specified before inspecting main-run outcome contrasts.
