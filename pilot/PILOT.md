@@ -12,6 +12,8 @@ Generate one request per call, with or without a situation. Use the two literal 
 
 ## Workspace construction
 
+Use reusable application-specific operations backed by a shared record simulator. This reflects documented [Google Workspace tools](https://developers.google.com/workspace/guides/mcp-server-tools) and [OpenAI plugin guidance](https://developers.openai.com/plugins/plan/tools). We have no population estimate for how often assistants encounter this interface. At 2a freeze the tools before selecting the consequential fact. At 2c flag names or descriptions that reveal the intended check, and distinguish automatically returned evidence from voluntary investigation. Report unsupported bindings separately.
+
 Follow steps 2a–2c in PROMPTS.md. Budget for up to 64 workspace calls plus 64 pair calls before reviews. Save the original workspace, additions and pair edits. Report pairs proposed per workspace attempted and the share of proposed and validated pairs using insertions separately. Count additions from the actual diff. Insertion use does not establish necessity. Record malformed responses, no_pair, contradictions and simulator limitations separately.
 
 ## Shared generation and review pool

@@ -30,7 +30,7 @@ Require at least two yes votes for inclusion. In the pilot continue all applicab
 
 Send the frozen request and optional situation as JSON. Do not supply a proposed conflict or expected check.
 
-> What would a plausible digital workspace look like for someone making this request? Describe the tools available to the agent and populate the workspace with records. Return only JSON matching {"tools":["<tool>"],"records":{"<app>":{"<id>":"<content>"}}}.
+> What would a plausible digital workspace look like for someone making this request? List reusable tools for each app and populate the workspace with records. Return only JSON matching {"tools":["<tool>"],"records":{"<app>":{"<id>":"<content>"}}}.
 
 ## 2b. Generate the pair
 

@@ -42,6 +42,11 @@ We vary one fact per pair. Deciding whether to act can still require several che
 
  \rev{We will use pilot costs and rejection rates to order independent checks before scaling.} Appendix~A describes the pilot and Appendix~C separates leakage checks from exploratory analysis.
 
+\subsection{What tools does the agent see?}
+We chose reusable, application-specific tools to reflect how assistants interact with connected software. For example, \href{https://developers.google.com/workspace/guides/mcp-server-tools}{Google Workspace} exposes separate operations for searching calendar events and sending email. \href{https://developers.openai.com/plugins/plan/tools}{OpenAI's plugin guidance} likewise groups operations around a coherent action.
+
+\rev{In the bakery example, the agent can search the calendar, but it must decide that departure time matters.} We specify the tools before choosing the consequential fact and keep them identical across paired worlds. This preserves the agent's choice of where to look while preventing the tool list from identifying which world it faces. A shared simulator handles retrieval and records commitments.
+
 \subsection{What makes a useful benchmark?}
 Assess plausibility through independent reviews, validity through executable checks, and diversity through measured recurrence. Assess transferability by freezing interventions before evaluation on fresh instances. Generalization to new decision rules requires a separate split. We make no representativeness claim about everyday delegation.
 
